@@ -151,9 +151,10 @@ if (window.location.search.includes('debug=1')) {
   .fire-box-value { font-weight: 700; font-size: 1.05rem; color: var(--gold); }
   .fire-box-sub { font-size: 0.68rem; color: var(--text-light); margin-top: 3px; }
   .fire-alloc-banner { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .stepdown-box { background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; }
   .btn-apply-alloc { background: var(--gold-trans); border: 1px solid var(--gold); color: var(--gold); padding: 7px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
   .btn-apply-alloc:active { background: var(--gold); color: #fff; }
-  .segmented-toggle { display: flex; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 3px; margin-bottom: 16px; }
+  .segmented-toggle { display: flex; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 3px; margin-bottom: 14px; }
   .segmented-btn { flex: 1; background: transparent; border: none; color: var(--text-light); padding: 7px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
   .segmented-btn.active { background: var(--gold); color: #fff; }
 
@@ -448,7 +449,7 @@ const DonutChart = memo(({ sortedData, customColors, isOliwia, isAubin }) => {
   return <div className="chart-donut"><canvas ref={chartRef}></canvas></div>;
 });
 
-const FireMonteCarloChart = memo(({ mcData, fireTargetLine, color, hideBalances }) => {
+const FireMonteCarloChart = memo(({ mcData, referenceLine, referenceLabel, referenceColor, color, hideBalances }) => {
   const chartRef = useRef(null);
   useEffect(() => {
     if (!chartRef.current || mcData.length === 0) return;
@@ -493,15 +494,15 @@ const FireMonteCarloChart = memo(({ mcData, fireTargetLine, color, hideBalances 
       }
     ];
 
-    if (fireTargetLine && fireTargetLine.length > 0) {
+    if (referenceLine && referenceLine.length > 0) {
       datasets.push({
-        label: 'Seuil FIRE',
-        data: fireTargetLine,
-        borderColor: '#10B981',
+        label: referenceLabel || 'Référence',
+        data: referenceLine,
+        borderColor: referenceColor || '#10B981',
         borderWidth: 1.5,
         borderDash: [6, 3],
         backgroundColor: 'transparent',
-        tension: 0,
+        tension: 0.15,
         pointRadius: 0
       });
     }
@@ -522,7 +523,7 @@ const FireMonteCarloChart = memo(({ mcData, fireTargetLine, color, hideBalances 
       } 
     });
     return () => instance.destroy();
-  }, [mcData, fireTargetLine, color, hideBalances]);
+  }, [mcData, referenceLine, referenceLabel, referenceColor, color, hideBalances]);
   return <div className="history-chart-container" style={{height: '230px'}}><canvas ref={chartRef}></canvas></div>;
 });
 
@@ -533,7 +534,6 @@ function App() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Aucun préchargement des données financières en mémoire tant que la biométrie n'est pas déverrouillée
   const [positions, setPositions] = useState([]);
   const [historyData, setHistoryData] = useState([]);
   const [logs, setLogs] = useState({});
@@ -554,6 +554,12 @@ function App() {
     try { return JSON.parse(localStorage.getItem('customChartColors')) || {}; } catch(e) { return {}; }
   });
 
+  // Paramètres simulateur FIRE & Projection travail continu
+  const [fireMode, setFireMode] = useState('fire'); // 'fire' | 'growth'
+  const [fireHorizon, setFireHorizon] = useState(20);
+  const [fireStepDownEnabled, setFireStepDownEnabled] = useState(false);
+  const [fireStepDownYear, setFireStepDownYear] = useState(10);
+  const [fireStepDownEpargne, setFireStepDownEpargne] = useState(800);
   const [fireEpargne, setFireEpargne] = useState(1500);
   const [fireRendement, setFireRendement] = useState(7);
   const [fireVolatilite, setFireVolatilite] = useState(15);
@@ -584,7 +590,6 @@ function App() {
   const [ltDraft, setLtDraft] = useState({ ticker: '', label: '', asset: {} });
   const [newLtTickerInput, setNewLtTickerInput] = useState('');
 
-  // Brouillons indexés par clé composite stable (getPosKey) avec persistance conjointe valeur + devise
   const [dirtyValues, setDirtyValues] = useState(() => {
     try {
       localStorage.removeItem('patrimoine_draft');
@@ -608,7 +613,6 @@ function App() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newAccount, setNewAccount] = useState({ owner: 'Aubin', envelope: 'PEA', account_name: '', category: 'Actions', currency: 'EUR', value_eur: '', is_liability: false, is_professional: false });
 
-  // Lot 3 : Cibles enrichies (pct, eligible, envelope, ticker) + cours de rééquilibrage
   const [targets, setTargets] = useState(() => normalizeTargetsMap({}));
   const [editTargetsMode, setEditTargetsMode] = useState(false);
   const [tempTargets, setTempTargets] = useState(() => normalizeTargetsMap({}));
@@ -822,7 +826,6 @@ function App() {
     return () => authListener.subscription.unsubscribe();
   }, []);
 
-  // Chargement du cache local UNIQUEMENT après authentification + déverrouillage biométrique
   useEffect(() => {
     if (!session || isLocked) return;
 
@@ -869,6 +872,11 @@ function App() {
       user_email: USER_EMAIL,
       chart_colors: newColors !== undefined ? newColors : customColors,
       fire_params: newFireParams !== undefined ? newFireParams : {
+        mode: fireMode,
+        horizon: fireHorizon,
+        stepDownEnabled: fireStepDownEnabled,
+        stepDownYear: fireStepDownYear,
+        stepDownEpargne: fireStepDownEpargne,
         epargne: fireEpargne,
         rendement: fireRendement,
         volatilite: fireVolatilite,
@@ -894,6 +902,11 @@ function App() {
           try { localStorage.setItem('customChartColors', JSON.stringify(data.chart_colors)); } catch(_) {}
         }
         if (data.fire_params) {
+          if (data.fire_params.mode === 'fire' || data.fire_params.mode === 'growth') setFireMode(data.fire_params.mode);
+          if (data.fire_params.horizon !== undefined) setFireHorizon(data.fire_params.horizon);
+          if (data.fire_params.stepDownEnabled !== undefined) setFireStepDownEnabled(Boolean(data.fire_params.stepDownEnabled));
+          if (data.fire_params.stepDownYear !== undefined) setFireStepDownYear(data.fire_params.stepDownYear);
+          if (data.fire_params.stepDownEpargne !== undefined) setFireStepDownEpargne(data.fire_params.stepDownEpargne);
           if (data.fire_params.epargne !== undefined) setFireEpargne(data.fire_params.epargne);
           if (data.fire_params.rendement !== undefined) setFireRendement(data.fire_params.rendement);
           if (data.fire_params.volatilite !== undefined) setFireVolatilite(data.fire_params.volatilite);
@@ -922,7 +935,16 @@ function App() {
   };
 
   const updateFireSettings = (updates) => {
+    const nextHorizon = updates.horizon !== undefined ? updates.horizon : fireHorizon;
+    const rawStepYear = updates.stepDownYear !== undefined ? updates.stepDownYear : fireStepDownYear;
+    const clampedStepYear = Math.min(rawStepYear, Math.max(1, nextHorizon - 1));
+
     const nextParams = {
+      mode: updates.mode !== undefined ? updates.mode : fireMode,
+      horizon: nextHorizon,
+      stepDownEnabled: updates.stepDownEnabled !== undefined ? updates.stepDownEnabled : fireStepDownEnabled,
+      stepDownYear: clampedStepYear,
+      stepDownEpargne: updates.stepDownEpargne !== undefined ? updates.stepDownEpargne : fireStepDownEpargne,
       epargne: updates.epargne !== undefined ? updates.epargne : fireEpargne,
       rendement: updates.rendement !== undefined ? updates.rendement : fireRendement,
       volatilite: updates.volatilite !== undefined ? updates.volatilite : fireVolatilite,
@@ -933,6 +955,14 @@ function App() {
       coastHorizon: updates.coastHorizon !== undefined ? updates.coastHorizon : fireCoastHorizon
     };
 
+    if (updates.mode !== undefined) setFireMode(updates.mode);
+    if (updates.horizon !== undefined) {
+      setFireHorizon(nextHorizon);
+      if (clampedStepYear !== fireStepDownYear) setFireStepDownYear(clampedStepYear);
+    }
+    if (updates.stepDownEnabled !== undefined) setFireStepDownEnabled(updates.stepDownEnabled);
+    if (updates.stepDownYear !== undefined) setFireStepDownYear(clampedStepYear);
+    if (updates.stepDownEpargne !== undefined) setFireStepDownEpargne(updates.stepDownEpargne);
     if (updates.epargne !== undefined) setFireEpargne(updates.epargne);
     if (updates.rendement !== undefined) setFireRendement(updates.rendement);
     if (updates.volatilite !== undefined) setFireVolatilite(updates.volatilite);
@@ -1827,7 +1857,6 @@ function App() {
     const envelopes = new Set();
 
     filteredPositions.forEach(p => {
-      // Base nominale (sert de dénominateur de fonds propres pour préserver le levier en Vue Économique)
       let nomCat = p.category;
       if (nomCat === 'Immobilier Brut') nomCat = 'Immobilier';
       if (nomCat === 'Dette Immobilière') {
@@ -1912,7 +1941,6 @@ function App() {
     return Array.from(set);
   }, [positions, lookthroughMap]);
 
-  // Calibrage FIRE préservant l'effet de levier en Vue Économique (coût de financement ~3% sur le levier excédentaire)
   const portfolioAssumptions = useMemo(() => {
     const positiveEntries = sortedChartData.filter(([, val]) => val > 0);
     const baseEquity = economicAnalysis.nominalEquityTotal;
@@ -1946,15 +1974,19 @@ function App() {
     };
   }, [sortedChartData, economicAnalysis.nominalEquityTotal]);
 
-  // Simulation Monte-Carlo déterministe (PRNG Mulberry32) sur 40 ans
+  const effectiveStepDownYear = Math.min(Number(fireStepDownYear) || 10, Math.max(1, (Number(fireHorizon) || 20) - 1));
+
+  // Simulation Monte-Carlo déterministe (PRNG Mulberry32) : mode FIRE ou Travail continu (X ans)
   const fireSimulation = useMemo(() => {
-    const years = 40;
+    const isGrowthMode = fireMode === 'growth';
+    const years = isGrowthMode ? Math.max(2, Number(fireHorizon) || 20) : 40;
     const simulations = 500;
     const mu = fireRendement / 100;
     const sigma = fireVolatilite / 100;
     const infl = fireInflation / 100;
     const swr = fireSwr / 100;
     const coastH = Number(fireCoastHorizon) || 30;
+    const stepYear = Math.min(Number(fireStepDownYear) || 10, Math.max(1, years - 1));
 
     const monthlyDrift = (mu - 0.5 * sigma * sigma) / 12;
     const monthlyVol = sigma / Math.sqrt(12);
@@ -1962,6 +1994,23 @@ function App() {
 
     const fireTargetConstant = swr > 0 ? (Number(fireDepense) * 12) / swr : 0;
     const realReturnAnnual = ((1 + mu) / (1 + infl)) - 1;
+
+    // Courbe de capital cumulé (initial + versements) pour le mode Travail continu
+    const contribLine = [totalNet];
+    let cInfl = 1.0;
+    let cReal = totalNet;
+    let cNom = totalNet;
+    for (let y = 1; y <= years; y++) {
+      const mReal = (isGrowthMode && fireStepDownEnabled && y > stepYear)
+        ? Number(fireStepDownEpargne)
+        : Number(fireEpargne);
+      for (let m = 1; m <= 12; m++) {
+        cInfl *= monthlyInfl;
+        cReal += mReal;
+        cNom += mReal * cInfl;
+      }
+      contribLine.push(fireRealTerms ? cReal : cNom);
+    }
 
     const rand = mulberry32(20261124);
     const seriesResults = Array(years + 1).fill(0).map(() => []);
@@ -1972,15 +2021,19 @@ function App() {
     for (let s = 0; s < simulations; s++) {
       let currentNominal = totalNet;
       let inflFactor = 1.0;
-      let fireReached = currentNominal >= fireTargetConstant;
+      let fireReached = !isGrowthMode && currentNominal >= fireTargetConstant;
       let fireYear = fireReached ? 0 : null;
 
       const coastFactor0 = Math.pow(Math.max(0.01, 1 + realReturnAnnual), coastH);
-      let coastYear = (currentNominal * coastFactor0 >= fireTargetConstant) ? 0 : null;
+      let coastYear = (!isGrowthMode && currentNominal * coastFactor0 >= fireTargetConstant) ? 0 : null;
 
       seriesResults[0].push(currentNominal);
 
       for (let year = 1; year <= years; year++) {
+        const monthlySavingsReal = (isGrowthMode && fireStepDownEnabled && year > stepYear)
+          ? Number(fireStepDownEpargne)
+          : Number(fireEpargne);
+
         for (let month = 1; month <= 12; month++) {
           inflFactor *= monthlyInfl;
           const u1 = Math.max(1e-12, rand());
@@ -1988,29 +2041,34 @@ function App() {
           const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
           const growth = Math.exp(monthlyDrift + monthlyVol * z);
 
-          const currentReal = currentNominal / inflFactor;
-          if (!fireReached && currentReal >= fireTargetConstant) {
-            fireReached = true;
-            fireYear = year;
-          }
-
-          if (fireReached) {
-            currentNominal = Math.max(0, currentNominal * growth - Number(fireDepense) * inflFactor);
+          if (isGrowthMode) {
+            currentNominal = Math.max(0, currentNominal * growth + monthlySavingsReal * inflFactor);
           } else {
-            currentNominal = currentNominal * growth + Number(fireEpargne) * inflFactor;
+            const currentReal = currentNominal / inflFactor;
+            if (!fireReached && currentReal >= fireTargetConstant) {
+              fireReached = true;
+              fireYear = year;
+            }
+            if (fireReached) {
+              currentNominal = Math.max(0, currentNominal * growth - Number(fireDepense) * inflFactor);
+            } else {
+              currentNominal = currentNominal * growth + Number(fireEpargne) * inflFactor;
+            }
           }
         }
 
         const realEndOfYear = currentNominal / inflFactor;
-        if (!fireReached && realEndOfYear >= fireTargetConstant) {
-          fireReached = true;
-          fireYear = year;
-        }
-        if (coastYear === null) {
-          const remainingCoastYears = Math.max(0, coastH - year);
-          const coastProjected = realEndOfYear * Math.pow(Math.max(0.01, 1 + realReturnAnnual), remainingCoastYears);
-          if (coastProjected >= fireTargetConstant) {
-            coastYear = year;
+        if (!isGrowthMode) {
+          if (!fireReached && realEndOfYear >= fireTargetConstant) {
+            fireReached = true;
+            fireYear = year;
+          }
+          if (coastYear === null) {
+            const remainingCoastYears = Math.max(0, coastH - year);
+            const coastProjected = realEndOfYear * Math.pow(Math.max(0.01, 1 + realReturnAnnual), remainingCoastYears);
+            if (coastProjected >= fireTargetConstant) {
+              coastYear = year;
+            }
           }
         }
 
@@ -2041,15 +2099,33 @@ function App() {
     const medianFireYear = fireReachedYears[Math.floor(simulations * 0.50)];
     const medianCoastYear = coastFireYears[Math.floor(simulations * 0.50)];
 
+    const finalSlice = percentiles[years] || { p10: totalNet, p50: totalNet, p90: totalNet };
+    const finalContrib = contribLine[years] || totalNet;
+    const midYear = Math.max(1, Math.round(years / 2));
+    const midSlice = percentiles[midYear] || finalSlice;
+
     return {
+      years,
       percentiles,
       targetLine,
+      contribLine,
       fireTargetConstant,
       medianFireYear: medianFireYear <= years ? medianFireYear : null,
       medianCoastYear: medianCoastYear <= years ? medianCoastYear : null,
-      survivalRate: (survivedCount / simulations) * 100
+      survivalRate: (survivedCount / simulations) * 100,
+      finalP10: finalSlice.p10,
+      finalP50: finalSlice.p50,
+      finalP90: finalSlice.p90,
+      finalContrib,
+      finalMedianGain: finalSlice.p50 - finalContrib,
+      midYear,
+      midP50: midSlice.p50
     };
-  }, [totalNet, fireEpargne, fireRendement, fireVolatilite, fireInflation, fireDepense, fireSwr, fireRealTerms, fireCoastHorizon]);
+  }, [
+    fireMode, fireHorizon, fireStepDownEnabled, fireStepDownYear, fireStepDownEpargne,
+    totalNet, fireEpargne, fireRendement, fireVolatilite, fireInflation,
+    fireDepense, fireSwr, fireRealTerms, fireCoastHorizon
+  ]);
 
   const filteredHistory = useMemo(() => {
     if (!historyData || !historyData.length) return [];
@@ -2083,7 +2159,6 @@ function App() {
     return [...filteredPositions].sort((a,b) => b.value_eur - a.value_eur).slice(0, 5);
   }, [filteredPositions]);
 
-  // Prix unitaires implicites en EUR déduits des positions existantes (value_eur / quantity)
   const impliedTickerPrices = useMemo(() => {
     const map = {};
     positions.forEach(p => {
@@ -2102,7 +2177,6 @@ function App() {
   sortedChartData.forEach(d => { if (TARGET_CATEGORIES.includes(d[0])) { actualPctData[d[0]] = totalCategorized > 0 ? (d[1] / totalCategorized) * 100 : 0; } });
   const currentTargetTotal = TARGET_CATEGORIES.reduce((sum, cat) => sum + Number(tempTargets[cat]?.pct || 0), 0);
 
-  // Lot 3 : Rééquilibrage Cash-Flow Only sur catégories éligibles + calcul d'ordres entiers
   const rebalancePlan = useMemo(() => {
     if (!showRebalance) return { orders: [], excluded: [], totalLeftover: 0, hasOrdersWithShares: false };
     let amountLeft = Number(rebalanceAmount);
@@ -2779,8 +2853,25 @@ function App() {
           <div className="animate-in">
             <div className="card">
               <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px'}}>
-                <div className="ap-label">Simulateur FIRE (Monte-Carlo)</div>
+                <div className="ap-label">{fireMode === 'growth' ? 'Projection Patrimoniale (Monte-Carlo)' : 'Simulateur FIRE (Monte-Carlo)'}</div>
                 <div style={{fontSize: '0.75rem', color: 'var(--gold)', fontWeight: '600'}}>Périmètre : {ownerFilter}{showPro ? ' + Pro' : ''}</div>
+              </div>
+
+              <div className="segmented-toggle">
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (fireMode === 'fire' ? 'active' : '')}
+                  onClick={() => updateFireSettings({ mode: 'fire' })}
+                >
+                  FIRE (Arrêt travail)
+                </button>
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (fireMode === 'growth' ? 'active' : '')}
+                  onClick={() => updateFireSettings({ mode: 'growth' })}
+                >
+                  Travail continu (X ans)
+                </button>
               </div>
 
               <div className="fire-alloc-banner">
@@ -2821,15 +2912,75 @@ function App() {
                 </button>
               </div>
 
+              {fireMode === 'growth' && (
+                <div className="slider-container">
+                  <div className="slider-header">
+                    <span className="slider-label">Horizon de projection</span>
+                    <span className="slider-value">{fireHorizon} ans ({currentYear + Number(fireHorizon)})</span>
+                  </div>
+                  <input type="range" min="2" max="40" step="1" value={fireHorizon} onChange={e => updateFireSettings({ horizon: Number(e.target.value) })} />
+                </div>
+              )}
+
               <div className="slider-container">
-                <div className="slider-header"><span className="slider-label">Épargne mensuelle (avant FIRE)</span><span className="slider-value">{hideBalances ? '••••' : Number(fireEpargne).toLocaleString('fr-FR') + ' €'}</span></div>
+                <div className="slider-header">
+                  <span className="slider-label">{fireMode === 'growth' ? 'Épargne mensuelle actuelle' : 'Épargne mensuelle (avant FIRE)'}</span>
+                  <span className="slider-value">{hideBalances ? '••••' : Number(fireEpargne).toLocaleString('fr-FR') + ' €'}</span>
+                </div>
                 <input type="range" min="0" max="20000" step="100" value={fireEpargne} onChange={e => updateFireSettings({ epargne: Number(e.target.value) })} disabled={hideBalances} />
               </div>
 
-              <div className="slider-container">
-                <div className="slider-header"><span className="slider-label">Dépense mensuelle cible (rente)</span><span className="slider-value">{hideBalances ? '••••' : Number(fireDepense).toLocaleString('fr-FR') + ' €'}</span></div>
-                <input type="range" min="1000" max="15000" step="100" value={fireDepense} onChange={e => updateFireSettings({ depense: Number(e.target.value) })} disabled={hideBalances} />
-              </div>
+              {fireMode === 'growth' ? (
+                <div className="stepdown-box">
+                  <label style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-white)', cursor: 'pointer'}}>
+                    <input
+                      type="checkbox"
+                      checked={fireStepDownEnabled}
+                      onChange={e => updateFireSettings({ stepDownEnabled: e.target.checked })}
+                      style={{accentColor: 'var(--gold)'}}
+                    />
+                    Réduire le rythme plus tard (ex. passage à 80 %)
+                  </label>
+                  {fireStepDownEnabled && (
+                    <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginTop: '14px'}}>
+                      <div className="slider-container" style={{marginBottom: 0}}>
+                        <div className="slider-header">
+                          <span className="slider-label">À partir de</span>
+                          <span className="slider-value">+{effectiveStepDownYear}a ({currentYear + effectiveStepDownYear})</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="1"
+                          max={Math.max(1, Number(fireHorizon) - 1)}
+                          step="1"
+                          value={effectiveStepDownYear}
+                          onChange={e => updateFireSettings({ stepDownYear: Number(e.target.value) })}
+                        />
+                      </div>
+                      <div className="slider-container" style={{marginBottom: 0}}>
+                        <div className="slider-header">
+                          <span className="slider-label">Épargne ensuite</span>
+                          <span className="slider-value">{hideBalances ? '••••' : Number(fireStepDownEpargne).toLocaleString('fr-FR') + ' €'}</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="0"
+                          max="20000"
+                          step="100"
+                          value={fireStepDownEpargne}
+                          onChange={e => updateFireSettings({ stepDownEpargne: Number(e.target.value) })}
+                          disabled={hideBalances}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="slider-container">
+                  <div className="slider-header"><span className="slider-label">Dépense mensuelle cible (rente)</span><span className="slider-value">{hideBalances ? '••••' : Number(fireDepense).toLocaleString('fr-FR') + ' €'}</span></div>
+                  <input type="range" min="1000" max="15000" step="100" value={fireDepense} onChange={e => updateFireSettings({ depense: Number(e.target.value) })} disabled={hideBalances} />
+                </div>
+              )}
 
               <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px'}}>
                 <div className="slider-container">
@@ -2842,75 +2993,146 @@ function App() {
                 </div>
               </div>
 
-              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px'}}>
+              {fireMode === 'growth' ? (
                 <div className="slider-container">
                   <div className="slider-header"><span className="slider-label">Inflation</span><span className="slider-value">{fireInflation} %</span></div>
                   <input type="range" min="0" max="6" step="0.2" value={fireInflation} onChange={e => updateFireSettings({ inflation: Number(e.target.value) })} disabled={hideBalances} />
                 </div>
-                <div className="slider-container">
-                  <div className="slider-header"><span className="slider-label">Taux retrait (SWR)</span><span className="slider-value">{fireSwr} %</span></div>
-                  <input type="range" min="2.5" max="5.0" step="0.1" value={fireSwr} onChange={e => updateFireSettings({ swr: Number(e.target.value) })} disabled={hideBalances} />
+              ) : (
+                <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px'}}>
+                  <div className="slider-container">
+                    <div className="slider-header"><span className="slider-label">Inflation</span><span className="slider-value">{fireInflation} %</span></div>
+                    <input type="range" min="0" max="6" step="0.2" value={fireInflation} onChange={e => updateFireSettings({ inflation: Number(e.target.value) })} disabled={hideBalances} />
+                  </div>
+                  <div className="slider-container">
+                    <div className="slider-header"><span className="slider-label">Taux retrait (SWR)</span><span className="slider-value">{fireSwr} %</span></div>
+                    <input type="range" min="2.5" max="5.0" step="0.1" value={fireSwr} onChange={e => updateFireSettings({ swr: Number(e.target.value) })} disabled={hideBalances} />
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="fire-result" style={{marginTop: '4px', marginBottom: '16px'}}>
-                <div className="fire-box">
-                  <div className="fire-box-label">Capital cible FIRE (aujourd'hui)</div>
-                  <div className="fire-box-value">{formatMoney(fireSimulation.fireTargetConstant)}</div>
-                  <div className="fire-box-sub">Rente de {formatMoney(fireDepense)} / mois à {fireSwr}%</div>
-                </div>
-                <div className="fire-box">
-                  <div className="fire-box-label">Atteinte FIRE (Médiane P50)</div>
-                  <div className="fire-box-value" style={{color: fireSimulation.medianFireYear !== null ? 'var(--green)' : 'var(--gold)'}}>
-                    {fireSimulation.medianFireYear === 0
-                      ? 'Déjà atteint'
-                      : fireSimulation.medianFireYear !== null
-                        ? `${currentYear + fireSimulation.medianFireYear} (+${fireSimulation.medianFireYear} ans)`
-                        : '> 40 ans'}
+              {fireMode === 'growth' ? (
+                <>
+                  <div className="fire-result" style={{marginTop: '4px', marginBottom: '16px'}}>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Patrimoine médian ({currentYear + fireSimulation.years})</div>
+                      <div className="fire-box-value">{formatMoney(fireSimulation.finalP50)}</div>
+                      <div className="fire-box-sub">Dans {fireSimulation.years} ans ({fireRealTerms ? '€ constants' : '€ courants'})</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Gains de marché (Médian)</div>
+                      <div className="fire-box-value" style={{color: fireSimulation.finalMedianGain >= 0 ? 'var(--green)' : 'var(--red)'}}>
+                        {hideBalances ? '••••••' : `${fireSimulation.finalMedianGain >= 0 ? '+' : ''}${Math.round(fireSimulation.finalMedianGain).toLocaleString('fr-FR')} €`}
+                      </div>
+                      <div className="fire-box-sub">Capital cumulé : {formatMoney(fireSimulation.finalContrib)}</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Pire scénario à +{fireSimulation.years}a (P10)</div>
+                      <div className="fire-box-value" style={{color: 'var(--red)'}}>{formatMoney(fireSimulation.finalP10)}</div>
+                      <div className="fire-box-sub">10 % des scénarios en dessous</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Favorable à +{fireSimulation.years}a (P90)</div>
+                      <div className="fire-box-value" style={{color: 'var(--green)'}}>{formatMoney(fireSimulation.finalP90)}</div>
+                      <div className="fire-box-sub">10 % des scénarios au-dessus</div>
+                    </div>
                   </div>
-                  <div className="fire-box-sub">Arrêt épargne & début rente</div>
-                </div>
-                <div className="fire-box">
-                  <div className="fire-box-label" style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px'}}>
-                    <span>Coast FIRE</span>
-                    <select
-                      value={fireCoastHorizon}
-                      onChange={e => updateFireSettings({ coastHorizon: Number(e.target.value) })}
-                      style={{background: 'var(--input-bg)', color: 'var(--gold)', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.68rem', padding: '1px 4px'}}
-                    >
-                      {[15, 20, 25, 30, 35].map(h => <option key={h} value={h}>{h} ans</option>)}
-                    </select>
-                  </div>
-                  <div className="fire-box-value">
-                    {fireSimulation.medianCoastYear === 0
-                      ? 'Déjà atteint'
-                      : fireSimulation.medianCoastYear !== null
-                        ? `${currentYear + fireSimulation.medianCoastYear} (+${fireSimulation.medianCoastYear} ans)`
-                        : '> 40 ans'}
-                  </div>
-                  <div className="fire-box-sub">Capital autonome sans ajout</div>
-                </div>
-                <div className="fire-box">
-                  <div className="fire-box-label">Survie du capital à 40 ans</div>
-                  <div className="fire-box-value" style={{color: fireSimulation.survivalRate >= 85 ? 'var(--green)' : fireSimulation.survivalRate >= 70 ? 'var(--gold)' : 'var(--red)'}}>
-                    {fireSimulation.survivalRate.toFixed(1)} %
-                  </div>
-                  <div className="fire-box-sub">Sur 500 scénarios avec rente</div>
-                </div>
-              </div>
-              
-              <FireMonteCarloChart mcData={fireSimulation.percentiles} fireTargetLine={fireSimulation.targetLine} color={currentThemeColor} hideBalances={hideBalances} />
 
-              <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '10px', textAlign: 'center'}}>
-                * 500 trajectoires log-normales ({fireRealTerms ? 'euros constants' : 'euros courants'}). L'épargne bascule automatiquement en rente dès l'atteinte du seuil FIRE.
-              </div>
+                  <FireMonteCarloChart
+                    mcData={fireSimulation.percentiles}
+                    referenceLine={fireSimulation.contribLine}
+                    referenceLabel="Capital cumulé"
+                    referenceColor="#94A3B8"
+                    color={currentThemeColor}
+                    hideBalances={hideBalances}
+                  />
 
-              <div className="fire-result" style={{marginTop: '16px'}}>
-                <div className="fire-box"><div className="fire-box-label">Dans 10 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[10]?.p50 || 0)}</div></div>
-                <div className="fire-box"><div className="fire-box-label">Dans 20 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[20]?.p50 || 0)}</div></div>
-                <div className="fire-box"><div className="fire-box-label">Pire scénario à 20 ans</div><div className="fire-box-value" style={{color: 'var(--red)'}}>{formatMoney(fireSimulation.percentiles[20]?.p10 || 0)}</div></div>
-                <div className="fire-box"><div className="fire-box-label">Favorable à 20 ans</div><div className="fire-box-value" style={{color: 'var(--green)'}}>{formatMoney(fireSimulation.percentiles[20]?.p90 || 0)}</div></div>
-              </div>
+                  <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '10px', textAlign: 'center'}}>
+                    * 500 trajectoires log-normales ({fireRealTerms ? 'euros constants' : 'euros courants'}) sans retrait{fireStepDownEnabled ? `, avec réduction d'épargne à partir de ${currentYear + effectiveStepDownYear}` : ''}.
+                  </div>
+
+                  <div className="fire-result" style={{marginTop: '16px'}}>
+                    <div className="fire-box">
+                      <div className="fire-box-label">À mi-parcours (+{fireSimulation.midYear} ans)</div>
+                      <div className="fire-box-value">{formatMoney(fireSimulation.midP50)}</div>
+                      <div className="fire-box-sub">Médian en {currentYear + fireSimulation.midYear}</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Rente indicative à +{fireSimulation.years} ans</div>
+                      <div className="fire-box-value">{formatMoney((fireSimulation.finalP50 * 0.035) / 12)} / mois</div>
+                      <div className="fire-box-sub">À 3,5 % / an sur le médian</div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="fire-result" style={{marginTop: '4px', marginBottom: '16px'}}>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Capital cible FIRE (aujourd'hui)</div>
+                      <div className="fire-box-value">{formatMoney(fireSimulation.fireTargetConstant)}</div>
+                      <div className="fire-box-sub">Rente de {formatMoney(fireDepense)} / mois à {fireSwr}%</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Atteinte FIRE (Médiane P50)</div>
+                      <div className="fire-box-value" style={{color: fireSimulation.medianFireYear !== null ? 'var(--green)' : 'var(--gold)'}}>
+                        {fireSimulation.medianFireYear === 0
+                          ? 'Déjà atteint'
+                          : fireSimulation.medianFireYear !== null
+                            ? `${currentYear + fireSimulation.medianFireYear} (+${fireSimulation.medianFireYear} ans)`
+                            : '> 40 ans'}
+                      </div>
+                      <div className="fire-box-sub">Arrêt épargne & début rente</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label" style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px'}}>
+                        <span>Coast FIRE</span>
+                        <select
+                          value={fireCoastHorizon}
+                          onChange={e => updateFireSettings({ coastHorizon: Number(e.target.value) })}
+                          style={{background: 'var(--input-bg)', color: 'var(--gold)', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.68rem', padding: '1px 4px'}}
+                        >
+                          {[15, 20, 25, 30, 35].map(h => <option key={h} value={h}>{h} ans</option>)}
+                        </select>
+                      </div>
+                      <div className="fire-box-value">
+                        {fireSimulation.medianCoastYear === 0
+                          ? 'Déjà atteint'
+                          : fireSimulation.medianCoastYear !== null
+                            ? `${currentYear + fireSimulation.medianCoastYear} (+${fireSimulation.medianCoastYear} ans)`
+                            : '> 40 ans'}
+                      </div>
+                      <div className="fire-box-sub">Capital autonome sans ajout</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Survie du capital à 40 ans</div>
+                      <div className="fire-box-value" style={{color: fireSimulation.survivalRate >= 85 ? 'var(--green)' : fireSimulation.survivalRate >= 70 ? 'var(--gold)' : 'var(--red)'}}>
+                        {fireSimulation.survivalRate.toFixed(1)} %
+                      </div>
+                      <div className="fire-box-sub">Sur 500 scénarios avec rente</div>
+                    </div>
+                  </div>
+                  
+                  <FireMonteCarloChart
+                    mcData={fireSimulation.percentiles}
+                    referenceLine={fireSimulation.targetLine}
+                    referenceLabel="Seuil FIRE"
+                    referenceColor="#10B981"
+                    color={currentThemeColor}
+                    hideBalances={hideBalances}
+                  />
+
+                  <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '10px', textAlign: 'center'}}>
+                    * 500 trajectoires log-normales ({fireRealTerms ? 'euros constants' : 'euros courants'}). L'épargne bascule automatiquement en rente dès l'atteinte du seuil FIRE.
+                  </div>
+
+                  <div className="fire-result" style={{marginTop: '16px'}}>
+                    <div className="fire-box"><div className="fire-box-label">Dans 10 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[10]?.p50 || 0)}</div></div>
+                    <div className="fire-box"><div className="fire-box-label">Dans 20 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[20]?.p50 || 0)}</div></div>
+                    <div className="fire-box"><div className="fire-box-label">Pire scénario à 20 ans</div><div className="fire-box-value" style={{color: 'var(--red)'}}>{formatMoney(fireSimulation.percentiles[20]?.p10 || 0)}</div></div>
+                    <div className="fire-box"><div className="fire-box-label">Favorable à 20 ans</div><div className="fire-box-value" style={{color: 'var(--green)'}}>{formatMoney(fireSimulation.percentiles[20]?.p90 || 0)}</div></div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
