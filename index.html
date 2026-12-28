@@ -343,7 +343,7 @@ if (window.location.search.includes('debug=1')) {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
+    padding: 6px 11px;
     border-radius: 999px;
     cursor: pointer;
     font-size: 0.72rem;
@@ -359,6 +359,440 @@ if (window.location.search.includes('debug=1')) {
   }
 
   .sidebar-brand, .sidebar-footer { display: none; }
+
+  /* =========================================================
+     DESIGN POLISH — TYPOGRAPHIE, CARTES, ALLOCATION & TABLEAUX
+     ========================================================= */
+  :root {
+    --text-light: #9EAEC4;
+    --surface-subtle: rgba(255, 255, 255, 0.025);
+    --surface-hover: rgba(255, 255, 255, 0.045);
+    --table-head-bg: rgba(255, 255, 255, 0.035);
+    --sticky-bg: #111824;
+  }
+  body.light-theme {
+    --text-light: #5A6A80;
+    --surface-subtle: rgba(15, 23, 42, 0.025);
+    --surface-hover: rgba(15, 23, 42, 0.045);
+    --table-head-bg: rgba(15, 23, 42, 0.04);
+    --sticky-bg: #FFFFFF;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.48;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .total-amount,
+  .ap-value,
+  .perf-badge,
+  .donut-center-val,
+  .legend-amount,
+  .legend-percent,
+  .matrix-table,
+  .matrix-total-pill,
+  .update-table,
+  .table-input,
+  .total-input,
+  .small-input,
+  .slider-value,
+  .fire-box-value,
+  .target-bar-label,
+  .rebalance-order-row,
+  .log-row {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .card {
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  body.light-theme .card {
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .card-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .subtle-pill {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-light);
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ap-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .hero-amount-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .total-amount {
+    font-size: 2.7rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 0;
+  }
+  .ap-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .perf-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-left: 0;
+  }
+
+  /* Barre de filtres Dashboard */
+  .dash-filter-right {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .wealth-mode-toggle {
+    margin-bottom: 0 !important;
+    flex: 1;
+    min-width: 215px;
+    max-width: 280px;
+  }
+  .wealth-mode-toggle .segmented-btn {
+    white-space: nowrap;
+    padding: 7px 10px;
+  }
+
+  /* Carte Allocation par Catégorie — Donut centré + jauge par catégorie (jamais écrasé) */
+  .allocation-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .donut-stage {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    margin: 2px auto 0 auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .donut-stage .chart-donut {
+    width: 100%;
+    height: 100%;
+  }
+  .donut-center-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 18px;
+  }
+  .donut-center-mode {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-light);
+  }
+  .donut-center-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-top: 2px;
+    line-height: 1.15;
+  }
+  .legend-custom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .legend-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .legend-item:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-color);
+  }
+  .legend-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .legend-color {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .legend-name {
+    display: flex;
+    align-items: center;
+    color: var(--text-white);
+    font-size: 0.82rem;
+    font-weight: 500;
+    min-width: 0;
+    flex: 1;
+  }
+  .legend-label-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .legend-metrics {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .legend-amount {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  .legend-percent {
+    min-width: 44px;
+    text-align: right;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-white);
+  }
+  .legend-bar-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--border-color);
+    overflow: hidden;
+  }
+  .legend-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Conteneur unifié pour tous les tableaux */
+  .table-frame {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-subtle);
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-frame-saisie { margin-top: 8px; }
+
+  /* Matrice d'Exposition — pleine largeur */
+  .matrix-card { padding: 22px 18px !important; }
+  .matrix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .matrix-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .matrix-total-pill {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    background: var(--gold-trans);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .matrix-total-pill strong { color: var(--gold); font-weight: 700; }
+  .matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0;
+    font-size: 0.76rem;
+    table-layout: auto;
+  }
+  .matrix-table thead th {
+    background: var(--table-head-bg);
+    text-align: right;
+    padding: 11px 10px;
+    color: var(--text-light);
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+  .matrix-table thead th:first-child {
+    text-align: left;
+    min-width: 116px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-table tbody td {
+    padding: 11px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-white);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.18s ease;
+  }
+  .matrix-table tbody tr:last-child td { border-bottom: none; }
+  .matrix-table tbody tr:nth-child(even) td { background: var(--surface-subtle); }
+  .matrix-table tbody tr:hover td { background: var(--surface-hover); }
+  .matrix-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-white);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-table tbody td.empty-val {
+    color: var(--text-light);
+    opacity: 0.32;
+    font-weight: 400;
+  }
+  .matrix-table td.neg-val {
+    color: var(--red) !important;
+    font-weight: 600;
+  }
+  .matrix-table th.col-total,
+  .matrix-table td.col-total {
+    background: rgba(212, 175, 55, 0.06);
+    border-left: 1px solid var(--border-color);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .matrix-table th.col-share,
+  .matrix-table td.col-share {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.74rem;
+    padding-left: 8px;
+    padding-right: 12px;
+  }
+  .matrix-table tfoot td {
+    padding: 12px 10px;
+    text-align: right;
+    font-weight: 700;
+    color: var(--text-white);
+    background: var(--table-head-bg);
+    border-top: 1.5px solid var(--gold);
+    white-space: nowrap;
+  }
+  .matrix-table tfoot td:first-child {
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-cat-cell { display: inline-flex; align-items: center; gap: 8px; }
+  .matrix-cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Tableaux de saisie */
+  .update-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0; }
+  .update-table thead th {
+    background: var(--table-head-bg);
+    padding: 10px 10px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+  .update-table tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-white);
+    vertical-align: middle;
+    transition: background-color 0.16s ease;
+  }
+  .update-table tbody tr:nth-child(even) td { background: var(--surface-subtle); }
+  .update-table tbody tr:hover td { background: var(--surface-hover); }
+  .update-table tbody tr:last-child td { border-bottom: none; }
+  .table-input { height: 34px; padding: 6px 8px; border-radius: 8px; font-size: 0.86rem; }
+  .table-input:focus { box-shadow: 0 0 0 2px var(--gold-trans); }
+  .ccy-select, .small-input { height: 34px; border-radius: 8px; }
+  .quick-btn, .btn-sync-single { width: 30px; height: 30px; border-radius: 8px; }
+  .contract-header { padding-top: 14px; margin-top: 14px; }
+  .contract-title { font-weight: 600; font-size: 0.96rem; letter-spacing: -0.005em; }
+
+  /* Journal & FIRE */
+  .log-row { padding: 10px 6px; border-radius: 8px; transition: background-color 0.16s ease; }
+  .log-row:hover { background: var(--surface-hover); }
+  .fire-box { padding: 15px 12px; }
+  .fire-box-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; }
+  .fire-box-value { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .target-bar-label { font-weight: 500; font-size: 0.83rem; }
 
   /* Conteneurs neutres en mode téléphone (par défaut) */
   .dash-bento-top,
@@ -376,47 +810,68 @@ if (window.location.search.includes('debug=1')) {
 
   /* =========================================================
      MODE TABLETTE / ORDINATEUR (activé via body.desktop-mode)
+     — Breakpoints recalibrés pour Tablette Portrait (680-1099px)
+       & Tablette Paysage / Ordinateur (>= 1100px)
      ========================================================= */
   body.desktop-mode .app-container {
-    max-width: 1260px;
-    padding: 24px 28px 96px 28px;
+    max-width: 1320px;
+    padding: 22px 26px 106px 26px;
   }
-  body.desktop-mode .card {
-    min-width: 0;
-  }
-  body.desktop-mode .header {
-    padding: 4px 0 22px 0;
-  }
-  body.desktop-mode .header h2 {
-    font-size: 1.75rem;
-  }
-  body.desktop-mode .bottom-nav-inner {
-    max-width: 680px;
+  body.desktop-mode .card { min-width: 0; }
+  body.desktop-mode .header { padding: 4px 0 20px 0; }
+  body.desktop-mode .header h2 { font-size: 1.75rem; }
+
+  /* Tablette Portrait & Intermédiaire (680px - 1099px) : barre de navigation flottante en bas pour garder 100% de largeur */
+  @media (min-width: 680px) and (max-width: 1099px) {
+    body.desktop-mode .bottom-nav {
+      left: 50%;
+      right: auto;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(560px, calc(100vw - 32px));
+      height: 68px;
+      border-radius: 22px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-3d);
+      padding: 0 8px;
+    }
+    body.desktop-mode .bottom-nav-inner { max-width: none; }
+    body.desktop-mode .nav-indicator::before { width: 28px; }
   }
 
-  /* Grilles multi-colonnes dès 680px (tablette portrait & paysage, ordinateur) */
-  @media (min-width: 680px) {
+  /* Grilles Tablette & PC (>= 700px) */
+  @media (min-width: 700px) {
     body.desktop-mode .filters-container {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
     }
     body.desktop-mode .owner-filter {
       width: auto;
-      min-width: 280px;
       padding-bottom: 0;
+      flex: 0 0 auto;
+    }
+    body.desktop-mode .owner-btn {
+      flex: 0 0 auto;
+      padding: 8px 20px;
     }
     body.desktop-mode .dash-filter-right {
-      width: auto !important;
-      flex: 1;
-      justify-content: flex-end !important;
-      gap: 12px !important;
+      width: auto;
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    body.desktop-mode .wealth-mode-toggle {
+      flex: 0 0 auto;
+      min-width: 256px;
     }
 
-    /* Dashboard Bento 2 colonnes */
+    /* Dashboard Bento Top : 2 colonnes équilibrées, Allocation propre et aérée */
     body.desktop-mode .dash-bento-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 20px;
       align-items: stretch;
       margin-bottom: 20px;
@@ -424,63 +879,84 @@ if (window.location.search.includes('debug=1')) {
     body.desktop-mode .dash-bento-bottom {
       display: block;
     }
-    body.desktop-mode .dash-bento-top > .card,
-    body.desktop-mode .dash-bento-bottom > .card {
+    body.desktop-mode .card-patrimoine {
       margin-bottom: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
-    body.desktop-mode .history-chart-container {
-      height: 220px;
+    body.desktop-mode .card-patrimoine .history-chart-flex {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 225px;
     }
-    body.desktop-mode .chart-donut {
-      width: 165px;
-      height: 165px;
+    body.desktop-mode .card-patrimoine .history-chart-container {
+      height: 100%;
+      min-height: 215px;
     }
-    body.desktop-mode .allocation-container {
-      gap: 24px;
-      margin-top: auto;
-      margin-bottom: auto;
+    body.desktop-mode .card-allocation {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    body.desktop-mode .card-allocation .allocation-container {
+      flex: 1;
+      justify-content: flex-start;
+      gap: 18px;
+      margin-top: 4px;
+    }
+    body.desktop-mode .donut-stage {
+      width: 176px;
+      height: 176px;
+    }
+    body.desktop-mode .donut-center-val {
+      font-size: 1.38rem;
     }
     body.desktop-mode .legend-item {
-      font-size: 0.86rem;
+      padding: 7px 10px;
     }
-    body.desktop-mode .matrix-card {
-      padding: 22px 20px !important;
+    body.desktop-mode .legend-name {
+      font-size: 0.85rem;
     }
-    body.desktop-mode .matrix-table {
-      font-size: 0.78rem;
+    body.desktop-mode .legend-amount {
+      font-size: 0.8rem;
     }
-    body.desktop-mode .matrix-table th,
-    body.desktop-mode .matrix-table td {
-      padding: 8px 6px;
+    body.desktop-mode .legend-percent {
+      font-size: 0.85rem;
+      min-width: 48px;
+    }
+    body.desktop-mode .total-amount {
+      font-size: 3.05rem;
     }
 
-    /* Onglet Saisie en 2 colonnes + barre d'actions horizontale */
-    body.desktop-mode .saisie-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
+    /* Matrice d'Exposition grand format */
+    body.desktop-mode .matrix-card {
+      padding: 26px 26px !important;
+      margin-bottom: 0;
     }
-    body.desktop-mode .saisie-top-bar .filters-container {
-      margin-bottom: 0 !important;
-      flex: 1;
+    body.desktop-mode .matrix-table {
+      font-size: 0.85rem;
     }
-    body.desktop-mode .saisie-top-bar .segmented-toggle {
-      margin-bottom: 0 !important;
-      min-width: 280px;
-      max-width: 340px;
+    body.desktop-mode .matrix-table thead th {
+      font-size: 0.72rem;
+      padding: 13px 14px;
     }
+    body.desktop-mode .matrix-table tbody td,
+    body.desktop-mode .matrix-table tfoot td {
+      padding: 13px 14px;
+    }
+    body.desktop-mode .matrix-table thead th:first-child {
+      min-width: 168px;
+    }
+
+    /* Saisie sur tablette / PC */
     body.desktop-mode .saisie-actions-stack {
       flex-direction: row;
       align-items: center;
     }
-    body.desktop-mode .saisie-actions-group {
-      flex: 1;
-    }
+    body.desktop-mode .saisie-actions-group { flex: 1; }
     body.desktop-mode .saisie-envelopes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -488,79 +964,68 @@ if (window.location.search.includes('debug=1')) {
       align-items: start;
       margin-bottom: 16px;
     }
-    body.desktop-mode .saisie-envelopes-grid > .card {
-      margin-bottom: 0 !important;
-    }
-    body.desktop-mode .saisie-envelopes-grid > .card.envelope-card-expanded {
-      grid-column: 1 / -1;
-    }
-    body.desktop-mode .table-input {
-      width: 112px;
-    }
-    body.desktop-mode .small-input {
-      width: 78px;
-    }
-    body.desktop-mode .saisie-secondary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: start;
-    }
-    body.desktop-mode .saisie-secondary-grid > .card {
-      margin-bottom: 0 !important;
-    }
+    body.desktop-mode .saisie-envelopes-grid > .card { margin-bottom: 0 !important; }
+    body.desktop-mode .saisie-envelopes-grid > .card.envelope-card-expanded { grid-column: 1 / -1; }
+    body.desktop-mode .table-input { width: 112px; }
+    body.desktop-mode .small-input { width: 78px; }
+    body.desktop-mode .update-table thead th { padding: 11px 14px; font-size: 0.7rem; }
+    body.desktop-mode .update-table tbody td { padding: 13px 14px; font-size: 0.88rem; }
 
-    /* Onglet Cible en 2 colonnes */
-    body.desktop-mode .cible-grid.has-rebalance {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: start;
-    }
-    body.desktop-mode .cible-grid.has-rebalance > .card {
-      margin-bottom: 0;
-    }
+    /* Cible & Journal */
     body.desktop-mode .cible-edit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px 24px;
     }
-
-    /* Onglet FIRE / Projection en cockpit 2 colonnes */
-    body.desktop-mode .fire-split {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
-      gap: 28px;
-      align-items: start;
-    }
-    body.desktop-mode .fire-results-col {
-      position: sticky;
-      top: 20px;
-      min-width: 0;
-    }
-    body.desktop-mode .fire-controls-col {
-      min-width: 0;
-    }
-    body.desktop-mode .fire-chart-wrap .history-chart-container {
-      height: 290px !important;
-    }
-
-    /* Onglet Journal en 2 colonnes */
     body.desktop-mode .journal-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       align-items: start;
     }
-    body.desktop-mode .journal-grid > div {
-      margin-bottom: 0 !important;
-    }
+    body.desktop-mode .journal-grid > div { margin-bottom: 0 !important; }
   }
 
-  /* Barre latérale gauche fixe en mode Tablette/PC sur grands écrans (>= 820px) */
-  @media (min-width: 820px) {
+  /* Grilles 2 colonnes exigeant davantage d'aisance (>= 840px) */
+  @media (min-width: 840px) {
+    body.desktop-mode .saisie-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    body.desktop-mode .saisie-top-bar .filters-container { margin-bottom: 0 !important; flex: 1; }
+    body.desktop-mode .saisie-top-bar .segmented-toggle { margin-bottom: 0 !important; min-width: 280px; max-width: 340px; }
+    body.desktop-mode .saisie-secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    body.desktop-mode .saisie-secondary-grid > .card { margin-bottom: 0 !important; }
+    body.desktop-mode .cible-grid.has-rebalance {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    body.desktop-mode .cible-grid.has-rebalance > .card { margin-bottom: 0; }
+    body.desktop-mode .fire-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 28px;
+      align-items: start;
+    }
+    body.desktop-mode .fire-results-col { position: sticky; top: 20px; min-width: 0; }
+    body.desktop-mode .fire-controls-col { min-width: 0; }
+    body.desktop-mode .fire-chart-wrap .history-chart-container { height: 290px !important; }
+  }
+
+  /* Barre latérale gauche fixe sur Tablette Paysage & Ordinateur (>= 1100px) */
+  @media (min-width: 1100px) {
     body.desktop-mode {
-      padding-left: 224px;
+      padding-left: 212px;
     }
     body.desktop-mode .app-container {
       padding: 26px 34px 48px 34px;
@@ -570,8 +1035,10 @@ if (window.location.search.includes('debug=1')) {
       bottom: 0;
       left: 0;
       right: auto;
-      width: 224px;
+      transform: none;
+      width: 212px;
       height: 100vh;
+      border-radius: 0;
       border-top: none;
       border-right: 1px solid var(--border-color);
       flex-direction: column;
@@ -633,12 +1100,8 @@ if (window.location.search.includes('debug=1')) {
       padding: 0 16px;
       height: 52px;
     }
-    body.desktop-mode .nav-item.active svg {
-      transform: scale(1.06);
-    }
-    body.desktop-mode .nav-text {
-      font-size: 0.85rem;
-    }
+    body.desktop-mode .nav-item.active svg { transform: scale(1.06); }
+    body.desktop-mode .nav-text { font-size: 0.85rem; }
     body.desktop-mode .sidebar-footer {
       display: flex;
       flex-direction: column;
@@ -666,419 +1129,6 @@ if (window.location.search.includes('debug=1')) {
     body.desktop-mode .sidebar-mode-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
-    }
-  }
-
-
-  /* =========================================================
-     DESIGN POLISH — TYPOGRAPHIE, CARTES & TABLEAUX
-     ========================================================= */
-  :root {
-    --text-light: #9EAEC4;
-    --surface-subtle: rgba(255, 255, 255, 0.025);
-    --surface-hover: rgba(255, 255, 255, 0.045);
-    --table-head-bg: rgba(255, 255, 255, 0.035);
-    --sticky-bg: #111824;
-  }
-  body.light-theme {
-    --text-light: #5A6A80;
-    --surface-subtle: rgba(15, 23, 42, 0.025);
-    --surface-hover: rgba(15, 23, 42, 0.045);
-    --table-head-bg: rgba(15, 23, 42, 0.04);
-    --sticky-bg: #FFFFFF;
-  }
-
-  body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    line-height: 1.48;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  /* Chiffres tabulaires alignés partout */
-  .total-amount,
-  .ap-value,
-  .perf-badge,
-  .legend-amount,
-  .legend-percent,
-  .matrix-table,
-  .matrix-total-pill,
-  .update-table,
-  .table-input,
-  .total-input,
-  .small-input,
-  .slider-value,
-  .fire-box-value,
-  .target-bar-label,
-  .rebalance-order-row,
-  .log-row {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Hiérarchie typographique & cartes */
-  .header h2 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .card {
-    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-  body.light-theme .card {
-    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  }
-  .ap-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--text-light);
-  }
-  .total-amount {
-    font-size: 2.75rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    margin-top: 6px;
-  }
-  .ap-value {
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .perf-badge {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-
-  /* Légende d'allocation enrichie */
-  .legend-custom {
-    gap: 8px;
-  }
-  .legend-item {
-    font-size: 0.82rem;
-    padding: 4px 6px;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-  }
-  .legend-item:hover {
-    background: var(--surface-hover);
-  }
-  .legend-color {
-    width: 9px;
-    height: 9px;
-    margin-right: 9px;
-    flex-shrink: 0;
-  }
-  .legend-name {
-    color: var(--text-white);
-    font-weight: 500;
-    min-width: 0;
-  }
-  .legend-label-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .legend-metrics {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-  .legend-amount {
-    font-size: 0.74rem;
-    color: var(--text-light);
-    font-weight: 500;
-  }
-  .legend-percent {
-    min-width: 44px;
-    text-align: right;
-    font-weight: 700;
-    color: var(--text-white);
-  }
-
-  /* Conteneur unifié pour tous les tableaux */
-  .table-frame {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--surface-subtle);
-    -webkit-overflow-scrolling: touch;
-  }
-  .table-frame-saisie {
-    margin-top: 8px;
-  }
-
-  /* Matrice d'Exposition — design éditorial pleine largeur */
-  .matrix-card {
-    padding: 22px 18px !important;
-  }
-  .matrix-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .matrix-subtitle {
-    font-size: 0.76rem;
-    color: var(--text-light);
-    margin-top: 4px;
-  }
-  .matrix-total-pill {
-    font-size: 0.78rem;
-    color: var(--text-light);
-    background: var(--gold-trans);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    padding: 5px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .matrix-total-pill strong {
-    color: var(--gold);
-    font-weight: 700;
-  }
-  .matrix-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: 0;
-    font-size: 0.76rem;
-    table-layout: auto;
-  }
-  .matrix-table thead th {
-    background: var(--table-head-bg);
-    text-align: right;
-    padding: 11px 10px;
-    color: var(--text-light);
-    font-size: 0.67rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border-bottom: 1px solid var(--border-color);
-    white-space: nowrap;
-  }
-  .matrix-table thead th:first-child {
-    text-align: left;
-    min-width: 112px;
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--sticky-bg);
-    border-right: 1px solid var(--border-color);
-  }
-  .matrix-table tbody td {
-    padding: 11px 10px;
-    text-align: right;
-    border-bottom: 1px solid var(--border-color);
-    color: var(--text-white);
-    font-weight: 500;
-    white-space: nowrap;
-    transition: background-color 0.18s ease;
-  }
-  .matrix-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .matrix-table tbody tr:nth-child(even) td {
-    background: var(--surface-subtle);
-  }
-  .matrix-table tbody tr:hover td {
-    background: var(--surface-hover);
-  }
-  .matrix-table tbody td:first-child {
-    text-align: left;
-    font-weight: 600;
-    color: var(--text-white);
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background: var(--sticky-bg);
-    border-right: 1px solid var(--border-color);
-  }
-  .matrix-table tbody td.empty-val {
-    color: var(--text-light);
-    opacity: 0.32;
-    font-weight: 400;
-  }
-  .matrix-table th.col-total,
-  .matrix-table td.col-total {
-    background: rgba(212, 175, 55, 0.06);
-    border-left: 1px solid var(--border-color);
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .matrix-table th.col-share,
-  .matrix-table td.col-share {
-    color: var(--text-light);
-    font-weight: 600;
-    font-size: 0.74rem;
-    padding-left: 8px;
-    padding-right: 12px;
-  }
-  .matrix-table tfoot td {
-    padding: 12px 10px;
-    text-align: right;
-    font-weight: 700;
-    color: var(--text-white);
-    background: var(--table-head-bg);
-    border-top: 1.5px solid var(--gold);
-    white-space: nowrap;
-  }
-  .matrix-table tfoot td:first-child {
-    text-align: left;
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--sticky-bg);
-    border-right: 1px solid var(--border-color);
-  }
-  .matrix-cat-cell {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .matrix-cat-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* Tableaux de saisie (Par enveloppe & Tableau unifié) */
-  .update-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: 0;
-  }
-  .update-table thead th {
-    background: var(--table-head-bg);
-    padding: 10px 10px;
-    font-size: 0.67rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--text-light);
-    border-bottom: 1px solid var(--border-color);
-    white-space: nowrap;
-  }
-  .update-table tbody td {
-    padding: 11px 10px;
-    border-bottom: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    color: var(--text-white);
-    vertical-align: middle;
-    transition: background-color 0.16s ease;
-  }
-  .update-table tbody tr:nth-child(even) td {
-    background: var(--surface-subtle);
-  }
-  .update-table tbody tr:hover td {
-    background: var(--surface-hover);
-  }
-  .update-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .table-input {
-    height: 34px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    font-size: 0.86rem;
-  }
-  .table-input:focus {
-    box-shadow: 0 0 0 2px var(--gold-trans);
-  }
-  .ccy-select, .small-input {
-    height: 34px;
-    border-radius: 8px;
-  }
-  .quick-btn, .btn-sync-single {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-  .contract-header {
-    padding-top: 14px;
-    margin-top: 14px;
-  }
-  .contract-title {
-    font-weight: 600;
-    font-size: 0.96rem;
-    letter-spacing: -0.005em;
-  }
-
-  /* Journal & FIRE lisibilité */
-  .log-row {
-    padding: 10px 6px;
-    border-radius: 8px;
-    transition: background-color 0.16s ease;
-  }
-  .log-row:hover {
-    background: var(--surface-hover);
-  }
-  .fire-box {
-    padding: 15px 12px;
-  }
-  .fire-box-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-  .fire-box-value {
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
-  }
-  .target-bar-label {
-    font-weight: 500;
-    font-size: 0.83rem;
-  }
-
-  /* Confort accru sur Tablette / PC en mode desktop-mode */
-  @media (min-width: 680px) {
-    body.desktop-mode .matrix-card {
-      padding: 26px 26px !important;
-    }
-    body.desktop-mode .matrix-table {
-      font-size: 0.85rem;
-    }
-    body.desktop-mode .matrix-table thead th {
-      font-size: 0.72rem;
-      padding: 13px 14px;
-    }
-    body.desktop-mode .matrix-table tbody td,
-    body.desktop-mode .matrix-table tfoot td {
-      padding: 13px 14px;
-    }
-    body.desktop-mode .matrix-table thead th:first-child {
-      min-width: 165px;
-    }
-    body.desktop-mode .update-table thead th {
-      padding: 11px 14px;
-      font-size: 0.7rem;
-    }
-    body.desktop-mode .update-table tbody td {
-      padding: 13px 14px;
-      font-size: 0.88rem;
-    }
-    body.desktop-mode .total-amount {
-      font-size: 3.1rem;
-    }
-    body.desktop-mode .legend-item {
-      font-size: 0.88rem;
-      padding: 5px 8px;
-    }
-    body.desktop-mode .legend-amount {
-      font-size: 0.8rem;
     }
   }
 
@@ -1310,7 +1360,7 @@ const HistoryChart = memo(({ history, color, hideBalances }) => {
     const existing = Chart.getChart(ctx.canvas);
     if (existing) existing.destroy();
     const labels = history.map(h => new Date(h.snapshot_date).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }));
-    const dataPoints = history.map(h => Number(h.total_net));
+    const dataPoints = history.map(h => Number(h.chart_value ?? h.total_net));
     const gradient = ctx.createLinearGradient(0, 0, 0, 180);
     gradient.addColorStop(0, color + '44');
     gradient.addColorStop(1, color + '00');
@@ -1435,7 +1485,7 @@ function App() {
   const [navDirection, setNavDirection] = useState('none');
   const [ownerFilter, setOwnerFilter] = useState('Tous');
   const [showPro, setShowPro] = useState(false);
-  const [viewMode, setViewMode] = useState('nominal');
+  const [wealthMode, setWealthMode] = useState('net'); // 'net' (défaut) | 'brut'
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [layoutMode, setLayoutMode] = useState(() => {
     try { return localStorage.getItem('patrimoine_layout_mode') === 'desktop' ? 'desktop' : 'mobile'; } catch (_) { return 'mobile'; }
@@ -2838,47 +2888,46 @@ function App() {
   const totalPassifs = filteredPositions.filter(p => p.value_eur < 0).reduce((sum, p) => sum + p.value_eur, 0);
   const totalNet = totalActifs + totalPassifs;
 
-  const economicAnalysis = useMemo(() => {
+  const wealthAnalysis = useMemo(() => {
+    const isBrut = wealthMode === 'brut';
     const chartMap = {};
-    const nominalMap = {};
     const matrix = {};
     const envelopes = new Set();
 
     filteredPositions.forEach(p => {
-      let nomCat = p.category;
-      if (nomCat === 'Immobilier Brut') nomCat = 'Immobilier';
-      if (nomCat === 'Dette Immobilière') {
-        nominalMap['Immobilier'] = (nominalMap['Immobilier'] || 0) + p.value_eur;
-      } else if (p.value_eur > 0 || nomCat === 'Immobilier') {
-        nominalMap[nomCat] = (nominalMap[nomCat] || 0) + p.value_eur;
+      const val = Number(p.value_eur || 0);
+      if (val === 0) return;
+
+      // Mode Patrimoine Brut : uniquement les actifs positifs (on ignore toutes les dettes)
+      if (isBrut) {
+        if (val < 0 || p.is_liability || p.category === 'Dette Immobilière' || p.category === 'Dettes Conso') {
+          return;
+        }
+        const cat = p.category === 'Immobilier Brut' ? 'Immobilier' : (p.category || 'Autre');
+        chartMap[cat] = (chartMap[cat] || 0) + val;
+        envelopes.add(p.envelope);
+        if (!matrix[cat]) matrix[cat] = {};
+        matrix[cat][p.envelope] = (matrix[cat][p.envelope] || 0) + val;
+        return;
       }
 
-      const ticker = (p.ticker || '').trim().toUpperCase();
-      const lt = viewMode === 'economic' && ticker ? lookthroughMap[ticker] : null;
-      const hasAssetLt = lt && lt.asset_allocation && Object.keys(lt.asset_allocation).length > 0;
-
-      if (hasAssetLt && p.value_eur > 0) {
+      // Mode Patrimoine Net (défaut) : Immobilier Brut + Dette Immobilière consolidés sous "Immobilier"
+      if (p.category === 'Dette Immobilière') {
+        chartMap['Immobilier'] = (chartMap['Immobilier'] || 0) + val;
         envelopes.add(p.envelope);
-        Object.entries(lt.asset_allocation).forEach(([catKey, pctVal]) => {
-          const slice = p.value_eur * (Number(pctVal) / 100);
-          chartMap[catKey] = (chartMap[catKey] || 0) + slice;
-          if (!matrix[catKey]) matrix[catKey] = {};
-          matrix[catKey][p.envelope] = (matrix[catKey][p.envelope] || 0) + slice;
-        });
+        if (!matrix['Immobilier']) matrix['Immobilier'] = {};
+        matrix['Immobilier'][p.envelope] = (matrix['Immobilier'][p.envelope] || 0) + val;
+      } else if (p.category === 'Dettes Conso' || val < 0) {
+        const debtCat = p.category || 'Dettes Conso';
+        envelopes.add(p.envelope);
+        if (!matrix[debtCat]) matrix[debtCat] = {};
+        matrix[debtCat][p.envelope] = (matrix[debtCat][p.envelope] || 0) + val;
       } else {
-        let cat = p.category;
-        if (cat === 'Immobilier Brut') cat = 'Immobilier';
-        if (cat === 'Dette Immobilière') {
-          chartMap['Immobilier'] = (chartMap['Immobilier'] || 0) + p.value_eur;
-        } else if (p.value_eur > 0 || cat === 'Immobilier') {
-          chartMap[cat] = (chartMap[cat] || 0) + p.value_eur;
-        }
-
-        if (cat && cat !== 'Dette Immobilière' && cat !== 'Dettes Conso') {
-          envelopes.add(p.envelope);
-          if (!matrix[cat]) matrix[cat] = {};
-          matrix[cat][p.envelope] = (matrix[cat][p.envelope] || 0) + p.value_eur;
-        }
+        const cat = p.category === 'Immobilier Brut' ? 'Immobilier' : (p.category || 'Autre');
+        chartMap[cat] = (chartMap[cat] || 0) + val;
+        envelopes.add(p.envelope);
+        if (!matrix[cat]) matrix[cat] = {};
+        matrix[cat][p.envelope] = (matrix[cat][p.envelope] || 0) + val;
       }
     });
 
@@ -2886,35 +2935,48 @@ function App() {
       .filter(([, v]) => v > 0)
       .sort((a, b) => b[1] - a[1]);
 
-    const nominalEquityTotal = Object.values(nominalMap)
-      .filter(v => v > 0)
-      .reduce((sum, v) => sum + v, 0);
-    const totalEconomicAssets = sortedCategories.reduce((sum, [, v]) => sum + v, 0);
-    const leverageRatio = nominalEquityTotal > 0 ? totalEconomicAssets / nominalEquityTotal : 1;
+    const orderedCatPool = [...TARGET_CATEGORIES, 'Autre', 'Dettes Conso'];
+    const activeCategories = orderedCatPool
+      .filter(cat => matrix[cat] && Object.values(matrix[cat]).some(v => Math.abs(v) > 0.01));
+    // Inclure d'éventuelles catégories personnalisées restantes
+    Object.keys(matrix).forEach(cat => {
+      if (!activeCategories.includes(cat) && Object.values(matrix[cat]).some(v => Math.abs(v) > 0.01)) {
+        activeCategories.push(cat);
+      }
+    });
 
-    const activeCategories = TARGET_CATEGORIES
-      .filter(cat => matrix[cat] && Object.values(matrix[cat]).some(v => v > 0));
     const rowTotals = {};
     activeCategories.forEach(cat => {
       rowTotals[cat] = Object.values(matrix[cat]).reduce((sum, v) => sum + v, 0);
     });
-    activeCategories.sort((a, b) => (rowTotals[b] || 0) - (rowTotals[a] || 0));
+    // Actifs positifs triés décroissants, dettes en bas du tableau
+    activeCategories.sort((a, b) => {
+      const aNeg = (rowTotals[a] || 0) < 0 ? 1 : 0;
+      const bNeg = (rowTotals[b] || 0) < 0 ? 1 : 0;
+      if (aNeg !== bNeg) return aNeg - bNeg;
+      return (rowTotals[b] || 0) - (rowTotals[a] || 0);
+    });
 
     const colTotals = {};
     const activeEnvelopes = Array.from(envelopes)
-      .filter(env => activeCategories.some(cat => (matrix[cat]?.[env] || 0) !== 0));
+      .filter(env => activeCategories.some(cat => Math.abs(matrix[cat]?.[env] || 0) > 0.01));
     activeEnvelopes.forEach(env => {
       colTotals[env] = activeCategories.reduce((sum, cat) => sum + (matrix[cat]?.[env] || 0), 0);
     });
-    activeEnvelopes.sort((a, b) => (colTotals[b] || 0) - (colTotals[a] || 0));
+    // Enveloppes positives triées décroissantes, enveloppes négatives (ex: Crédit) placées juste avant Total
+    activeEnvelopes.sort((a, b) => {
+      const aNeg = (colTotals[a] || 0) < 0 ? 1 : 0;
+      const bNeg = (colTotals[b] || 0) < 0 ? 1 : 0;
+      if (aNeg !== bNeg) return aNeg - bNeg;
+      return (colTotals[b] || 0) - (colTotals[a] || 0);
+    });
 
     const grandTotal = activeCategories.reduce((sum, cat) => sum + (rowTotals[cat] || 0), 0);
+    const totalPositiveAssets = sortedCategories.reduce((sum, [, v]) => sum + v, 0);
 
     return {
       sortedCategories,
-      nominalEquityTotal,
-      totalEconomicAssets,
-      leverageRatio,
+      totalPositiveAssets,
       matrix,
       activeEnvelopes,
       activeCategories,
@@ -2922,10 +2984,10 @@ function App() {
       colTotals,
       grandTotal
     };
-  }, [filteredPositions, viewMode, lookthroughMap]);
+  }, [filteredPositions, wealthMode]);
 
-  const sortedChartData = economicAnalysis.sortedCategories;
-  const exposureMatrix = economicAnalysis;
+  const sortedChartData = wealthAnalysis.sortedCategories;
+  const exposureMatrix = wealthAnalysis;
 
   const allPaletteCategories = useMemo(() => {
     const set = new Set(TARGET_CATEGORIES);
@@ -2944,18 +3006,15 @@ function App() {
 
   const portfolioAssumptions = useMemo(() => {
     const positiveEntries = sortedChartData.filter(([, val]) => val > 0);
-    const baseEquity = economicAnalysis.nominalEquityTotal;
-    if (baseEquity <= 0 || positiveEntries.length === 0) return { expectedReturn: 7.0, volatility: 15.0 };
+    const totalPos = positiveEntries.reduce((sum, [, val]) => sum + val, 0);
+    if (totalPos <= 0) return { expectedReturn: 7.0, volatility: 15.0 };
 
     const weights = positiveEntries.map(([cat, val]) => {
       const assumption = CATEGORY_ASSUMPTIONS[cat] || CATEGORY_ASSUMPTIONS['Autre'];
-      return { cat, w: val / baseEquity, ret: assumption.ret, vol: assumption.vol };
+      return { cat, w: val / totalPos, ret: assumption.ret, vol: assumption.vol };
     });
 
-    const totalW = weights.reduce((sum, item) => sum + item.w, 0);
-    const grossRet = weights.reduce((sum, item) => sum + item.w * item.ret, 0);
-    const financingDrag = Math.max(0, totalW - 1) * 0.03;
-    const expRet = Math.max(0.01, grossRet - financingDrag);
+    const expRet = Math.max(0.01, weights.reduce((sum, item) => sum + item.w * item.ret, 0));
 
     let variance = 0;
     for (let i = 0; i < weights.length; i++) {
@@ -2973,7 +3032,7 @@ function App() {
       expectedReturn: Number(Math.min(15, expRet * 100).toFixed(1)),
       volatility: Number(Math.min(25, Math.sqrt(variance) * 100).toFixed(1))
     };
-  }, [sortedChartData, economicAnalysis.nominalEquityTotal]);
+  }, [sortedChartData]);
 
   const effectiveStepDownYear = Math.min(Number(fireStepDownYear) || 10, Math.max(1, (Number(fireHorizon) || 20) - 1));
 
@@ -3145,14 +3204,32 @@ function App() {
     return result.length >= 2 ? result : historyData.slice(-2);
   }, [historyData, timeRange]);
 
+  const hasBrutHistory = useMemo(() => {
+    return filteredHistory.length > 0 && (
+      filteredHistory[0].total_actifs !== undefined ||
+      filteredHistory[0].total_brut !== undefined ||
+      filteredHistory[0].total_gross !== undefined
+    );
+  }, [filteredHistory]);
+
+  const chartHistory = useMemo(() => {
+    return filteredHistory.map(h => {
+      const brutVal = h.total_actifs ?? h.total_brut ?? h.total_gross;
+      const chartVal = (wealthMode === 'brut' && brutVal !== undefined && brutVal !== null)
+        ? Number(brutVal)
+        : Number(h.total_net);
+      return { ...h, chart_value: chartVal };
+    });
+  }, [filteredHistory, wealthMode]);
+
   const performance = useMemo(() => {
-    if (!filteredHistory || filteredHistory.length < 2) return { diff: 0, pct: 0 };
-    const first = Number(filteredHistory[0].total_net);
-    const last = Number(filteredHistory[filteredHistory.length - 1].total_net);
+    if (!chartHistory || chartHistory.length < 2) return { diff: 0, pct: 0 };
+    const first = Number(chartHistory[0].chart_value);
+    const last = Number(chartHistory[chartHistory.length - 1].chart_value);
     const diff = last - first;
     const pct = first !== 0 ? (diff / first) * 100 : 0;
     return { diff, pct };
-  }, [filteredHistory]);
+  }, [chartHistory]);
 
 
 
@@ -3535,82 +3612,120 @@ function App() {
             <div>
               <div className="filters-container animate-in delay-1">
                 <div className="owner-filter">{['Tous', 'Aubin', 'Oliwia'].map(owner => (<button key={owner} className={'owner-btn ' + (ownerFilter === owner ? 'active' : '')} onClick={() => setOwnerFilter(owner)}>{owner}</button>))}</div>
-                <div className="dash-filter-right" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '8px'}}>
+                <div className="dash-filter-right">
                   <label className="pro-toggle"><input type="checkbox" checked={showPro} onChange={(e) => setShowPro(e.target.checked)} />Inclure le Pro</label>
-                  <div className="segmented-toggle" style={{marginBottom: 0, flex: 1, maxWidth: '250px'}}>
-                    <button type="button" className={'segmented-btn ' + (viewMode === 'nominal' ? 'active' : '')} onClick={() => setViewMode('nominal')}>Vue Nominale</button>
-                    <button type="button" className={'segmented-btn ' + (viewMode === 'economic' ? 'active' : '')} onClick={() => setViewMode('economic')}>Vue Économique</button>
+                  <div className="segmented-toggle wealth-mode-toggle">
+                    <button type="button" className={'segmented-btn ' + (wealthMode === 'net' ? 'active' : '')} onClick={() => setWealthMode('net')}>Patrimoine Net</button>
+                    <button type="button" className={'segmented-btn ' + (wealthMode === 'brut' ? 'active' : '')} onClick={() => setWealthMode('brut')}>Patrimoine Brut</button>
                   </div>
                 </div>
               </div>
-              
+
               <div className="dash-bento-top">
-                <div className="card animate-in delay-2">
-                <div className="ap-label">Patrimoine net</div>
-                <div style={{display: 'flex', alignItems: 'baseline', flexWrap: 'wrap'}}>
-                  <div className="total-amount">{formatMoney(totalNet)}</div>
-                  {filteredHistory.length >= 2 && (
-                    <div className={`perf-badge ${performance.diff >= 0 ? 'pos' : 'neg'}`}>
-                      {performance.diff >= 0 ? '↗' : '↘'} {performance.pct >= 0 ? '+' : ''}{performance.pct.toFixed(1)}%
-                    </div>
-                  )}
-                </div>
-                <HistoryChart history={filteredHistory} color={currentThemeColor} hideBalances={hideBalances} />
-                <div className="time-filters">{['1J', '7J', '1M', '3M', '6M', 'YTD', '1A', 'TOUT'].map(range => (<button key={range} className={'time-btn ' + (timeRange === range ? 'active' : '')} onClick={() => setTimeRange(range)}>{range}</button>))}</div>
-                <div className="actifs-passifs">
-                  <div className="ap-item"><span className="ap-label">Actifs</span><span className="ap-value">+{formatMoney(totalActifs)}</span></div>
-                  <div className="ap-item" style={{alignItems: 'flex-end'}}><span className="ap-label">Passifs</span><span className="ap-value negative">{formatMoney(totalPassifs)}</span></div>
-                </div>
-              </div>
-                <div className="card animate-in delay-2">
-                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px'}}>
-                  <div className="ap-label">Allocation par Catégorie ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
-                  {viewMode === 'economic' && economicAnalysis.leverageRatio > 1.01 && (
-                    <span style={{fontSize: '0.7rem', color: 'var(--gold)', background: 'var(--gold-trans)', padding: '3px 8px', borderRadius: '8px', fontWeight: '600'}}>
-                      Exposition {(economicAnalysis.leverageRatio * 100).toFixed(0)}%
-                    </span>
-                  )}
-                </div>
-                <div className="allocation-container">
-                  <DonutChart sortedData={sortedChartData} customColors={customColors} isOliwia={isOliwia} isAubin={isAubin} />
-                  <div className="legend-custom">
-                    {sortedChartData.map((entry, i) => {
-                      const name = entry[0]; const value = entry[1];
-                      const total = sortedChartData.reduce((a, b) => a + b[1], 0);
-                      const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0';
-                      const defaultPalette = isOliwia 
-                        ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9']
-                        : isAubin 
-                          ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
-                          : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
-                      const dotColor = customColors[name] || defaultPalette[i % defaultPalette.length];
-                      return (
-                        <div key={name} className="legend-item">
-                          <span className="legend-name">
-                            <span className="legend-color" style={{background: dotColor}}></span>
-                            <span className="legend-label-text">{name}</span>
-                          </span>
-                          <span className="legend-metrics">
-                            <span className="legend-amount">{formatCompactMoney(value)} €</span>
-                            <span className="legend-percent">{pct}%</span>
-                          </span>
+                <div className="card card-patrimoine animate-in delay-2">
+                  <div className="card-head-row">
+                    <div className="ap-label">{wealthMode === 'brut' ? 'Patrimoine brut' : 'Patrimoine net'}</div>
+                    {wealthMode === 'brut' && !hasBrutHistory && chartHistory.length >= 2 && (
+                      <span className="subtle-pill">Courbe historique nette</span>
+                    )}
+                  </div>
+                  <div className="hero-amount-row">
+                    <div className="total-amount">{formatMoney(wealthMode === 'brut' ? totalActifs : totalNet)}</div>
+                    {chartHistory.length >= 2 && (
+                      <div className={`perf-badge ${performance.diff >= 0 ? 'pos' : 'neg'}`}>
+                        {performance.diff >= 0 ? '↗' : '↘'} {performance.pct >= 0 ? '+' : ''}{performance.pct.toFixed(1)}%
+                      </div>
+                    )}
+                  </div>
+                  <div className="history-chart-flex">
+                    <HistoryChart history={chartHistory} color={currentThemeColor} hideBalances={hideBalances} />
+                  </div>
+                  <div className="time-filters">{['1J', '7J', '1M', '3M', '6M', 'YTD', '1A', 'TOUT'].map(range => (<button key={range} className={'time-btn ' + (timeRange === range ? 'active' : '')} onClick={() => setTimeRange(range)}>{range}</button>))}</div>
+                  <div className="actifs-passifs">
+                    {wealthMode === 'brut' ? (
+                      <>
+                        <div className="ap-item">
+                          <span className="ap-label">Patrimoine net</span>
+                          <span className="ap-value">{formatMoney(totalNet)}</span>
                         </div>
-                      );
-                    })}
+                        <div className="ap-item" style={{alignItems: 'flex-end'}}>
+                          <span className="ap-label">
+                            Passifs{totalActifs > 0 && totalPassifs < 0 ? ` (${((Math.abs(totalPassifs) / totalActifs) * 100).toFixed(1)}%)` : ''}
+                          </span>
+                          <span className="ap-value negative">{formatMoney(totalPassifs)}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="ap-item">
+                          <span className="ap-label">Patrimoine brut</span>
+                          <span className="ap-value">+{formatMoney(totalActifs)}</span>
+                        </div>
+                        <div className="ap-item" style={{alignItems: 'flex-end'}}>
+                          <span className="ap-label">Passifs</span>
+                          <span className="ap-value negative">{formatMoney(totalPassifs)}</span>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
-              </div>
+
+                <div className="card card-allocation animate-in delay-2">
+                  <div className="card-head-row" style={{marginBottom: '12px'}}>
+                    <div className="ap-label">Allocation par Catégorie ({wealthMode === 'brut' ? 'Brut' : 'Net'})</div>
+                    <span className="subtle-pill">{sortedChartData.length} classe{sortedChartData.length > 1 ? 's' : ''}</span>
+                  </div>
+                  <div className="allocation-container">
+                    <div className="donut-stage">
+                      <DonutChart sortedData={sortedChartData} customColors={customColors} isOliwia={isOliwia} isAubin={isAubin} />
+                      <div className="donut-center-label">
+                        <span className="donut-center-mode">{wealthMode === 'brut' ? 'Brut' : 'Net'}</span>
+                        <span className="donut-center-val">{formatCompactMoney(totalCategorized)}{hideBalances ? '' : ' €'}</span>
+                      </div>
+                    </div>
+                    <div className="legend-custom">
+                      {sortedChartData.map((entry, i) => {
+                        const name = entry[0]; const value = entry[1];
+                        const pctNum = totalCategorized > 0 ? (value / totalCategorized) * 100 : 0;
+                        const pct = pctNum.toFixed(1);
+                        const defaultPalette = isOliwia 
+                          ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9']
+                          : isAubin 
+                            ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
+                            : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
+                        const dotColor = customColors[name] || defaultPalette[i % defaultPalette.length];
+                        return (
+                          <div key={name} className="legend-item">
+                            <div className="legend-item-top">
+                              <span className="legend-name">
+                                <span className="legend-color" style={{background: dotColor}}></span>
+                                <span className="legend-label-text">{name}</span>
+                              </span>
+                              <span className="legend-metrics">
+                                <span className="legend-amount">{layoutMode === 'desktop' ? formatMoney(value) : `${formatCompactMoney(value)}${hideBalances ? '' : ' €'}`}</span>
+                                <span className="legend-percent">{pct}%</span>
+                              </span>
+                            </div>
+                            <div className="legend-bar-track">
+                              <div className="legend-bar-fill" style={{width: `${Math.min(100, pctNum)}%`, background: dotColor}}></div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div className="dash-bento-bottom">
                 <div className="card animate-in delay-3 matrix-card">
                   <div className="matrix-header">
                     <div>
-                      <div className="ap-label">Matrice d'Exposition ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
+                      <div className="ap-label">Matrice d'Exposition ({wealthMode === 'brut' ? 'Patrimoine Brut' : 'Patrimoine Net'})</div>
                       <div className="matrix-subtitle">Répartition croisée par classe d'actifs et par enveloppe</div>
                     </div>
                     <div className="matrix-total-pill">
-                      Total : <strong>{formatMoney(exposureMatrix.grandTotal)}</strong>
+                      Total {wealthMode === 'brut' ? 'brut' : 'net'} : <strong>{formatMoney(exposureMatrix.grandTotal)}</strong>
                     </div>
                   </div>
                   <div className="table-frame">
@@ -3635,9 +3750,9 @@ function App() {
                             : isAubin 
                               ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
                               : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
-                          const dotColor = customColors[cat] || defaultPalette[(chartIdx >= 0 ? chartIdx : 0) % defaultPalette.length];
                           const rowVal = exposureMatrix.rowTotals[cat] || 0;
-                          const sharePct = exposureMatrix.grandTotal > 0 ? (rowVal / exposureMatrix.grandTotal) * 100 : 0;
+                          const dotColor = rowVal < 0 ? 'var(--red)' : (customColors[cat] || defaultPalette[(chartIdx >= 0 ? chartIdx : 0) % defaultPalette.length]);
+                          const sharePct = exposureMatrix.grandTotal !== 0 ? (rowVal / exposureMatrix.grandTotal) * 100 : 0;
                           return (
                             <tr key={cat}>
                               <td>
@@ -3648,13 +3763,14 @@ function App() {
                               </td>
                               {exposureMatrix.activeEnvelopes.map(env => {
                                 const val = exposureMatrix.matrix[cat][env] || 0;
+                                const cellClass = val < 0 ? 'neg-val' : (val > 0 ? 'has-val' : 'empty-val');
                                 return (
-                                  <td key={env} className={val ? 'has-val' : 'empty-val'} title={val ? formatMoney(val) : '0 €'}>
+                                  <td key={env} className={cellClass} title={val ? formatMoney(val) : '0 €'}>
                                     {val ? (layoutMode === 'desktop' ? formatMoney(val) : formatCompactMoney(val)) : '—'}
                                   </td>
                                 );
                               })}
-                              <td className="col-total" title={formatMoney(rowVal)}>
+                              <td className={'col-total' + (rowVal < 0 ? ' neg-val' : '')} title={formatMoney(rowVal)}>
                                 {layoutMode === 'desktop' ? formatMoney(rowVal) : formatCompactMoney(rowVal)}
                               </td>
                               <td className="col-share">
@@ -3667,11 +3783,11 @@ function App() {
                       {exposureMatrix.activeCategories.length > 0 && (
                         <tfoot>
                           <tr>
-                            <td>Total</td>
+                            <td>Total {wealthMode === 'brut' ? 'brut' : 'net'}</td>
                             {exposureMatrix.activeEnvelopes.map(env => {
                               const colVal = exposureMatrix.colTotals[env] || 0;
                               return (
-                                <td key={env} title={formatMoney(colVal)}>
+                                <td key={env} className={colVal < 0 ? 'neg-val' : ''} title={formatMoney(colVal)}>
                                   {colVal ? (layoutMode === 'desktop' ? formatMoney(colVal) : formatCompactMoney(colVal)) : '—'}
                                 </td>
                               );
@@ -3985,7 +4101,7 @@ function App() {
               {isLtExpanded && (
                 <div className="animate-in">
                   <p style={{fontSize: '0.78rem', color: 'var(--text-light)', marginBottom: '14px'}}>
-                    Définissez la répartition économique réelle par classe d'actifs de vos ETF (notamment multi-actifs ou à levier) pour la <strong>Vue Économique</strong> du Dashboard.
+                    Enregistrez la répartition sous-jacente par classe d'actifs de vos ETF multi-actifs (stockée dans votre base Supabase).
                   </p>
 
                   {allKnownTickers.map(item => {
@@ -4127,7 +4243,7 @@ function App() {
               <div className="fire-alloc-banner">
                 <div>
                   <div style={{fontSize: '0.72rem', color: 'var(--text-light)'}}>
-                    Profil de votre allocation ({viewMode === 'economic' ? `Économique ${(economicAnalysis.leverageRatio * 100).toFixed(0)}%` : 'Nominale'})
+                    Profil de votre allocation ({wealthMode === 'brut' ? 'Patrimoine Brut' : 'Patrimoine Net'})
                   </div>
                   <div style={{fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-white)', marginTop: '2px'}}>
                     Rendement : {portfolioAssumptions.expectedReturn} % • Volatilité : {portfolioAssumptions.volatility} %
