@@ -24,12 +24,13 @@ if (window.location.search.includes('debug=1')) {
     --text-light: #94A3B8; --text-white: #F8FAFC; --red: #E11D48; --green: #10B981;
     --shadow-3d: 0 20px 40px -10px rgba(0, 0, 0, 0.5); --border-color: rgba(255,255,255,0.08);
     --transition-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, background-image 0.4s ease;
-    --bg-card-dark: rgba(15, 23, 42, 0.4);
-    --nav-bg: rgba(5, 10, 20, 0.95);
+    
+    --bg-card-dark: rgba(15, 23, 42, 0.4); 
+    --nav-bg: rgba(5, 10, 20, 0.95); 
     --input-bg: rgba(0,0,0,0.2);
   }
   body.light-theme {
-    --bg-dark: #FDFBF7; --text-light: #64748B; --text-white: #1E293B;
+    --bg-dark: #FDFBF7; --text-light: #64748B; --text-white: #1E293B; 
     --red: #BE123C; --green: #047857;
     --shadow-3d: 0 10px 30px -10px rgba(0, 0, 0, 0.1); --border-color: rgba(0,0,0,0.08);
   }
@@ -37,11 +38,26 @@ if (window.location.search.includes('debug=1')) {
   body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-white); min-height: 100vh; overflow-x: hidden; transition: var(--transition-theme); }
   h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
 
-  @keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  @keyframes tabSlideFromRight { 0% { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-  @keyframes tabSlideFromLeft { 0% { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-  @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes modalPopIn { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes tabSlideFromRight {
+    0% { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes tabSlideFromLeft {
+    0% { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modalPopIn {
+    from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
 
   .animate-in { animation: fadeInUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0; }
   .delay-1 { animation-delay: 0.04s; } .delay-2 { animation-delay: 0.08s; } .delay-3 { animation-delay: 0.12s; }
@@ -52,10 +68,12 @@ if (window.location.search.includes('debug=1')) {
   .tab-stage.slide-none { animation: fadeInUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-in, .tab-stage.slide-right, .tab-stage.slide-left, .tab-stage.slide-none { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .animate-in, .tab-stage.slide-right, .tab-stage.slide-left, .tab-stage.slide-none {
+      animation: none !important; opacity: 1 !important; transform: none !important;
+    }
     .nav-indicator, .nav-item svg { transition: none !important; }
   }
-
+  
   .login-screen, .lock-screen { height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; background: var(--bg-dark); }
   .login-card { background: var(--bg-card-dark); backdrop-filter: blur(20px); border: 1px solid var(--border-color); padding: 50px 30px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow-3d), var(--glow); }
   .login-card h1 { font-size: 2.2rem; color: var(--text-white); margin-bottom: 5px; }
@@ -64,7 +82,7 @@ if (window.location.search.includes('debug=1')) {
   .login-input:focus { border-color: var(--gold); box-shadow: var(--glow); }
   .btn-gold { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: var(--glow); transition: transform 0.15s ease, var(--transition-theme); }
   .btn-gold:active { transform: scale(0.98); }
-
+  
   .lock-screen { flex-direction: column; gap: 20px; cursor: pointer; }
   .lock-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--gold-trans); display: flex; align-items: center; justify-content: center; color: var(--gold); margin-bottom: 20px; border: 2px solid var(--gold); box-shadow: var(--glow); animation: pulseLock 2s infinite; }
   @keyframes pulseLock { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
@@ -77,7 +95,7 @@ if (window.location.search.includes('debug=1')) {
   .btn-theme, .btn-eye, .btn-bio { background: none; border: none; cursor: pointer; color: var(--text-light); display: flex; align-items: center; justify-content: center; padding: 8px; border-radius: 50%; }
   .btn-bio.active { color: var(--green); }
   .btn-logout { background: none; border: none; color: var(--text-light); font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
-  .filters-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .filters-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;}
   .owner-filter { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; width: 100%; }
   .owner-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-light); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.25s ease; flex: 1; text-align: center; }
   .owner-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
@@ -94,11 +112,11 @@ if (window.location.search.includes('debug=1')) {
   .ap-label { font-size: 0.85rem; color: var(--text-light); }
   .ap-value { font-size: 1.1rem; font-weight: 600; color: var(--text-white); }
   .ap-value.negative { color: var(--red); }
-
+  
   .perf-badge { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 600; padding: 4px 8px; border-radius: 8px; margin-left: 10px; background: var(--input-bg); border: 1px solid var(--border-color); vertical-align: middle; }
   .perf-badge.pos { color: var(--green); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1); }
   .perf-badge.neg { color: var(--red); border-color: rgba(225,29,72,0.3); background: rgba(225,29,72,0.1); }
-
+  
   .top-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
   .top-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
   .top-item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -111,22 +129,22 @@ if (window.location.search.includes('debug=1')) {
   .legend-color { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
   .legend-name { color: var(--text-light); display: flex; align-items: center; flex: 1; }
   .legend-percent { color: var(--text-white); font-weight: 600; }
-
+  
   .matrix-card { padding: 15px 10px !important; }
   .matrix-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 0.65rem; table-layout: auto; }
   .matrix-table th { text-align: right; padding: 6px 2px; color: var(--text-light); border-bottom: 1px solid var(--border-color); font-weight: 500; white-space: nowrap; }
   .matrix-table th:first-child { text-align: left; min-width: 60px; }
   .matrix-table td { padding: 6px 2px; text-align: right; border-bottom: 1px solid var(--border-color); color: var(--text-white); white-space: nowrap; }
   .matrix-table td:first-child { text-align: left; font-weight: 600; color: var(--gold); }
-
+  
   .update-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .total-input-container { display: flex; align-items: center; gap: 10px; background: var(--gold-trans); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--gold); }
   .total-input-container span { font-size: 0.8rem; color: var(--gold); }
   .total-input { width: 100px; background: transparent; border: none; color: var(--gold); font-weight: bold; font-size: 1rem; text-align: right; outline: none; }
   .contract-header { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; margin-bottom: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); }
-  .contract-title { font-size: 0.95rem; color: var(--text-white); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .contract-title { font-size: 0.95rem; color: var(--text-white); font-weight: 500; display: flex; align-items: center; gap: 8px;}
   .btn-edit-name { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 1rem; padding: 4px; }
-
+  
   .update-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
   .update-table th { text-align: left; font-size: 0.65rem; color: var(--text-light); text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
   .update-table td { padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-white); vertical-align: middle; }
@@ -140,7 +158,7 @@ if (window.location.search.includes('debug=1')) {
   .etf-row { display: flex; gap: 4px; margin-top: 2px; justify-content: flex-end; align-items: center; }
   .btn-sync-single { background: var(--gold-trans); border: 1px solid var(--gold); color: var(--gold); width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .btn-sync-single:active { background: var(--gold); color: #fff; }
-
+  
   .quick-btn { width: 26px; height: 26px; border-radius: 6px; background: var(--gold-trans); border: 1px solid var(--border-color); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; cursor: pointer; }
   .quick-btn:active { background: var(--gold); color: #fff; }
   .btn-delete { background: transparent; border: none; color: var(--red); font-size: 1.1rem; cursor: pointer; padding: 4px; margin-left: 2px; }
@@ -202,7 +220,7 @@ if (window.location.search.includes('debug=1')) {
   .log-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--border-color); font-size: 0.8rem; gap: 8px; }
   .log-row:first-of-type { border-top: none; }
   .btn-delete-history { background: var(--red); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
-
+  
   .color-picker-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
   .color-picker-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
   .color-input { -webkit-appearance: none; border: none; width: 32px; height: 32px; border-radius: 8px; padding: 0; cursor: pointer; background: transparent; }
@@ -211,22 +229,104 @@ if (window.location.search.includes('debug=1')) {
   .btn-reset-colors { background: transparent; border: 1px solid var(--border-color); color: var(--text-light); padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; width: 100%; margin-top: 15px; transition: all 0.3s; }
   .btn-reset-colors:hover { border-color: var(--gold); color: var(--gold); }
 
-  .modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(5, 10, 20, 0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; animation: modalFadeIn 0.2s ease-out forwards; }
-  .modal-card { width: 100%; max-width: 440px; background: var(--bg-dark); border: 1px solid var(--gold); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-3d), var(--glow); animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; max-height: 90vh; overflow-y: auto; }
-  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 10px; }
-  .modal-close { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-light); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  /* Modales propres (ajout / édition de support avec menu déroulant des catégories) */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(5, 10, 20, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease-out forwards;
+  }
+  .modal-card {
+    width: 100%; max-width: 440px;
+    background: var(--bg-dark);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-3d), var(--glow);
+    animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 16px; gap: 10px;
+  }
+  .modal-close {
+    background: var(--input-bg); border: 1px solid var(--border-color);
+    color: var(--text-light); width: 30px; height: 30px; border-radius: 50%;
+    cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
   .modal-field { margin-bottom: 12px; }
-  .modal-label { display: block; font-size: 0.72rem; color: var(--text-light); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .modal-label {
+    display: block; font-size: 0.72rem; color: var(--text-light);
+    margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  }
 
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 75px; background: var(--nav-bg); backdrop-filter: blur(20px); border-top: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 0 10px; transition: var(--transition-theme); }
-  .bottom-nav-inner { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 600px; height: 100%; align-items: center; }
-  .nav-indicator { position: absolute; top: 0; left: 0; width: 20%; height: 100%; pointer-events: none; transition: transform 0.38s cubic-bezier(0.34, 1.32, 0.64, 1); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .nav-indicator::before { content: ''; position: absolute; top: 0; width: 34px; height: 3px; border-radius: 0 0 4px 4px; background: var(--gold); box-shadow: var(--glow); }
-  .nav-indicator::after { content: ''; width: 60px; height: 48px; border-radius: 14px; background: var(--gold-trans); border: 1px solid rgba(212, 175, 55, 0.16); }
-  .nav-item { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; background: none; border: none; cursor: pointer; color: var(--text-light); transition: color 0.25s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); -webkit-tap-highlight-color: transparent; }
+  /* Barre de navigation basse avec indicateur glissant */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 75px;
+    background: var(--nav-bg); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100; padding: 0 10px; transition: var(--transition-theme);
+  }
+  .bottom-nav-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    align-items: center;
+  }
+  .nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.34, 1.32, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-indicator::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 34px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--gold);
+    box-shadow: var(--glow);
+  }
+  .nav-indicator::after {
+    content: '';
+    width: 60px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--gold-trans);
+    border: 1px solid rgba(212, 175, 55, 0.16);
+  }
+  .nav-item {
+    position: relative;
+    z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; height: 100%; background: none; border: none; cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.25s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
   .nav-item:active { transform: scale(0.92); }
   .nav-item.active { color: var(--gold); }
-  .nav-item svg { width: 22px; height: 22px; stroke-width: 2; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .nav-item svg {
+    width: 22px; height: 22px; stroke-width: 2;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
   .nav-item.active svg { transform: translateY(-2px) scale(1.08); }
   .nav-text { font-size: 0.65rem; font-weight: 500; transition: color 0.25s ease; }
   .nav-item.active .nav-text { font-weight: 700; }
@@ -237,6 +337,344 @@ if (window.location.search.includes('debug=1')) {
   .fatal-error h1 { color: #E11D48; font-size: 1.4rem; margin-bottom: 15px; font-family: system-ui, sans-serif; }
   .fatal-error pre { color: #D4AF37; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; font-size: 12px; margin-bottom: 20px; }
   .fatal-error p { color: #94A3B8; font-size: 13px; line-height: 1.6; }
+
+  /* Bouton bascule Téléphone / Tablette-PC */
+  .btn-layout {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+  .btn-layout:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-layout.active { background: var(--gold-trans); border-color: var(--gold); color: var(--gold); }
+  @media (max-width: 440px) {
+    .btn-layout-label { display: none; }
+    .btn-layout { padding: 7px; }
+  }
+
+  .sidebar-brand, .sidebar-footer { display: none; }
+
+  /* Conteneurs neutres en mode téléphone (par défaut) */
+  .dash-bento-top,
+  .dash-bento-bottom,
+  .saisie-envelopes-grid,
+  .saisie-secondary-grid,
+  .cible-grid,
+  .cible-edit-grid,
+  .fire-split,
+  .journal-grid {
+    display: block;
+  }
+  .saisie-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+  .saisie-actions-group { display: flex; gap: 8px; }
+
+  /* =========================================================
+     MODE TABLETTE / ORDINATEUR (activé via body.desktop-mode)
+     ========================================================= */
+  body.desktop-mode .app-container {
+    max-width: 1260px;
+    padding: 24px 28px 96px 28px;
+  }
+  body.desktop-mode .card {
+    min-width: 0;
+  }
+  body.desktop-mode .header {
+    padding: 4px 0 22px 0;
+  }
+  body.desktop-mode .header h2 {
+    font-size: 1.75rem;
+  }
+  body.desktop-mode .bottom-nav-inner {
+    max-width: 680px;
+  }
+
+  /* Grilles multi-colonnes dès 680px (tablette portrait & paysage, ordinateur) */
+  @media (min-width: 680px) {
+    body.desktop-mode .filters-container {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 14px;
+    }
+    body.desktop-mode .owner-filter {
+      width: auto;
+      min-width: 280px;
+      padding-bottom: 0;
+    }
+    body.desktop-mode .dash-filter-right {
+      width: auto !important;
+      flex: 1;
+      justify-content: flex-end !important;
+      gap: 12px !important;
+    }
+
+    /* Dashboard Bento 2 colonnes */
+    body.desktop-mode .dash-bento-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+    body.desktop-mode .dash-bento-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    body.desktop-mode .dash-bento-top > .card,
+    body.desktop-mode .dash-bento-bottom > .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    body.desktop-mode .history-chart-container {
+      height: 220px;
+    }
+    body.desktop-mode .chart-donut {
+      width: 165px;
+      height: 165px;
+    }
+    body.desktop-mode .allocation-container {
+      gap: 24px;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    body.desktop-mode .legend-item {
+      font-size: 0.86rem;
+    }
+    body.desktop-mode .matrix-card {
+      padding: 22px 20px !important;
+    }
+    body.desktop-mode .matrix-table {
+      font-size: 0.78rem;
+    }
+    body.desktop-mode .matrix-table th,
+    body.desktop-mode .matrix-table td {
+      padding: 8px 6px;
+    }
+
+    /* Onglet Saisie en 2 colonnes + barre d'actions horizontale */
+    body.desktop-mode .saisie-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    body.desktop-mode .saisie-top-bar .filters-container {
+      margin-bottom: 0 !important;
+      flex: 1;
+    }
+    body.desktop-mode .saisie-top-bar .segmented-toggle {
+      margin-bottom: 0 !important;
+      min-width: 280px;
+      max-width: 340px;
+    }
+    body.desktop-mode .saisie-actions-stack {
+      flex-direction: row;
+      align-items: center;
+    }
+    body.desktop-mode .saisie-actions-group {
+      flex: 1;
+    }
+    body.desktop-mode .saisie-envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    body.desktop-mode .saisie-envelopes-grid > .card {
+      margin-bottom: 0 !important;
+    }
+    body.desktop-mode .saisie-envelopes-grid > .card.envelope-card-expanded {
+      grid-column: 1 / -1;
+    }
+    body.desktop-mode .table-input {
+      width: 112px;
+    }
+    body.desktop-mode .small-input {
+      width: 78px;
+    }
+    body.desktop-mode .saisie-secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    body.desktop-mode .saisie-secondary-grid > .card {
+      margin-bottom: 0 !important;
+    }
+
+    /* Onglet Cible en 2 colonnes */
+    body.desktop-mode .cible-grid.has-rebalance {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    body.desktop-mode .cible-grid.has-rebalance > .card {
+      margin-bottom: 0;
+    }
+    body.desktop-mode .cible-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+
+    /* Onglet FIRE / Projection en cockpit 2 colonnes */
+    body.desktop-mode .fire-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: start;
+    }
+    body.desktop-mode .fire-results-col {
+      position: sticky;
+      top: 20px;
+      min-width: 0;
+    }
+    body.desktop-mode .fire-controls-col {
+      min-width: 0;
+    }
+    body.desktop-mode .fire-chart-wrap .history-chart-container {
+      height: 290px !important;
+    }
+
+    /* Onglet Journal en 2 colonnes */
+    body.desktop-mode .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    body.desktop-mode .journal-grid > div {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* Barre latérale gauche fixe en mode Tablette/PC sur grands écrans (>= 820px) */
+  @media (min-width: 820px) {
+    body.desktop-mode {
+      padding-left: 224px;
+    }
+    body.desktop-mode .app-container {
+      padding: 26px 34px 48px 34px;
+    }
+    body.desktop-mode .bottom-nav {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: auto;
+      width: 224px;
+      height: 100vh;
+      border-top: none;
+      border-right: 1px solid var(--border-color);
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      padding: 26px 14px 20px 14px;
+    }
+    body.desktop-mode .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 12px 24px 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.desktop-mode .sidebar-brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-white);
+      letter-spacing: 0.02em;
+    }
+    body.desktop-mode .sidebar-brand-sub {
+      font-size: 0.65rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-top: 4px;
+    }
+    body.desktop-mode .bottom-nav-inner {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 52px;
+      height: auto;
+      max-width: none;
+    }
+    body.desktop-mode .nav-indicator {
+      width: 100%;
+      height: 52px;
+      transform: translate3d(0, calc(var(--active-idx, 0) * 100%), 0) !important;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    body.desktop-mode .nav-indicator::before {
+      top: 10px;
+      bottom: 10px;
+      left: 0;
+      width: 3px;
+      height: auto;
+      border-radius: 0 4px 4px 0;
+    }
+    body.desktop-mode .nav-indicator::after {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+    }
+    body.desktop-mode .nav-item {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 0 16px;
+      height: 52px;
+    }
+    body.desktop-mode .nav-item.active svg {
+      transform: scale(1.06);
+    }
+    body.desktop-mode .nav-text {
+      font-size: 0.85rem;
+    }
+    body.desktop-mode .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+    body.desktop-mode .sidebar-mode-btn {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    body.desktop-mode .sidebar-mode-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+  }
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
@@ -331,7 +769,9 @@ function loadOfflineSnapshot() {
   try {
     const raw = localStorage.getItem(OFFLINE_CACHE_KEY);
     return raw ? JSON.parse(raw) : null;
-  } catch (_) { return null; }
+  } catch (_) {
+    return null;
+  }
 }
 
 function getPosKey(p) {
@@ -367,8 +807,8 @@ class ErrorBoundary extends React.Component {
 }
 
 const TABS_ORDER = ['dashboard', 'saisie', 'cible', 'projection', 'journal'];
-const ENVELOPPES_LIST = ['Compte Courant / Livret', 'Compte Bancaire', 'PEA', 'PEA-PME', 'Assurance-Vie', 'CTO', 'Entreprise', 'Crédit', 'Immobilier', 'PER', 'PEE', 'Autre'];
-const CATEGORIES_LIST = ['Actions', 'Fonds euros', 'Livrets', 'SCPI', 'Private equity', 'Fonds diversifiés', 'Obligataire', 'Immobilier Brut', 'Dette Immobilière', 'Dettes Conso', 'Autre'];
+const ENVELOPPES_LIST = [ 'Compte Courant / Livret', 'Compte Bancaire', 'PEA', 'PEA-PME', 'Assurance-Vie', 'CTO', 'Entreprise', 'Crédit', 'Immobilier', 'PER', 'PEE', 'Autre' ];
+const CATEGORIES_LIST = [ 'Actions', 'Fonds euros', 'Livrets', 'SCPI', 'Private equity', 'Fonds diversifiés', 'Obligataire', 'Immobilier Brut', 'Dette Immobilière', 'Dettes Conso', 'Autre' ];
 const TARGET_CATEGORIES = ['Actions', 'Fonds euros', 'Livrets', 'SCPI', 'Private equity', 'Fonds diversifiés', 'Obligataire', 'Immobilier'];
 const SUPPORTED_CURRENCIES = ['EUR', 'PLN', 'USD'];
 const DEFAULT_FX_RATES = { EUR: 1, PLN: 4.30, USD: 1.08 };
@@ -405,7 +845,12 @@ const CATEGORY_ASSUMPTIONS = {
 };
 
 function defaultTargetEntry(cat) {
-  return { pct: 0, eligible: cat !== 'Immobilier', envelope: '', ticker: '' };
+  return {
+    pct: 0,
+    eligible: cat !== 'Immobilier',
+    envelope: '',
+    ticker: ''
+  };
 }
 
 function normalizeTargetsMap(rawMap) {
@@ -443,7 +888,9 @@ const Icon = ({ name, size = 24 }) => {
     trash: <><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>,
     refresh: <><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></>,
     download: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />,
-    upload: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+    upload: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />,
+    monitor: <><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></>,
+    smartphone: <><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></>
   };
   return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{icons[name]}</svg>;
 };
@@ -473,12 +920,15 @@ const DonutChart = memo(({ sortedData, customColors, isOliwia, isAubin }) => {
     const ctx = chartRef.current.getContext('2d');
     const existing = Chart.getChart(ctx.canvas);
     if (existing) existing.destroy();
-    const defaultPalette = isOliwia
-      ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9']
-      : isAubin
-        ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
+
+    const defaultPalette = isOliwia 
+      ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9'] 
+      : isAubin 
+        ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76'] 
         : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
+
     const finalColors = sortedData.map((d, i) => customColors[d[0]] || defaultPalette[i % defaultPalette.length]);
+
     const instance = new Chart(ctx, { type: 'doughnut', data: { labels: sortedData.map(d => d[0]), datasets: [{ data: sortedData.map(d => d[1]), backgroundColor: finalColors, borderWidth: 0, hoverOffset: 4 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '80%', animation: { animateScale: true, animateRotate: true, duration: 550 }, plugins: { legend: { display: false }, tooltip: { enabled: false } } } });
     return () => instance.destroy();
   }, [sortedData, customColors, isOliwia, isAubin]);
@@ -492,30 +942,71 @@ const FireMonteCarloChart = memo(({ mcData, referenceLine, referenceLabel, refer
     const ctx = chartRef.current.getContext('2d');
     const existing = Chart.getChart(ctx.canvas);
     if (existing) existing.destroy();
+
     const currentYear = new Date().getFullYear();
     const labels = mcData.map(d => `${currentYear + d.year} (+${d.year}a)`);
+
     const datasets = [
-      { label: 'Pire (10%)', data: mcData.map(d => d.p10), borderColor: color + '88', borderWidth: 1.5, borderDash: [4, 4], backgroundColor: 'transparent', tension: 0.35, pointRadius: 0 },
-      { label: 'Médian (50%)', data: mcData.map(d => d.p50), borderColor: color, borderWidth: 3, backgroundColor: color + '22', fill: { target: { value: 0 }, above: color + '11' }, tension: 0.35, pointRadius: 0, pointHoverRadius: 4 },
-      { label: 'Favorable (90%)', data: mcData.map(d => d.p90), borderColor: color + '88', borderWidth: 1.5, borderDash: [4, 4], backgroundColor: 'transparent', tension: 0.35, pointRadius: 0 }
-    ];
-    if (referenceLine && referenceLine.length > 0) {
-      datasets.push({ label: referenceLabel || 'Référence', data: referenceLine, borderColor: referenceColor || '#10B981', borderWidth: 1.5, borderDash: [6, 3], backgroundColor: 'transparent', tension: 0.15, pointRadius: 0 });
-    }
-    const instance = new Chart(ctx, {
-      type: 'line',
-      data: { labels, datasets },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 400 },
-        interaction: { intersect: false, mode: 'index' },
-        plugins: {
-          legend: { display: true, labels: { color: '#94A3B8', font: { size: 10 }, boxWidth: 12 } },
-          tooltip: { enabled: !hideBalances, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Math.round(ctx.parsed.y).toLocaleString('fr-FR')} €` } }
-        },
-        scales: { x: { display: false }, y: { display: false } }
+      {
+        label: 'Pire (10%)',
+        data: mcData.map(d => d.p10),
+        borderColor: color + '88',
+        borderWidth: 1.5,
+        borderDash: [4, 4],
+        backgroundColor: 'transparent',
+        tension: 0.35,
+        pointRadius: 0
+      },
+      {
+        label: 'Médian (50%)',
+        data: mcData.map(d => d.p50),
+        borderColor: color,
+        borderWidth: 3,
+        backgroundColor: color + '22',
+        fill: { target: { value: 0 }, above: color + '11' },
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 4
+      },
+      {
+        label: 'Favorable (90%)',
+        data: mcData.map(d => d.p90),
+        borderColor: color + '88',
+        borderWidth: 1.5,
+        borderDash: [4, 4],
+        backgroundColor: 'transparent',
+        tension: 0.35,
+        pointRadius: 0
       }
+    ];
+
+    if (referenceLine && referenceLine.length > 0) {
+      datasets.push({
+        label: referenceLabel || 'Référence',
+        data: referenceLine,
+        borderColor: referenceColor || '#10B981',
+        borderWidth: 1.5,
+        borderDash: [6, 3],
+        backgroundColor: 'transparent',
+        tension: 0.15,
+        pointRadius: 0
+      });
+    }
+
+    const instance = new Chart(ctx, { 
+      type: 'line', 
+      data: { labels, datasets }, 
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false, 
+        animation: { duration: 400 }, 
+        interaction: { intersect: false, mode: 'index' }, 
+        plugins: { 
+          legend: { display: true, labels: { color: '#94A3B8', font: { size: 10 }, boxWidth: 12 } }, 
+          tooltip: { enabled: !hideBalances, callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Math.round(ctx.parsed.y).toLocaleString('fr-FR')} €` } } 
+        }, 
+        scales: { x: { display: false }, y: { display: false } } 
+      } 
     });
     return () => instance.destroy();
   }, [mcData, referenceLine, referenceLabel, referenceColor, color, hideBalances]);
@@ -539,17 +1030,21 @@ function App() {
   const [showPro, setShowPro] = useState(false);
   const [viewMode, setViewMode] = useState('nominal');
   const [isDarkMode, setIsDarkMode] = useState(true);
-
+  const [layoutMode, setLayoutMode] = useState(() => {
+    try { return localStorage.getItem('patrimoine_layout_mode') === 'desktop' ? 'desktop' : 'mobile'; } catch (_) { return 'mobile'; }
+  });
+  
   const [bioEnabled, setBioEnabled] = useState(() => localStorage.getItem('bioEnabled') === 'true');
   const [isLocked, setIsLocked] = useState(() => localStorage.getItem('bioEnabled') === 'true');
-
+  
   const [hideBalances, setHideBalances] = useState(false);
   const [saisieOwner, setSaisieOwner] = useState('Aubin');
   const [saisieMode, setSaisieMode] = useState('envelopes');
   const [customColors, setCustomColors] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('customChartColors')) || {}; } catch (_) { return {}; }
+    try { return JSON.parse(localStorage.getItem('customChartColors')) || {}; } catch(e) { return {}; }
   });
 
+  // Paramètres simulateur FIRE & Projection travail continu
   const [fireMode, setFireMode] = useState('fire');
   const [fireHorizon, setFireHorizon] = useState(20);
   const [fireStepDownEnabled, setFireStepDownEnabled] = useState(false);
@@ -573,7 +1068,9 @@ function App() {
         PLN: Number(cached.PLN) > 0 ? Number(cached.PLN) : DEFAULT_FX_RATES.PLN,
         USD: Number(cached.USD) > 0 ? Number(cached.USD) : DEFAULT_FX_RATES.USD
       };
-    } catch (_) { return { ...DEFAULT_FX_RATES }; }
+    } catch (_) {
+      return { ...DEFAULT_FX_RATES };
+    }
   });
   const [fxSourceLabel, setFxSourceLabel] = useState('');
 
@@ -606,6 +1103,7 @@ function App() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newAccount, setNewAccount] = useState({ owner: 'Aubin', envelope: 'PEA', account_name: '', category: 'Actions', currency: 'EUR', value_eur: '', is_liability: false, is_professional: false });
 
+  // Modales ajout & édition de support (remplace window.prompt pour choisir la catégorie dans un menu déroulant)
   const [supportModal, setSupportModal] = useState(null);
   const [editSupportModal, setEditSupportModal] = useState(null);
 
@@ -696,17 +1194,18 @@ function App() {
       window.crypto.getRandomValues(challenge);
       const userID = new Uint8Array(16);
       window.crypto.getRandomValues(userID);
-      const credential = await navigator.credentials.create({
-        publicKey: {
-          challenge,
-          rp: { name: "Mon Patrimoine", id: window.location.hostname },
-          user: { id: userID, name: USER_EMAIL, displayName: "Admin" },
-          pubKeyCredParams: [{ alg: -7, type: "public-key" }],
-          authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
-          timeout: 60000,
-          attestation: "none"
-        }
-      });
+
+      const publicKeyCredentialCreationOptions = {
+        challenge,
+        rp: { name: "Mon Patrimoine", id: window.location.hostname },
+        user: { id: userID, name: USER_EMAIL, displayName: "Admin" },
+        pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+        timeout: 60000,
+        attestation: "none"
+      };
+
+      const credential = await navigator.credentials.create({ publicKey: publicKeyCredentialCreationOptions });
       if (credential) {
         localStorage.setItem('bioEnabled', 'true');
         localStorage.setItem('bioCredId', btoa(String.fromCharCode(...new Uint8Array(credential.rawId))));
@@ -726,11 +1225,19 @@ function App() {
       const credId = Uint8Array.from(atob(credIdBase64), c => c.charCodeAt(0));
       const challenge = new Uint8Array(32);
       window.crypto.getRandomValues(challenge);
+
       const assertion = await navigator.credentials.get({
-        publicKey: { challenge, allowCredentials: [{ id: credId, type: 'public-key' }], timeout: 60000, userVerification: "required" }
+        publicKey: {
+          challenge,
+          allowCredentials: [{ id: credId, type: 'public-key' }],
+          timeout: 60000,
+          userVerification: "required"
+        }
       });
       if (assertion) setIsLocked(false);
-    } catch (err) { console.error(err); }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   useEffect(() => {
@@ -758,6 +1265,7 @@ function App() {
     let theme = 'sable';
     if (ownerFilter === 'Aubin') theme = 'forest';
     if (ownerFilter === 'Oliwia') theme = 'earth';
+
     const themes = {
       sable: {
         dark: { gold: '#E9C46A', dark: '#D4A373', light: '#F4EBD6', trans: 'rgba(233, 196, 106, 0.15)', glow: '0 0 15px rgba(233, 196, 106, 0.3)', bg: 'radial-gradient(circle at 50% 0%, rgba(233, 196, 106, 0.15) 0%, rgba(42, 157, 143, 0.08) 50%, transparent 80%)', card: 'rgba(25, 28, 30, 0.85)', nav: 'rgba(15, 17, 18, 0.98)', input: 'rgba(0,0,0,0.4)', border: 'rgba(255, 255, 255, 0.12)' },
@@ -772,6 +1280,7 @@ function App() {
         light: { gold: '#B06A58', dark: '#8E4F3E', light: '#FAEDCD', trans: 'rgba(176, 106, 88, 0.15)', glow: '0 4px 15px rgba(176, 106, 88, 0.2)', bg: 'radial-gradient(circle at 50% 0%, rgba(176, 106, 88, 0.25) 0%, transparent 75%)', card: 'rgba(255, 255, 255, 0.9)', nav: 'rgba(253, 251, 247, 0.98)', input: 'rgba(255,255,255,0.6)', border: 'rgba(0, 0, 0, 0.08)' }
       }
     };
+
     const config = isDarkMode ? themes[theme].dark : themes[theme].light;
     body.style.setProperty('--gold', config.gold);
     body.style.setProperty('--gold-dark', config.dark);
@@ -786,7 +1295,13 @@ function App() {
   }, [ownerFilter, isDarkMode]);
 
   useEffect(() => { if (isDarkMode) document.body.classList.remove('light-theme'); else document.body.classList.add('light-theme'); }, [isDarkMode]);
-
+  useEffect(() => {
+    if (layoutMode === 'desktop') document.body.classList.add('desktop-mode');
+    else document.body.classList.remove('desktop-mode');
+    try { localStorage.setItem('patrimoine_layout_mode', layoutMode); } catch (_) {}
+  }, [layoutMode]);
+  const toggleLayoutMode = () => setLayoutMode(prev => prev === 'desktop' ? 'mobile' : 'desktop');
+  
   useEffect(() => {
     try {
       if (Object.keys(dirtyValues).length > 0 || Object.keys(dirtyCurrency).length > 0) {
@@ -797,7 +1312,7 @@ function App() {
     } catch (_) {}
   }, [dirtyValues, dirtyCurrency]);
 
-  useEffect(() => {
+  useEffect(() => { 
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         try { localStorage.setItem(SESSION_ACTIVE_KEY, 'true'); } catch (_) {}
@@ -825,6 +1340,7 @@ function App() {
 
   useEffect(() => {
     if (!session || isLocked) return;
+
     const snap = loadOfflineSnapshot();
     if (snap) {
       if (Array.isArray(snap.positions) && positions.length === 0) setPositions(snap.positions);
@@ -836,6 +1352,7 @@ function App() {
       if (snap.logs && Object.keys(logs).length === 0) setLogs(snap.logs);
       if (snap.lookthroughMap && Object.keys(lookthroughMap).length === 0) setLookthroughMap(snap.lookthroughMap);
     }
+
     if (!session.offline && isOnline) {
       fetchPreferences();
       fetchPositions();
@@ -855,7 +1372,10 @@ function App() {
     } else if (!isOnline || session.offline) {
       setHistoryData([]);
     }
-    if (!session.offline && isOnline) fetchHistory();
+
+    if (!session.offline && isOnline) {
+      fetchHistory();
+    }
   }, [session, ownerFilter, showPro, isLocked, isOnline]);
 
   async function savePreferences(newColors, newFireParams) {
@@ -864,15 +1384,25 @@ function App() {
       user_email: USER_EMAIL,
       chart_colors: newColors !== undefined ? newColors : customColors,
       fire_params: newFireParams !== undefined ? newFireParams : {
-        mode: fireMode, horizon: fireHorizon, stepDownEnabled: fireStepDownEnabled,
-        stepDownYear: fireStepDownYear, stepDownEpargne: fireStepDownEpargne,
-        epargne: fireEpargne, rendement: fireRendement, volatilite: fireVolatilite,
-        inflation: fireInflation, depense: fireDepense, swr: fireSwr,
-        realTerms: fireRealTerms, coastHorizon: fireCoastHorizon
+        mode: fireMode,
+        horizon: fireHorizon,
+        stepDownEnabled: fireStepDownEnabled,
+        stepDownYear: fireStepDownYear,
+        stepDownEpargne: fireStepDownEpargne,
+        epargne: fireEpargne,
+        rendement: fireRendement,
+        volatilite: fireVolatilite,
+        inflation: fireInflation,
+        depense: fireDepense,
+        swr: fireSwr,
+        realTerms: fireRealTerms,
+        coastHorizon: fireCoastHorizon
       },
       updated_at: new Date().toISOString()
     };
-    try { await supabase.from('user_preferences').upsert([payload], { onConflict: 'user_email' }); } catch (e) { console.warn("Erreur préférences", e); }
+    try {
+      await supabase.from('user_preferences').upsert([payload], { onConflict: 'user_email' });
+    } catch (e) { console.warn("Erreur sauvegarde préférences", e); }
   }
 
   async function fetchPreferences() {
@@ -881,7 +1411,7 @@ function App() {
       if (!error && data) {
         if (data.chart_colors) {
           setCustomColors(data.chart_colors);
-          try { localStorage.setItem('customChartColors', JSON.stringify(data.chart_colors)); } catch (_) {}
+          try { localStorage.setItem('customChartColors', JSON.stringify(data.chart_colors)); } catch(_) {}
         }
         if (data.fire_params) {
           if (data.fire_params.mode === 'fire' || data.fire_params.mode === 'growth') setFireMode(data.fire_params.mode);
@@ -905,14 +1435,14 @@ function App() {
   const updateCustomColor = (catName, color) => {
     const newColors = { ...customColors, [catName]: color };
     setCustomColors(newColors);
-    try { localStorage.setItem('customChartColors', JSON.stringify(newColors)); } catch (_) {}
+    try { localStorage.setItem('customChartColors', JSON.stringify(newColors)); } catch(_) {}
     savePreferences(newColors, undefined);
   };
 
   const resetChartColors = () => {
     if (!window.confirm("Réinitialiser toutes les couleurs du graphique selon le thème actuel ?")) return;
     setCustomColors({});
-    try { localStorage.removeItem('customChartColors'); } catch (_) {}
+    try { localStorage.removeItem('customChartColors'); } catch(_) {}
     savePreferences({}, undefined);
   };
 
@@ -920,6 +1450,7 @@ function App() {
     const nextHorizon = updates.horizon !== undefined ? updates.horizon : fireHorizon;
     const rawStepYear = updates.stepDownYear !== undefined ? updates.stepDownYear : fireStepDownYear;
     const clampedStepYear = Math.min(rawStepYear, Math.max(1, nextHorizon - 1));
+
     const nextParams = {
       mode: updates.mode !== undefined ? updates.mode : fireMode,
       horizon: nextHorizon,
@@ -935,6 +1466,7 @@ function App() {
       realTerms: updates.realTerms !== undefined ? updates.realTerms : fireRealTerms,
       coastHorizon: updates.coastHorizon !== undefined ? updates.coastHorizon : fireCoastHorizon
     };
+
     if (updates.mode !== undefined) setFireMode(updates.mode);
     if (updates.horizon !== undefined) {
       setFireHorizon(nextHorizon);
@@ -951,12 +1483,19 @@ function App() {
     if (updates.swr !== undefined) setFireSwr(updates.swr);
     if (updates.realTerms !== undefined) setFireRealTerms(updates.realTerms);
     if (updates.coastHorizon !== undefined) setFireCoastHorizon(updates.coastHorizon);
+
     if (saveTimeout) clearTimeout(saveTimeout);
-    setSaveTimeout(setTimeout(() => { savePreferences(undefined, nextParams); }, 800));
+    const timeout = setTimeout(() => {
+      savePreferences(undefined, nextParams);
+    }, 800);
+    setSaveTimeout(timeout);
   };
 
   async function fetchFxRates() {
-    let foundPln = null, foundUsd = null, source = '';
+    let foundPln = null;
+    let foundUsd = null;
+    let source = '';
+
     try {
       const { data, error } = await supabase.from('forex_rates').select('*').order('date', { ascending: false }).limit(10);
       if (!error && Array.isArray(data) && data.length > 0) {
@@ -969,6 +1508,7 @@ function App() {
         if (foundPln || foundUsd) source = 'Supabase';
       }
     } catch (_) {}
+
     if (!foundPln || !foundUsd) {
       const endpoints = [
         'https://api.frankfurter.dev/v1/latest?base=EUR&symbols=PLN,USD',
@@ -993,11 +1533,13 @@ function App() {
         } catch (_) {}
       }
     }
+
     const nextRates = {
       EUR: 1,
       PLN: foundPln && foundPln > 0 ? foundPln : (fxRates.PLN || DEFAULT_FX_RATES.PLN),
       USD: foundUsd && foundUsd > 0 ? foundUsd : (fxRates.USD || DEFAULT_FX_RATES.USD)
     };
+
     setFxRates(nextRates);
     setFxSourceLabel(source || 'Défaut');
     try { localStorage.setItem('patrimoine_fx_rates', JSON.stringify(nextRates)); } catch (_) {}
@@ -1029,7 +1571,11 @@ function App() {
     const existing = lookthroughMap[cleanTicker];
     setIsLtExpanded(true);
     setEditingLtTicker(cleanTicker);
-    setLtDraft({ ticker: cleanTicker, label: existing ? existing.label : defaultLabel, asset: existing && existing.asset_allocation ? { ...existing.asset_allocation } : {} });
+    setLtDraft({
+      ticker: cleanTicker,
+      label: existing ? existing.label : defaultLabel,
+      asset: existing && existing.asset_allocation ? { ...existing.asset_allocation } : {}
+    });
   }
 
   function applyLtPreset(preset) {
@@ -1043,6 +1589,7 @@ function App() {
       const num = Number(v);
       if (!isNaN(num) && num > 0) cleanAsset[k] = num;
     });
+
     setLoading(true);
     const existing = lookthroughMap[ltDraft.ticker.toUpperCase()];
     const payload = {
@@ -1054,7 +1601,10 @@ function App() {
     };
     const { error } = await supabase.from('asset_lookthrough').upsert([payload], { onConflict: 'ticker' });
     if (error) alert('Erreur Look-Through : ' + error.message);
-    else { await fetchLookthrough(); setEditingLtTicker(null); }
+    else {
+      await fetchLookthrough();
+      setEditingLtTicker(null);
+    }
     setLoading(false);
   }
 
@@ -1063,7 +1613,10 @@ function App() {
     setLoading(true);
     const { error } = await supabase.from('asset_lookthrough').delete().eq('ticker', ticker);
     if (error) alert('Erreur : ' + error.message);
-    else { await fetchLookthrough(); if (editingLtTicker === ticker) setEditingLtTicker(null); }
+    else {
+      await fetchLookthrough();
+      if (editingLtTicker === ticker) setEditingLtTicker(null);
+    }
     setLoading(false);
   }
 
@@ -1075,25 +1628,39 @@ function App() {
       setFxSyncLoading(false);
       return alert(`Taux actualisés (1 EUR = ${latestRates.PLN.toFixed(4)} PLN | ${latestRates.USD.toFixed(4)} USD).\nAucun compte existant n'est encore enregistré en PLN ou USD.`);
     }
+
     const today = new Date().toISOString().split('T')[0];
     const updates = [];
     const updatedKeys = [];
+
     fxPositions.forEach(p => {
       const newEur = toEur(Number(p.native_amount), p.currency, latestRates);
       updatedKeys.push(getPosKey(p));
       updates.push({
-        date: today, owner: p.owner, envelope: p.envelope, account_name: p.account_name,
-        category: p.category || '', currency: p.currency, native_amount: Number(p.native_amount),
-        value_eur: newEur, is_liability: p.is_liability, is_professional: p.is_professional || false,
-        ticker: p.ticker || null, quantity: p.quantity ? Number(p.quantity) : null
+        date: today,
+        owner: p.owner,
+        envelope: p.envelope,
+        account_name: p.account_name,
+        category: p.category || '',
+        currency: p.currency,
+        native_amount: Number(p.native_amount),
+        value_eur: newEur,
+        is_liability: p.is_liability,
+        is_professional: p.is_professional || false,
+        ticker: p.ticker || null,
+        quantity: p.quantity ? Number(p.quantity) : null
       });
     });
+
     const { error } = await supabase.from('positions').upsert(updates, { onConflict: 'date,owner,envelope,account_name,category' });
-    if (error) alert('Erreur synchronisation FX : ' + error.message);
-    else {
+    if (error) {
+      alert('Erreur synchronisation FX : ' + error.message);
+    } else {
       setDirtyValues(prev => { const next = { ...prev }; updatedKeys.forEach(k => delete next[k]); return next; });
       setDirtyCurrency(prev => { const next = { ...prev }; updatedKeys.forEach(k => delete next[k]); return next; });
-      await fetchPositions(); await fetchHistory(); await fetchLogs();
+      await fetchPositions();
+      await fetchHistory();
+      await fetchLogs();
       alert(`✅ ${updates.length} ligne(s) en devise recalculée(s) aux derniers taux (EUR/PLN: ${latestRates.PLN.toFixed(4)}, EUR/USD: ${latestRates.USD.toFixed(4)}).`);
     }
     setFxSyncLoading(false);
@@ -1107,22 +1674,32 @@ function App() {
     } else if (data) {
       setPositions(data);
       saveOfflineSnapshot({ positions: data });
+
       const byKey = {};
       data.forEach(p => { byKey[getPosKey(p)] = p; });
+
       setDirtyValues(prev => {
-        const next = { ...prev }; let changed = false;
+        const next = { ...prev };
+        let changed = false;
         Object.keys(next).forEach(k => {
           const pos = byKey[k];
           const baseNative = pos ? (pos.native_amount ?? pos.value_eur) : null;
-          if (!pos || Number(next[k]) === Number(baseNative)) { delete next[k]; changed = true; }
+          if (!pos || Number(next[k]) === Number(baseNative)) {
+            delete next[k];
+            changed = true;
+          }
         });
         return changed ? next : prev;
       });
       setDirtyCurrency(prev => {
-        const next = { ...prev }; let changed = false;
+        const next = { ...prev };
+        let changed = false;
         Object.keys(next).forEach(k => {
           const pos = byKey[k];
-          if (!pos || next[k] === (pos.currency || 'EUR')) { delete next[k]; changed = true; }
+          if (!pos || next[k] === (pos.currency || 'EUR')) {
+            delete next[k];
+            changed = true;
+          }
         });
         return changed ? next : prev;
       });
@@ -1132,7 +1709,10 @@ function App() {
 
   async function fetchHistory() {
     const histKey = `${ownerFilter}|${showPro}`;
-    const { data, error } = await supabase.rpc('get_wealth_history', { p_owner: ownerFilter, p_include_pro: showPro });
+    const { data, error } = await supabase.rpc('get_wealth_history', {
+      p_owner: ownerFilter,
+      p_include_pro: showPro
+    });
     if (!error && data) {
       setHistoryData(data);
       saveOfflineSnapshot({ historyByKey: { [histKey]: data } });
@@ -1165,6 +1745,7 @@ function App() {
       .order('date', { ascending: false })
       .order('created_at', { ascending: false })
       .limit(800);
+
     if (!error && data) {
       const byAccount = {};
       data.forEach(row => {
@@ -1172,6 +1753,7 @@ function App() {
         if (!byAccount[key]) byAccount[key] = [];
         byAccount[key].push(row);
       });
+
       const enriched = [];
       Object.values(byAccount).forEach(rows => {
         rows.forEach((row, idx) => {
@@ -1180,7 +1762,12 @@ function App() {
           enriched.push({ ...row, diff });
         });
       });
-      enriched.sort((a, b) => a.date !== b.date ? b.date.localeCompare(a.date) : (b.created_at || '').localeCompare(a.created_at || ''));
+
+      enriched.sort((a, b) => {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        return (b.created_at || '').localeCompare(a.created_at || '');
+      });
+
       const grouped = {};
       enriched.forEach(d => {
         if (!grouped[d.date]) grouped[d.date] = [];
@@ -1206,34 +1793,48 @@ function App() {
     const reader = new FileReader();
     reader.onload = async (e) => {
       try {
-        const lines = e.target.result.split('\n').filter(l => l.trim() !== '');
+        const text = e.target.result;
+        const lines = text.split('\n').filter(l => l.trim() !== '');
         if (lines.length < 2) throw new Error("Le fichier CSV est vide ou invalide.");
+        
         const today = new Date().toISOString().split('T')[0];
         const updates = [];
+        
         for (let i = 1; i < lines.length; i++) {
           const line = lines[i];
           const separator = line.includes(';') ? ';' : ',';
           const cols = line.split(separator).map(c => c.trim());
+          
           if (cols.length >= 5) {
-            const owner = cols[0], envelope = cols[1], account_name = cols[2];
+            const owner = cols[0];
+            const envelope = cols[1];
+            const account_name = cols[2];
             const category = matchPredefinedCategory(cols[3]);
             const rawAmount = parseFloat(cols[4].replace(',', '.'));
             const ccy = cols[5] && SUPPORTED_CURRENCIES.includes(cols[5].toUpperCase()) ? cols[5].toUpperCase() : 'EUR';
+            
             if ((owner === 'Aubin' || owner === 'Oliwia') && !isNaN(rawAmount)) {
               updates.push({
-                date: today, owner, envelope, account_name, category, currency: ccy,
-                native_amount: rawAmount, value_eur: toEur(rawAmount, ccy, fxRates),
+                date: today, owner, envelope, account_name, category,
+                currency: ccy,
+                native_amount: rawAmount,
+                value_eur: toEur(rawAmount, ccy, fxRates),
                 is_liability: false, is_professional: false
               });
             }
           }
         }
+        
         if (updates.length === 0) throw new Error("Aucune ligne valide trouvée. Format attendu : Propriétaire,Enveloppe,Nom du compte,Catégorie,Montant[,Devise]");
         if (!window.confirm(`Importer ${updates.length} lignes depuis le CSV ?`)) return;
+        
         setLoading(true);
         const { error } = await supabase.from('positions').upsert(updates, { onConflict: 'date,owner,envelope,account_name,category' });
         if (error) alert('Erreur Supabase : ' + error.message);
-        else { alert(`✅ ${updates.length} comptes importés avec succès !`); fetchPositions(); fetchHistory(); fetchLogs(); }
+        else {
+          alert(`✅ ${updates.length} comptes importés avec succès !`);
+          fetchPositions(); fetchHistory(); fetchLogs();
+        }
       } catch (err) { alert('Erreur de lecture CSV : ' + err.message); }
       setLoading(false);
       event.target.value = null;
@@ -1242,15 +1843,22 @@ function App() {
   }
 
   async function fetchTickersPrices(tickers) {
-    let prices = {}, mode = 'supabase-edge';
+    let prices = {};
+    let mode = 'supabase-edge';
     const endpoint = SUPABASE_URL + '/functions/v1/yahoo-quotes-?tickers=' + encodeURIComponent(tickers.join(',')) + '&t=' + Date.now();
+    
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
+    
     try {
       const response = await fetch(endpoint, { method: 'GET', signal: controller.signal });
       clearTimeout(timeoutId);
-      if (response.ok) { const data = await response.json(); prices = data.prices || {}; }
+      if (response.ok) {
+        const data = await response.json();
+        prices = data.prices || {};
+      }
     } catch (_) {}
+
     if (Object.keys(prices).length === 0) {
       mode = 'client-fallback';
       const fetchWithTimeout = async (url, timeoutMs) => {
@@ -1275,22 +1883,37 @@ function App() {
         }
         return null;
       };
-      await Promise.all(tickers.map(async t => { const p = await fetchTicker(t); if (p) prices[t] = p; }));
+      await Promise.all(tickers.map(async t => {
+        const p = await fetchTicker(t);
+        if (p) prices[t] = p;
+      }));
     }
     return { prices, mode };
   }
 
   async function syncYahooAll() {
     const etfPositions = positions.filter(p => p.ticker && p.ticker.trim() !== '');
-    if (etfPositions.length === 0) return alert("Aucun ticker configuré. Renseignez un ticker et un nombre de parts puis enregistrez.");
+    if (etfPositions.length === 0) {
+      return alert("Aucun ticker configuré. Renseignez un ticker et un nombre de parts puis enregistrez.");
+    }
     const tickers = [...new Set(etfPositions.map(p => p.ticker.trim()))];
     setSyncLoading(true);
+    
     const { prices, mode } = await fetchTickersPrices(tickers);
-    if (Object.keys(prices).length === 0) { alert("Erreur : Impossible de récupérer les cours depuis Yahoo Finance."); setSyncLoading(false); return; }
-    let updatedCount = 0, details = "";
+
+    if (Object.keys(prices).length === 0) {
+      alert("Erreur : Impossible de récupérer les cours depuis Yahoo Finance.");
+      setSyncLoading(false);
+      return;
+    }
+
+    let updatedCount = 0;
+    let details = "";
     const newPositions = [...positions];
     const today = new Date().toISOString().split('T')[0];
-    const updates = [], syncedKeys = [];
+    const updates = [];
+    const syncedKeys = [];
+
     etfPositions.forEach(p => {
       const price = prices[p.ticker.trim()];
       if (price && p.quantity) {
@@ -1298,30 +1921,38 @@ function App() {
         const newNative = Math.round(p.quantity * price * 100) / 100;
         const newEur = toEur(newNative, ccy, fxRates);
         const pKey = getPosKey(p);
-        updatedCount++; syncedKeys.push(pKey);
+        updatedCount++;
+        syncedKeys.push(pKey);
         details += `- ${p.account_name} (${p.ticker}): ${price.toFixed(2)} ${ccy}\n`;
+        
         const posIndex = newPositions.findIndex(np => getPosKey(np) === pKey);
         if (posIndex > -1) {
           newPositions[posIndex].native_amount = newNative;
           newPositions[posIndex].value_eur = newEur;
           newPositions[posIndex].currency = ccy;
         }
-        updates.push({
-          date: today, owner: p.owner, envelope: p.envelope, account_name: p.account_name,
+
+        updates.push({ 
+          date: today, owner: p.owner, envelope: p.envelope, account_name: p.account_name, 
           category: p.category, currency: ccy, native_amount: newNative, value_eur: newEur,
           is_liability: p.is_liability, is_professional: p.is_professional,
-          ticker: p.ticker.trim(), quantity: Number(p.quantity)
+          ticker: p.ticker.trim(), quantity: Number(p.quantity) 
         });
       }
     });
+
     setPositions(newPositions);
     setDirtyValues(prev => { const next = { ...prev }; syncedKeys.forEach(k => delete next[k]); return next; });
     setDirtyCurrency(prev => { const next = { ...prev }; syncedKeys.forEach(k => delete next[k]); return next; });
     setDirtyMeta(prev => { const next = { ...prev }; syncedKeys.forEach(k => delete next[k]); return next; });
+
     if (updates.length > 0) {
       await supabase.from('positions').upsert(updates, { onConflict: 'date,owner,envelope,account_name,category' });
-      fetchPositions(); fetchHistory(); fetchLogs();
+      fetchPositions();
+      fetchHistory();
+      fetchLogs();
     }
+
     setSyncLoading(false);
     if (updatedCount > 0) alert(`✅ ${updatedCount} lignes mises à jour et sauvegardées (${mode}) !\n\n${details}`);
     else alert("Aucun cours trouvé pour ces tickers.");
@@ -1330,10 +1961,12 @@ function App() {
   async function syncSingleEtf(p) {
     if (!p.ticker || p.ticker.trim() === '') return alert("Renseignez d'abord un Ticker (ex: CW8.PA).");
     if (!p.quantity) return alert("Renseignez d'abord le nombre de Parts.");
+    
     const pKey = getPosKey(p);
     setSyncingKey(pKey);
     const { prices, mode } = await fetchTickersPrices([p.ticker.trim()]);
     const price = prices[p.ticker.trim()];
+    
     if (price) {
       const ccy = getEffectiveCurrency(p);
       const newNative = Math.round(p.quantity * price * 100) / 100;
@@ -1342,14 +1975,18 @@ function App() {
       setDirtyValues(prev => { const next = { ...prev }; delete next[pKey]; return next; });
       setDirtyCurrency(prev => { const next = { ...prev }; delete next[pKey]; return next; });
       setDirtyMeta(prev => { const next = { ...prev }; delete next[pKey]; return next; });
+
       const today = new Date().toISOString().split('T')[0];
-      await supabase.from('positions').upsert([{
-        date: today, owner: p.owner, envelope: p.envelope, account_name: p.account_name,
+      await supabase.from('positions').upsert([{ 
+        date: today, owner: p.owner, envelope: p.envelope, account_name: p.account_name, 
         category: p.category, currency: ccy, native_amount: newNative, value_eur: newEur,
         is_liability: p.is_liability, is_professional: p.is_professional,
-        ticker: p.ticker.trim(), quantity: Number(p.quantity)
+        ticker: p.ticker.trim(), quantity: Number(p.quantity) 
       }], { onConflict: 'date,owner,envelope,account_name,category' });
-      fetchPositions(); fetchHistory(); fetchLogs();
+
+      fetchPositions();
+      fetchHistory();
+      fetchLogs();
       alert(`✅ ${p.account_name} mis à jour et sauvegardé (${mode}) !\n\nPrix : ${price.toFixed(2)} ${ccy}\nNouveau total : ${formatMoney(newEur)}`);
     } else {
       alert(`Erreur : Impossible de récupérer le cours pour ${p.ticker}`);
@@ -1358,22 +1995,37 @@ function App() {
   }
 
   async function refreshRebalancePrices() {
-    const tickers = Array.from(new Set(TARGET_CATEGORIES.map(cat => (targets[cat]?.ticker || '').trim().toUpperCase()).filter(Boolean)));
-    if (tickers.length === 0) return alert("Aucun ticker cible configuré. Cliquez sur Modifier pour associer un ticker à vos catégories éligibles.");
+    const tickers = Array.from(
+      new Set(
+        TARGET_CATEGORIES
+          .map(cat => (targets[cat]?.ticker || '').trim().toUpperCase())
+          .filter(Boolean)
+      )
+    );
+    if (tickers.length === 0) {
+      return alert("Aucun ticker cible configuré. Cliquez sur Modifier pour associer un ticker à vos catégories éligibles.");
+    }
     setRebalancePriceLoading(true);
     const { prices } = await fetchTickersPrices(tickers);
     const upperPrices = {};
     Object.entries(prices).forEach(([k, v]) => { upperPrices[k.toUpperCase()] = v; });
     setRebalancePrices(prev => ({ ...prev, ...upperPrices }));
     setRebalancePriceLoading(false);
-    if (Object.keys(upperPrices).length === 0) alert("Impossible de récupérer les cours pour les tickers cibles configurés.");
+    const count = Object.keys(upperPrices).length;
+    if (count === 0) alert("Impossible de récupérer les cours pour les tickers cibles configurés.");
   }
 
   function openEditSupportModal(p) {
     const isMultiLine = p.account_name.includes(' - ');
     const currentName = isMultiLine ? p.account_name.split(' - ')[1] : p.account_name;
     const baseName = isMultiLine ? p.account_name.split(' - ')[0] : p.account_name;
-    setEditSupportModal({ position: p, isMultiLine, baseName, name: currentName, category: matchPredefinedCategory(p.category) });
+    setEditSupportModal({
+      position: p,
+      isMultiLine,
+      baseName,
+      name: currentName,
+      category: matchPredefinedCategory(p.category)
+    });
   }
 
   async function handleSaveEditSupport(e) {
@@ -1382,16 +2034,25 @@ function App() {
     const { position: p, isMultiLine, baseName, name, category } = editSupportModal;
     const trimmedName = (name || '').trim();
     if (!trimmedName) return;
+
     const finalName = isMultiLine ? `${baseName} - ${trimmedName}` : trimmedName;
     const finalCategory = category || p.category;
-    if (finalName === p.account_name && finalCategory === p.category) { setEditSupportModal(null); return; }
+    if (finalName === p.account_name && finalCategory === p.category) {
+      setEditSupportModal(null);
+      return;
+    }
+
     setLoading(true);
     const { error } = await supabase
       .from('positions')
       .update({ account_name: finalName, category: finalCategory })
       .match({ owner: p.owner, envelope: p.envelope, account_name: p.account_name, category: p.category });
-    if (error) alert("Erreur : " + error.message);
-    else { setEditSupportModal(null); fetchPositions(); fetchHistory(); fetchLogs(); }
+    if (error) {
+      alert("Erreur : " + error.message);
+    } else {
+      setEditSupportModal(null);
+      fetchPositions(); fetchHistory(); fetchLogs();
+    }
     setLoading(false);
   }
 
@@ -1404,12 +2065,17 @@ function App() {
         : envName.includes('Immobilier')
           ? 'Immobilier Brut'
           : 'Actions';
+
     setSupportModal({
       envName,
       baseContractName: contractName.includes(' - ') ? contractName.split(' - ')[0] : contractName,
       ownerName: first.owner || saisieOwner,
-      name: '', category: defaultCat, currency: first.currency || 'EUR',
-      amount: '', ticker: '', quantity: '',
+      name: '',
+      category: defaultCat,
+      currency: first.currency || 'EUR',
+      amount: '',
+      ticker: '',
+      quantity: '',
       is_liability: Boolean(first.is_liability),
       is_professional: Boolean(first.is_professional)
     });
@@ -1420,37 +2086,51 @@ function App() {
     if (!supportModal) return;
     const trimmedName = (supportModal.name || '').trim();
     if (!trimmedName) return;
+
     const cleanName = trimmedName.includes(' - ') ? trimmedName.split(' - ')[1] : trimmedName;
     const rawAmt = Number(supportModal.amount || 0);
     const validAmt = Number.isFinite(rawAmt) ? rawAmt : 0;
     const signedNative = supportModal.is_liability && validAmt > 0 ? -validAmt : validAmt;
     const ccy = supportModal.currency || 'EUR';
     const latestRates = fxRates.PLN ? fxRates : await fetchFxRates();
+
     setLoading(true);
     const today = new Date().toISOString().split('T')[0];
     const payload = {
-      date: today, owner: supportModal.ownerName, envelope: supportModal.envName,
+      date: today,
+      owner: supportModal.ownerName,
+      envelope: supportModal.envName,
       account_name: `${supportModal.baseContractName} - ${cleanName}`,
-      category: supportModal.category, currency: ccy, native_amount: signedNative,
+      category: supportModal.category,
+      currency: ccy,
+      native_amount: signedNative,
       value_eur: toEur(signedNative, ccy, latestRates),
       is_liability: Boolean(supportModal.is_liability),
       is_professional: Boolean(supportModal.is_professional),
       ticker: (supportModal.ticker || '').trim().toUpperCase() || null,
       quantity: supportModal.quantity !== '' && Number(supportModal.quantity) > 0 ? Number(supportModal.quantity) : null
     };
+
     const { error } = await supabase.from('positions').insert([payload]);
-    if (error) alert('Erreur : ' + error.message);
-    else { setSupportModal(null); fetchPositions(); fetchHistory(); fetchLogs(); }
+    if (error) {
+      alert('Erreur : ' + error.message);
+    } else {
+      setSupportModal(null);
+      fetchPositions(); fetchHistory(); fetchLogs();
+    }
     setLoading(false);
   }
 
   function exportToJSON() {
     const exportData = { positions, targets, asset_lookthrough: Object.values(lookthroughMap), date_export: new Date().toISOString() };
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const jsonString = JSON.stringify(exportData, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = 'Sauvegarde_Patrimoine_' + new Date().toISOString().split('T')[0] + '.json';
-    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   function importFromJSON(event) {
@@ -1468,16 +2148,20 @@ function App() {
         if (data.targets) {
           const norm = normalizeTargetsMap(data.targets);
           const updates = TARGET_CATEGORIES.map(cat => ({
-            category: cat, target_percentage: Number(norm[cat].pct || 0),
+            category: cat,
+            target_percentage: Number(norm[cat].pct || 0),
             rebalance_eligible: Boolean(norm[cat].eligible),
-            target_envelope: norm[cat].envelope || null, target_ticker: norm[cat].ticker || null
+            target_envelope: norm[cat].envelope || null,
+            target_ticker: norm[cat].ticker || null
           }));
           await supabase.from('target_allocations').upsert(updates, { onConflict: 'category' });
         }
         if (data.asset_lookthrough && Array.isArray(data.asset_lookthrough) && data.asset_lookthrough.length > 0) {
           await supabase.from('asset_lookthrough').upsert(data.asset_lookthrough, { onConflict: 'ticker' });
         }
-        setDirtyValues({}); setDirtyCurrency({}); setDirtyMeta({});
+        setDirtyValues({});
+        setDirtyCurrency({});
+        setDirtyMeta({});
         alert('Restauration terminée !');
         fetchPositions(); fetchHistory(); fetchTargets(); fetchLogs(); fetchLookthrough();
       } catch (err) { alert('Erreur de lecture du fichier : ' + err.message); }
@@ -1487,24 +2171,32 @@ function App() {
   }
 
   function handleInputChange(p, rawValue) {
-    setDirtyValues(prev => ({ ...prev, [getPosKey(p)]: rawValue }));
+    const k = getPosKey(p);
+    setDirtyValues(prev => ({ ...prev, [k]: rawValue }));
   }
 
   function handleCurrencyChange(p, newCcy) {
     const k = getPosKey(p);
-    if (getEffectiveCurrency(p) === newCcy) return;
+    const oldCcy = getEffectiveCurrency(p);
+    if (oldCcy === newCcy) return;
     setDirtyCurrency(prev => ({ ...prev, [k]: newCcy }));
+
     if (dirtyValues[k] === undefined) {
       const currentEur = getNumEurVal(p);
       let convertedNative = currentEur;
-      if (newCcy !== 'EUR' && fxRates[newCcy]) convertedNative = Math.round(currentEur * fxRates[newCcy] * 100) / 100;
-      else if (newCcy === 'EUR') convertedNative = Math.round(currentEur * 100) / 100;
+      if (newCcy !== 'EUR' && fxRates[newCcy]) {
+        convertedNative = Math.round(currentEur * fxRates[newCcy] * 100) / 100;
+      } else if (newCcy === 'EUR') {
+        convertedNative = Math.round(currentEur * 100) / 100;
+      }
       setDirtyValues(prev => ({ ...prev, [k]: convertedNative }));
     }
   }
 
   function quickAdd(p, amount) {
-    setDirtyValues(prev => ({ ...prev, [getPosKey(p)]: getNumNativeVal(p) + amount }));
+    const k = getPosKey(p);
+    const current = getNumNativeVal(p);
+    setDirtyValues(prev => ({ ...prev, [k]: current + amount }));
   }
 
   function handleContractTotalChange(accountName, categories, newTotalNative) {
@@ -1517,22 +2209,26 @@ function App() {
     const ratio = newTotalNum / oldTotalNative;
     setDirtyValues(prev => {
       const updated = { ...prev };
-      categories.forEach(acc => { updated[getPosKey(acc)] = Math.round(getNumNativeVal(acc) * ratio); });
+      categories.forEach(acc => {
+        updated[getPosKey(acc)] = Math.round(getNumNativeVal(acc) * ratio);
+      });
       return updated;
     });
   }
 
   function discardDraft() {
     if (!window.confirm("Annuler toutes les modifications locales non enregistrées ?")) return;
-    setDirtyValues({}); setDirtyCurrency({}); setDirtyMeta({});
-    try { localStorage.removeItem(DIRTY_DRAFT_KEY); } catch (_) {}
+    setDirtyValues({});
+    setDirtyCurrency({});
+    setDirtyMeta({});
+    try { localStorage.removeItem(DIRTY_DRAFT_KEY); } catch(_) {}
     fetchPositions();
   }
 
   async function handleLogin(e) {
     e.preventDefault();
     setLoading(true); setError('');
-    const { error } = await supabase.auth.signInWithPassword({ email: USER_EMAIL, password });
+    const { error } = await supabase.auth.signInWithPassword({ email: USER_EMAIL, password: password });
     if (error) setError('Mot de passe incorrect');
     else {
       try { localStorage.setItem(SESSION_ACTIVE_KEY, 'true'); } catch (_) {}
@@ -1551,18 +2247,30 @@ function App() {
       localStorage.removeItem('patrimoine_dirty_draft');
       localStorage.removeItem('patrimoine_draft');
     } catch (_) {}
-    setPositions([]); setHistoryData([]); setLogs({});
-    setTargets(normalizeTargetsMap({})); setTempTargets(normalizeTargetsMap({}));
-    setLookthroughMap({}); setDirtyValues({}); setDirtyCurrency({}); setDirtyMeta({});
+    setPositions([]);
+    setHistoryData([]);
+    setLogs({});
+    setTargets(normalizeTargetsMap({}));
+    setTempTargets(normalizeTargetsMap({}));
+    setLookthroughMap({});
+    setDirtyValues({});
+    setDirtyCurrency({});
+    setDirtyMeta({});
     setSession(null);
   }
-
+  
   async function handleSave(e) {
     e.preventDefault();
+    
     const modifiedKeys = Array.from(new Set([...Object.keys(dirtyValues), ...Object.keys(dirtyCurrency), ...Object.keys(dirtyMeta)]));
-    if (modifiedKeys.length === 0) { alert('Aucune modification locale à enregistrer.'); return; }
+    if (modifiedKeys.length === 0) {
+      alert('Aucune modification locale à enregistrer.');
+      return;
+    }
+
     const posByKey = {};
     positions.forEach(p => { posByKey[getPosKey(p)] = p; });
+
     const anomalies = [];
     modifiedKeys.forEach(k => {
       const original = posByKey[k];
@@ -1571,12 +2279,17 @@ function App() {
         const finalNative = dirtyValues[k] !== undefined ? Number(dirtyValues[k] || 0) : Number(original.native_amount ?? original.value_eur ?? 0);
         const newEur = toEur(finalNative, finalCcy, fxRates);
         const diff = Math.abs(newEur - original.value_eur);
-        if ((diff / Math.abs(original.value_eur)) > 0.3 && diff > 500) {
+        const pct = diff / Math.abs(original.value_eur);
+        if (pct > 0.3 && diff > 500) {
           anomalies.push(`- ${original.account_name} : ${formatMoney(original.value_eur)} ➔ ${formatMoney(newEur)}`);
         }
       }
     });
-    if (anomalies.length > 0 && !window.confirm(`⚠️ Ces valeurs ont varié de plus de 30% :\n\n${anomalies.join('\n')}\n\nConfirmer l'enregistrement ?`)) return;
+    
+    if (anomalies.length > 0) {
+      if (!window.confirm(`⚠️ Ces valeurs ont varié de plus de 30% :\n\n${anomalies.join('\n')}\n\nConfirmer l'enregistrement ?`)) return;
+    }
+    
     setLoading(true);
     const today = new Date().toISOString().split('T')[0];
     const newPositions = modifiedKeys.map(k => {
@@ -1584,19 +2297,30 @@ function App() {
       if (!original) return null;
       const finalCcy = dirtyCurrency[k] !== undefined ? dirtyCurrency[k] : (original.currency || 'EUR');
       const finalNative = dirtyValues[k] !== undefined ? Number(dirtyValues[k] || 0) : Number(original.native_amount ?? original.value_eur ?? 0);
-      return {
-        date: today, owner: original.owner, envelope: original.envelope, account_name: original.account_name,
-        category: original.category || '', currency: finalCcy, native_amount: finalNative,
-        value_eur: toEur(finalNative, finalCcy, fxRates), is_liability: original.is_liability,
-        is_professional: original.is_professional || false, ticker: original.ticker || null,
+      const finalEur = toEur(finalNative, finalCcy, fxRates);
+      return { 
+        date: today, 
+        owner: original.owner, 
+        envelope: original.envelope, 
+        account_name: original.account_name, 
+        category: original.category || '', 
+        currency: finalCcy,
+        native_amount: finalNative,
+        value_eur: finalEur, 
+        is_liability: original.is_liability, 
+        is_professional: original.is_professional || false,
+        ticker: original.ticker || null,
         quantity: original.quantity ? Number(original.quantity) : null
       };
     }).filter(Boolean);
+    
     const { error } = await supabase.from('positions').upsert(newPositions, { onConflict: 'date,owner,envelope,account_name,category' });
     if (error) alert('Erreur : ' + error.message);
     else {
-      setDirtyValues({}); setDirtyCurrency({}); setDirtyMeta({});
-      try { localStorage.removeItem(DIRTY_DRAFT_KEY); } catch (_) {}
+      setDirtyValues({});
+      setDirtyCurrency({});
+      setDirtyMeta({});
+      try { localStorage.removeItem(DIRTY_DRAFT_KEY); } catch(_) {}
       alert(`${newPositions.length} modification(s) enregistrée(s) !`);
       switchView('dashboard');
       fetchPositions(); fetchHistory(); fetchLogs();
@@ -1619,10 +2343,16 @@ function App() {
     const signedNative = newAccount.is_liability && rawAmt > 0 ? -rawAmt : rawAmt;
     const ccy = newAccount.currency || 'EUR';
     const payload = {
-      date: today, owner: newAccount.owner, envelope: newAccount.envelope,
-      account_name: newAccount.account_name, category: newAccount.category, currency: ccy,
-      native_amount: signedNative, value_eur: toEur(signedNative, ccy, latestRates),
-      is_liability: newAccount.is_liability, is_professional: newAccount.is_professional
+      date: today,
+      owner: newAccount.owner,
+      envelope: newAccount.envelope,
+      account_name: newAccount.account_name,
+      category: newAccount.category,
+      currency: ccy,
+      native_amount: signedNative,
+      value_eur: toEur(signedNative, ccy, latestRates),
+      is_liability: newAccount.is_liability,
+      is_professional: newAccount.is_professional
     };
     const { error } = await supabase.from('positions').insert([payload]);
     if (error) alert('Erreur : ' + error.message);
@@ -1652,7 +2382,8 @@ function App() {
     if (Math.round(currentTargetTotal) !== 100) return alert('Le total doit être exactement de 100%.');
     setLoading(true);
     const updates = TARGET_CATEGORIES.map(cat => ({
-      category: cat, target_percentage: Number(tempTargets[cat]?.pct || 0),
+      category: cat,
+      target_percentage: Number(tempTargets[cat]?.pct || 0),
       rebalance_eligible: Boolean(tempTargets[cat]?.eligible),
       target_envelope: (tempTargets[cat]?.envelope || '').trim() || null,
       target_ticker: (tempTargets[cat]?.ticker || '').trim().toUpperCase() || null
@@ -1661,7 +2392,9 @@ function App() {
     if (error) alert('Erreur : ' + error.message);
     else {
       const normalized = normalizeTargetsMap(tempTargets);
-      setTargets(normalized); saveOfflineSnapshot({ targets: normalized }); setEditTargetsMode(false);
+      setTargets(normalized);
+      saveOfflineSnapshot({ targets: normalized });
+      setEditTargetsMode(false);
     }
     setLoading(false);
   }
@@ -1669,29 +2402,49 @@ function App() {
   function handleTargetSliderChange(cat, value) {
     const newValue = Number(value);
     const oldValue = Number(tempTargets[cat]?.pct || 0);
-    if (newValue - oldValue > 0 && currentTargetTotal + (newValue - oldValue) > 100) return;
-    setTempTargets(prev => ({ ...prev, [cat]: { ...prev[cat], pct: newValue } }));
+    const diff = newValue - oldValue;
+    if (diff > 0 && currentTargetTotal + diff > 100) return;
+    setTempTargets(prev => ({
+      ...prev,
+      [cat]: { ...prev[cat], pct: newValue }
+    }));
   }
 
   function handleTargetFieldChange(cat, field, value) {
-    setTempTargets(prev => ({ ...prev, [cat]: { ...prev[cat], [field]: value } }));
+    setTempTargets(prev => ({
+      ...prev,
+      [cat]: { ...prev[cat], [field]: value }
+    }));
   }
 
-  const filteredPositions = positions.filter(p => (ownerFilter === 'Tous' || p.owner === ownerFilter) && (showPro || !p.is_professional));
+  const filteredPositions = positions.filter(p => {
+    const matchOwner = ownerFilter === 'Tous' || p.owner === ownerFilter;
+    const matchPro = showPro || !p.is_professional;
+    return matchOwner && matchPro;
+  });
   const totalActifs = filteredPositions.filter(p => p.value_eur > 0).reduce((sum, p) => sum + p.value_eur, 0);
   const totalPassifs = filteredPositions.filter(p => p.value_eur < 0).reduce((sum, p) => sum + p.value_eur, 0);
   const totalNet = totalActifs + totalPassifs;
 
   const economicAnalysis = useMemo(() => {
-    const chartMap = {}, nominalMap = {}, matrix = {}, envelopes = new Set();
+    const chartMap = {};
+    const nominalMap = {};
+    const matrix = {};
+    const envelopes = new Set();
+
     filteredPositions.forEach(p => {
-      let nomCat = p.category === 'Immobilier Brut' ? 'Immobilier' : p.category;
-      if (nomCat === 'Dette Immobilière') nominalMap['Immobilier'] = (nominalMap['Immobilier'] || 0) + p.value_eur;
-      else if (p.value_eur > 0 || nomCat === 'Immobilier') nominalMap[nomCat] = (nominalMap[nomCat] || 0) + p.value_eur;
+      let nomCat = p.category;
+      if (nomCat === 'Immobilier Brut') nomCat = 'Immobilier';
+      if (nomCat === 'Dette Immobilière') {
+        nominalMap['Immobilier'] = (nominalMap['Immobilier'] || 0) + p.value_eur;
+      } else if (p.value_eur > 0 || nomCat === 'Immobilier') {
+        nominalMap[nomCat] = (nominalMap[nomCat] || 0) + p.value_eur;
+      }
 
       const ticker = (p.ticker || '').trim().toUpperCase();
       const lt = viewMode === 'economic' && ticker ? lookthroughMap[ticker] : null;
       const hasAssetLt = lt && lt.asset_allocation && Object.keys(lt.asset_allocation).length > 0;
+
       if (hasAssetLt && p.value_eur > 0) {
         envelopes.add(p.envelope);
         Object.entries(lt.asset_allocation).forEach(([catKey, pctVal]) => {
@@ -1701,9 +2454,14 @@ function App() {
           matrix[catKey][p.envelope] = (matrix[catKey][p.envelope] || 0) + slice;
         });
       } else {
-        let cat = p.category === 'Immobilier Brut' ? 'Immobilier' : p.category;
-        if (cat === 'Dette Immobilière') chartMap['Immobilier'] = (chartMap['Immobilier'] || 0) + p.value_eur;
-        else if (p.value_eur > 0 || cat === 'Immobilier') chartMap[cat] = (chartMap[cat] || 0) + p.value_eur;
+        let cat = p.category;
+        if (cat === 'Immobilier Brut') cat = 'Immobilier';
+        if (cat === 'Dette Immobilière') {
+          chartMap['Immobilier'] = (chartMap['Immobilier'] || 0) + p.value_eur;
+        } else if (p.value_eur > 0 || cat === 'Immobilier') {
+          chartMap[cat] = (chartMap[cat] || 0) + p.value_eur;
+        }
+
         if (cat && cat !== 'Dette Immobilière' && cat !== 'Dettes Conso') {
           envelopes.add(p.envelope);
           if (!matrix[cat]) matrix[cat] = {};
@@ -1711,15 +2469,34 @@ function App() {
         }
       }
     });
-    const sortedCategories = Object.entries(chartMap).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-    const nominalEquityTotal = Object.values(nominalMap).filter(v => v > 0).reduce((sum, v) => sum + v, 0);
+
+    const sortedCategories = Object.entries(chartMap)
+      .filter(([, v]) => v > 0)
+      .sort((a, b) => b[1] - a[1]);
+
+    const nominalEquityTotal = Object.values(nominalMap)
+      .filter(v => v > 0)
+      .reduce((sum, v) => sum + v, 0);
     const totalEconomicAssets = sortedCategories.reduce((sum, [, v]) => sum + v, 0);
     const leverageRatio = nominalEquityTotal > 0 ? totalEconomicAssets / nominalEquityTotal : 1;
+
     const activeEnvelopes = Array.from(envelopes).sort();
     const activeCategories = TARGET_CATEGORIES.filter(cat => matrix[cat] && Object.values(matrix[cat]).some(v => v > 0));
     const rowTotals = {};
-    activeCategories.forEach(cat => { rowTotals[cat] = Object.values(matrix[cat]).reduce((sum, v) => sum + v, 0); });
-    return { sortedCategories, nominalEquityTotal, totalEconomicAssets, leverageRatio, matrix, activeEnvelopes, activeCategories, rowTotals };
+    activeCategories.forEach(cat => {
+      rowTotals[cat] = Object.values(matrix[cat]).reduce((sum, v) => sum + v, 0);
+    });
+
+    return {
+      sortedCategories,
+      nominalEquityTotal,
+      totalEconomicAssets,
+      leverageRatio,
+      matrix,
+      activeEnvelopes,
+      activeCategories,
+      rowTotals
+    };
   }, [filteredPositions, viewMode, lookthroughMap]);
 
   const sortedChartData = economicAnalysis.sortedCategories;
@@ -1728,10 +2505,14 @@ function App() {
   const allPaletteCategories = useMemo(() => {
     const set = new Set(TARGET_CATEGORIES);
     positions.forEach(p => {
-      let cat = (p.category === 'Immobilier Brut' || p.category === 'Dette Immobilière') ? 'Immobilier' : p.category;
+      let cat = p.category;
+      if (cat === 'Immobilier Brut' || cat === 'Dette Immobilière') cat = 'Immobilier';
       if (cat && cat !== 'Dettes Conso') set.add(cat);
-      const lt = p.ticker ? lookthroughMap[p.ticker.trim().toUpperCase()] : null;
-      if (lt && lt.asset_allocation) Object.keys(lt.asset_allocation).forEach(k => set.add(k));
+      const ticker = (p.ticker || '').trim().toUpperCase();
+      const lt = ticker ? lookthroughMap[ticker] : null;
+      if (lt && lt.asset_allocation) {
+        Object.keys(lt.asset_allocation).forEach(k => set.add(k));
+      }
     });
     return Array.from(set);
   }, [positions, lookthroughMap]);
@@ -1740,22 +2521,33 @@ function App() {
     const positiveEntries = sortedChartData.filter(([, val]) => val > 0);
     const baseEquity = economicAnalysis.nominalEquityTotal;
     if (baseEquity <= 0 || positiveEntries.length === 0) return { expectedReturn: 7.0, volatility: 15.0 };
+
     const weights = positiveEntries.map(([cat, val]) => {
-      const a = CATEGORY_ASSUMPTIONS[cat] || CATEGORY_ASSUMPTIONS['Autre'];
-      return { cat, w: val / baseEquity, ret: a.ret, vol: a.vol };
+      const assumption = CATEGORY_ASSUMPTIONS[cat] || CATEGORY_ASSUMPTIONS['Autre'];
+      return { cat, w: val / baseEquity, ret: assumption.ret, vol: assumption.vol };
     });
+
     const totalW = weights.reduce((sum, item) => sum + item.w, 0);
     const grossRet = weights.reduce((sum, item) => sum + item.w * item.ret, 0);
-    const expRet = Math.max(0.01, grossRet - Math.max(0, totalW - 1) * 0.03);
+    const financingDrag = Math.max(0, totalW - 1) * 0.03;
+    const expRet = Math.max(0.01, grossRet - financingDrag);
+
     let variance = 0;
     for (let i = 0; i < weights.length; i++) {
       for (let j = 0; j < weights.length; j++) {
-        const a = weights[i], b = weights[j];
-        const rho = i === j ? 1.0 : (a.vol > 0.01 && b.vol > 0.01 ? 0.25 : 0);
+        const a = weights[i];
+        const b = weights[j];
+        let rho = 0;
+        if (i === j) rho = 1.0;
+        else if (a.vol > 0.01 && b.vol > 0.01) rho = 0.25;
         variance += a.w * b.w * a.vol * b.vol * rho;
       }
     }
-    return { expectedReturn: Number(Math.min(15, expRet * 100).toFixed(1)), volatility: Number(Math.min(25, Math.sqrt(variance) * 100).toFixed(1)) };
+
+    return {
+      expectedReturn: Number(Math.min(15, expRet * 100).toFixed(1)),
+      volatility: Number(Math.min(25, Math.sqrt(variance) * 100).toFixed(1))
+    };
   }, [sortedChartData, economicAnalysis.nominalEquityTotal]);
 
   const effectiveStepDownYear = Math.min(Number(fireStepDownYear) || 10, Math.max(1, (Number(fireHorizon) || 20) - 1));
@@ -1764,59 +2556,99 @@ function App() {
     const isGrowthMode = fireMode === 'growth';
     const years = isGrowthMode ? Math.max(2, Number(fireHorizon) || 20) : 40;
     const simulations = 500;
-    const mu = fireRendement / 100, sigma = fireVolatilite / 100, infl = fireInflation / 100, swr = fireSwr / 100;
+    const mu = fireRendement / 100;
+    const sigma = fireVolatilite / 100;
+    const infl = fireInflation / 100;
+    const swr = fireSwr / 100;
     const coastH = Number(fireCoastHorizon) || 30;
     const stepYear = Math.min(Number(fireStepDownYear) || 10, Math.max(1, years - 1));
+
     const monthlyDrift = (mu - 0.5 * sigma * sigma) / 12;
     const monthlyVol = sigma / Math.sqrt(12);
     const monthlyInfl = Math.pow(1 + infl, 1 / 12);
+
     const fireTargetConstant = swr > 0 ? (Number(fireDepense) * 12) / swr : 0;
     const realReturnAnnual = ((1 + mu) / (1 + infl)) - 1;
 
     const contribLine = [totalNet];
-    let cInfl = 1.0, cReal = totalNet, cNom = totalNet;
+    let cInfl = 1.0;
+    let cReal = totalNet;
+    let cNom = totalNet;
     for (let y = 1; y <= years; y++) {
-      const mReal = (isGrowthMode && fireStepDownEnabled && y > stepYear) ? Number(fireStepDownEpargne) : Number(fireEpargne);
-      for (let m = 1; m <= 12; m++) { cInfl *= monthlyInfl; cReal += mReal; cNom += mReal * cInfl; }
+      const mReal = (isGrowthMode && fireStepDownEnabled && y > stepYear)
+        ? Number(fireStepDownEpargne)
+        : Number(fireEpargne);
+      for (let m = 1; m <= 12; m++) {
+        cInfl *= monthlyInfl;
+        cReal += mReal;
+        cNom += mReal * cInfl;
+      }
       contribLine.push(fireRealTerms ? cReal : cNom);
     }
 
     const rand = mulberry32(20261124);
     const seriesResults = Array(years + 1).fill(0).map(() => []);
-    const fireReachedYears = [], coastFireYears = [];
+    const fireReachedYears = [];
+    const coastFireYears = [];
     let survivedCount = 0;
 
     for (let s = 0; s < simulations; s++) {
-      let currentNominal = totalNet, inflFactor = 1.0;
+      let currentNominal = totalNet;
+      let inflFactor = 1.0;
       let fireReached = !isGrowthMode && currentNominal >= fireTargetConstant;
       let fireYear = fireReached ? 0 : null;
-      let coastYear = (!isGrowthMode && currentNominal * Math.pow(Math.max(0.01, 1 + realReturnAnnual), coastH) >= fireTargetConstant) ? 0 : null;
+
+      const coastFactor0 = Math.pow(Math.max(0.01, 1 + realReturnAnnual), coastH);
+      let coastYear = (!isGrowthMode && currentNominal * coastFactor0 >= fireTargetConstant) ? 0 : null;
+
       seriesResults[0].push(currentNominal);
 
       for (let year = 1; year <= years; year++) {
-        const monthlySavingsReal = (isGrowthMode && fireStepDownEnabled && year > stepYear) ? Number(fireStepDownEpargne) : Number(fireEpargne);
+        const monthlySavingsReal = (isGrowthMode && fireStepDownEnabled && year > stepYear)
+          ? Number(fireStepDownEpargne)
+          : Number(fireEpargne);
+
         for (let month = 1; month <= 12; month++) {
           inflFactor *= monthlyInfl;
-          const z = Math.sqrt(-2.0 * Math.log(Math.max(1e-12, rand()))) * Math.cos(2.0 * Math.PI * rand());
+          const u1 = Math.max(1e-12, rand());
+          const u2 = rand();
+          const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
           const growth = Math.exp(monthlyDrift + monthlyVol * z);
+
           if (isGrowthMode) {
             currentNominal = Math.max(0, currentNominal * growth + monthlySavingsReal * inflFactor);
           } else {
-            if (!fireReached && (currentNominal / inflFactor) >= fireTargetConstant) { fireReached = true; fireYear = year; }
-            currentNominal = fireReached
-              ? Math.max(0, currentNominal * growth - Number(fireDepense) * inflFactor)
-              : currentNominal * growth + Number(fireEpargne) * inflFactor;
+            const currentReal = currentNominal / inflFactor;
+            if (!fireReached && currentReal >= fireTargetConstant) {
+              fireReached = true;
+              fireYear = year;
+            }
+            if (fireReached) {
+              currentNominal = Math.max(0, currentNominal * growth - Number(fireDepense) * inflFactor);
+            } else {
+              currentNominal = currentNominal * growth + Number(fireEpargne) * inflFactor;
+            }
           }
         }
+
         const realEndOfYear = currentNominal / inflFactor;
         if (!isGrowthMode) {
-          if (!fireReached && realEndOfYear >= fireTargetConstant) { fireReached = true; fireYear = year; }
-          if (coastYear === null && realEndOfYear * Math.pow(Math.max(0.01, 1 + realReturnAnnual), Math.max(0, coastH - year)) >= fireTargetConstant) {
-            coastYear = year;
+          if (!fireReached && realEndOfYear >= fireTargetConstant) {
+            fireReached = true;
+            fireYear = year;
+          }
+          if (coastYear === null) {
+            const remainingCoastYears = Math.max(0, coastH - year);
+            const coastProjected = realEndOfYear * Math.pow(Math.max(0.01, 1 + realReturnAnnual), remainingCoastYears);
+            if (coastProjected >= fireTargetConstant) {
+              coastYear = year;
+            }
           }
         }
+
         seriesResults[year].push(fireRealTerms ? realEndOfYear : currentNominal);
       }
+
       if (currentNominal > 0) survivedCount++;
       fireReachedYears.push(fireYear !== null ? fireYear : 999);
       coastFireYears.push(coastYear !== null ? coastYear : 999);
@@ -1824,37 +2656,62 @@ function App() {
 
     const percentiles = seriesResults.map((sims, year) => {
       sims.sort((a, b) => a - b);
-      return { year, p10: sims[Math.floor(sims.length * 0.10)], p50: sims[Math.floor(sims.length * 0.50)], p90: sims[Math.floor(sims.length * 0.90)] };
+      return {
+        year,
+        p10: sims[Math.floor(sims.length * 0.10)],
+        p50: sims[Math.floor(sims.length * 0.50)],
+        p90: sims[Math.floor(sims.length * 0.90)]
+      };
     });
-    const targetLine = percentiles.map(d => fireRealTerms ? fireTargetConstant : fireTargetConstant * Math.pow(1 + infl, d.year));
+
+    const targetLine = percentiles.map(d =>
+      fireRealTerms ? fireTargetConstant : fireTargetConstant * Math.pow(1 + infl, d.year)
+    );
+
     fireReachedYears.sort((a, b) => a - b);
     coastFireYears.sort((a, b) => a - b);
     const medianFireYear = fireReachedYears[Math.floor(simulations * 0.50)];
     const medianCoastYear = coastFireYears[Math.floor(simulations * 0.50)];
+
     const finalSlice = percentiles[years] || { p10: totalNet, p50: totalNet, p90: totalNet };
     const finalContrib = contribLine[years] || totalNet;
     const midYear = Math.max(1, Math.round(years / 2));
+    const midSlice = percentiles[midYear] || finalSlice;
+
     return {
-      years, percentiles, targetLine, contribLine, fireTargetConstant,
+      years,
+      percentiles,
+      targetLine,
+      contribLine,
+      fireTargetConstant,
       medianFireYear: medianFireYear <= years ? medianFireYear : null,
       medianCoastYear: medianCoastYear <= years ? medianCoastYear : null,
       survivalRate: (survivedCount / simulations) * 100,
-      finalP10: finalSlice.p10, finalP50: finalSlice.p50, finalP90: finalSlice.p90,
-      finalContrib, finalMedianGain: finalSlice.p50 - finalContrib,
-      midYear, midP50: (percentiles[midYear] || finalSlice).p50
+      finalP10: finalSlice.p10,
+      finalP50: finalSlice.p50,
+      finalP90: finalSlice.p90,
+      finalContrib,
+      finalMedianGain: finalSlice.p50 - finalContrib,
+      midYear,
+      midP50: midSlice.p50
     };
-  }, [fireMode, fireHorizon, fireStepDownEnabled, fireStepDownYear, fireStepDownEpargne, totalNet, fireEpargne, fireRendement, fireVolatilite, fireInflation, fireDepense, fireSwr, fireRealTerms, fireCoastHorizon]);
+  }, [
+    fireMode, fireHorizon, fireStepDownEnabled, fireStepDownYear, fireStepDownEpargne,
+    totalNet, fireEpargne, fireRendement, fireVolatilite, fireInflation,
+    fireDepense, fireSwr, fireRealTerms, fireCoastHorizon
+  ]);
 
   const filteredHistory = useMemo(() => {
     if (!historyData || !historyData.length) return [];
     if (timeRange === '1J') return historyData.slice(-2);
-    const now = new Date(), cutoff = new Date();
+    const now = new Date();
+    const cutoff = new Date();
     switch (timeRange) {
       case '7J': cutoff.setDate(now.getDate() - 7); break;
       case '1M': cutoff.setMonth(now.getMonth() - 1); break;
       case '3M': cutoff.setMonth(now.getMonth() - 3); break;
       case '6M': cutoff.setMonth(now.getMonth() - 6); break;
-      case 'YTD': cutoff.setMonth(0, 1); cutoff.setHours(0, 0, 0, 0); break;
+      case 'YTD': cutoff.setMonth(0, 1); cutoff.setHours(0,0,0,0); break;
       case '1A': cutoff.setFullYear(now.getFullYear() - 1); break;
       case 'TOUT': default: return historyData;
     }
@@ -1868,65 +2725,89 @@ function App() {
     const first = Number(filteredHistory[0].total_net);
     const last = Number(filteredHistory[filteredHistory.length - 1].total_net);
     const diff = last - first;
-    return { diff, pct: first !== 0 ? (diff / first) * 100 : 0 };
+    const pct = first !== 0 ? (diff / first) * 100 : 0;
+    return { diff, pct };
   }, [filteredHistory]);
 
-  const topHoldings = useMemo(() => [...filteredPositions].sort((a, b) => b.value_eur - a.value_eur).slice(0, 5), [filteredPositions]);
+  const topHoldings = useMemo(() => {
+    return [...filteredPositions].sort((a,b) => b.value_eur - a.value_eur).slice(0, 5);
+  }, [filteredPositions]);
 
   const impliedTickerPrices = useMemo(() => {
     const map = {};
     positions.forEach(p => {
       const t = (p.ticker || '').trim().toUpperCase();
-      const qty = Number(p.quantity || 0), val = Number(p.value_eur || 0);
-      if (t && qty > 0 && val > 0) map[t] = val / qty;
+      const qty = Number(p.quantity || 0);
+      const val = Number(p.value_eur || 0);
+      if (t && qty > 0 && val > 0) {
+        map[t] = val / qty;
+      }
     });
     return map;
   }, [positions]);
 
   const totalCategorized = sortedChartData.reduce((sum, d) => sum + d[1], 0);
   const actualPctData = {};
-  sortedChartData.forEach(d => { if (TARGET_CATEGORIES.includes(d[0])) actualPctData[d[0]] = totalCategorized > 0 ? (d[1] / totalCategorized) * 100 : 0; });
+  sortedChartData.forEach(d => { if (TARGET_CATEGORIES.includes(d[0])) { actualPctData[d[0]] = totalCategorized > 0 ? (d[1] / totalCategorized) * 100 : 0; } });
   const currentTargetTotal = TARGET_CATEGORIES.reduce((sum, cat) => sum + Number(tempTargets[cat]?.pct || 0), 0);
 
   const rebalancePlan = useMemo(() => {
     if (!showRebalance) return { orders: [], excluded: [], totalLeftover: 0, hasOrdersWithShares: false };
     let amountLeft = Number(rebalanceAmount);
     const newTotal = totalCategorized + amountLeft;
+
     const eligibleCats = TARGET_CATEGORIES.filter(cat => targets[cat]?.eligible && Number(targets[cat]?.pct || 0) > 0);
     const excluded = TARGET_CATEGORIES.filter(cat => !targets[cat]?.eligible && Number(targets[cat]?.pct || 0) > 0);
+
     const allocMap = {};
-    const deficits = eligibleCats
-      .map(cat => ({ cat, gap: (newTotal * (Number(targets[cat]?.pct || 0) / 100)) - (sortedChartData.find(d => d[0] === cat)?.[1] || 0) }))
-      .filter(g => g.gap > 0)
-      .sort((a, b) => b.gap - a.gap);
+    const gaps = eligibleCats.map(cat => {
+      const currentVal = sortedChartData.find(d => d[0] === cat)?.[1] || 0;
+      const targetPct = Number(targets[cat]?.pct || 0) / 100;
+      return { cat, gap: (newTotal * targetPct) - currentVal };
+    });
+
+    const deficits = gaps.filter(g => g.gap > 0).sort((a, b) => b.gap - a.gap);
     deficits.forEach(d => {
       if (amountLeft <= 0) return;
       const add = Math.min(amountLeft, d.gap);
       allocMap[d.cat] = (allocMap[d.cat] || 0) + add;
       amountLeft -= add;
     });
+
     if (amountLeft > 0.5 && eligibleCats.length > 0) {
       const sumEligiblePct = eligibleCats.reduce((sum, cat) => sum + Number(targets[cat]?.pct || 0), 0);
       if (sumEligiblePct > 0) {
-        eligibleCats.forEach(cat => { allocMap[cat] = (allocMap[cat] || 0) + amountLeft * (Number(targets[cat]?.pct || 0) / sumEligiblePct); });
+        eligibleCats.forEach(cat => {
+          const share = Number(targets[cat]?.pct || 0) / sumEligiblePct;
+          allocMap[cat] = (allocMap[cat] || 0) + amountLeft * share;
+        });
       }
     }
-    let totalLeftover = 0, hasOrdersWithShares = false;
-    const orders = Object.entries(allocMap).filter(([, amt]) => amt > 0.5).sort((a, b) => b[1] - a[1]).map(([cat, amount]) => {
-      const cfg = targets[cat] || {};
-      const ticker = (cfg.ticker || '').trim().toUpperCase();
-      const envelope = cfg.envelope || '';
-      const unitPrice = ticker ? (rebalancePrices[ticker] || impliedTickerPrices[ticker] || null) : null;
-      let shares = null, orderCost = null, leftover = null;
-      if (unitPrice && unitPrice > 0) {
-        shares = Math.floor(amount / unitPrice);
-        orderCost = shares * unitPrice;
-        leftover = amount - orderCost;
-        totalLeftover += leftover;
-        hasOrdersWithShares = true;
-      }
-      return { cat, amount, envelope, ticker, unitPrice, shares, orderCost, leftover };
-    });
+
+    let totalLeftover = 0;
+    let hasOrdersWithShares = false;
+    const orders = Object.entries(allocMap)
+      .filter(([, amt]) => amt > 0.5)
+      .sort((a, b) => b[1] - a[1])
+      .map(([cat, amount]) => {
+        const cfg = targets[cat] || {};
+        const ticker = (cfg.ticker || '').trim().toUpperCase();
+        const envelope = cfg.envelope || '';
+        const unitPrice = ticker ? (rebalancePrices[ticker] || impliedTickerPrices[ticker] || null) : null;
+        let shares = null;
+        let orderCost = null;
+        let leftover = null;
+
+        if (unitPrice && unitPrice > 0) {
+          shares = Math.floor(amount / unitPrice);
+          orderCost = shares * unitPrice;
+          leftover = amount - orderCost;
+          totalLeftover += leftover;
+          hasOrdersWithShares = true;
+        }
+        return { cat, amount, envelope, ticker, unitPrice, shares, orderCost, leftover };
+      });
+
     return { orders, excluded, totalLeftover, hasOrdersWithShares };
   }, [showRebalance, rebalanceAmount, sortedChartData, targets, totalCategorized, rebalancePrices, impliedTickerPrices]);
 
@@ -1935,11 +2816,13 @@ function App() {
   const currentThemeColor = isOliwia ? '#D08C7A' : (isAubin ? '#84A98C' : '#E9C46A');
 
   const saisiePositions = positions.filter(p => p.owner === saisieOwner && (showPro || !p.is_professional));
-  const unlistedSaisiePositions = useMemo(() =>
-    saisiePositions.filter(p => !p.ticker || p.ticker.trim() === '').sort((a, b) => `${a.envelope}-${a.account_name}`.localeCompare(`${b.envelope}-${b.account_name}`)),
-    [saisiePositions]
-  );
 
+  const unlistedSaisiePositions = useMemo(() => {
+    return saisiePositions
+      .filter(p => !p.ticker || p.ticker.trim() === '')
+      .sort((a, b) => `${a.envelope}-${a.account_name}`.localeCompare(`${b.envelope}-${b.account_name}`));
+  }, [saisiePositions]);
+  
   const groupedForSaisie = {};
   saisiePositions.forEach(p => {
     const baseName = p.account_name.split(' - ')[0];
@@ -1947,6 +2830,7 @@ function App() {
     if (!groupedForSaisie[p.envelope][baseName]) groupedForSaisie[p.envelope][baseName] = [];
     groupedForSaisie[p.envelope][baseName].push(p);
   });
+  
   const sortedSaisieEnvelopes = Object.entries(groupedForSaisie).sort((a, b) => {
     const totalA = Object.values(a[1]).flat().reduce((sum, p) => sum + getNumEurVal(p), 0);
     const totalB = Object.values(b[1]).flat().reduce((sum, p) => sum + getNumEurVal(p), 0);
@@ -1955,8 +2839,15 @@ function App() {
 
   const allKnownTickers = useMemo(() => {
     const map = new Map();
-    positions.forEach(p => { if (p.ticker && p.ticker.trim() !== '') { const t = p.ticker.trim().toUpperCase(); if (!map.has(t)) map.set(t, p.account_name); } });
-    Object.values(lookthroughMap).forEach(lt => { if (!map.has(lt.ticker)) map.set(lt.ticker, lt.label || lt.ticker); });
+    positions.forEach(p => {
+      if (p.ticker && p.ticker.trim() !== '') {
+        const t = p.ticker.trim().toUpperCase();
+        if (!map.has(t)) map.set(t, p.account_name);
+      }
+    });
+    Object.values(lookthroughMap).forEach(lt => {
+      if (!map.has(lt.ticker)) map.set(lt.ticker, lt.label || lt.ticker);
+    });
     return Array.from(map.entries()).map(([ticker, label]) => ({ ticker, label }));
   }, [positions, lookthroughMap]);
 
@@ -1968,20 +2859,24 @@ function App() {
   const newAccountPreviewEur = useMemo(() => {
     const amt = Number(newAccount.value_eur);
     if (!newAccount.value_eur || isNaN(amt) || newAccount.currency === 'EUR') return null;
-    return toEur(newAccount.is_liability && amt > 0 ? -amt : amt, newAccount.currency, fxRates);
+    const signed = newAccount.is_liability && amt > 0 ? -amt : amt;
+    return toEur(signed, newAccount.currency, fxRates);
   }, [newAccount.value_eur, newAccount.currency, newAccount.is_liability, fxRates]);
 
   const supportModalPreviewEur = useMemo(() => {
     if (!supportModal || !supportModal.amount || supportModal.currency === 'EUR') return null;
     const amt = Number(supportModal.amount);
     if (isNaN(amt)) return null;
-    return toEur(supportModal.is_liability && amt > 0 ? -amt : amt, supportModal.currency, fxRates);
+    const signed = supportModal.is_liability && amt > 0 ? -amt : amt;
+    return toEur(signed, supportModal.currency, fxRates);
   }, [supportModal, fxRates]);
 
   if (isLocked) {
     return (
       <div className="lock-screen" onClick={unlockWithBiometrics}>
-        <div className="lock-icon"><Icon name="fingerprint" size={40} /></div>
+        <div className="lock-icon">
+          <Icon name="fingerprint" size={40} />
+        </div>
         <h2 className="serif" style={{fontSize: '1.5rem', color: 'var(--text-white)'}}>Application verrouillée</h2>
         <p style={{color: 'var(--text-light)', fontSize: '0.85rem', marginBottom: '20px'}}>Touchez l'empreinte pour déverrouiller</p>
         <button onClick={(e) => { e.stopPropagation(); unlockWithBiometrics(); }} className="btn-gold" style={{maxWidth: '250px'}}>Déverrouiller</button>
@@ -2008,6 +2903,7 @@ function App() {
         {allKnownTickers.map(item => <option key={item.ticker} value={item.ticker}>{item.label}</option>)}
       </datalist>
 
+      {/* Modale d'ajout d'un nouveau support dans un contrat existant */}
       {supportModal && (
         <div className="modal-overlay" onClick={() => setSupportModal(null)}>
           <form className="modal-card" onClick={e => e.stopPropagation()} onSubmit={handleSubmitNewSupport}>
@@ -2020,60 +2916,120 @@ function App() {
               </div>
               <button type="button" className="modal-close" onClick={() => setSupportModal(null)}>✕</button>
             </div>
+
             <div className="modal-field">
               <label className="modal-label">Nom du support</label>
-              <input className="add-input" placeholder="ex : CW8, Fonds Euro, Livret A…" required autoFocus value={supportModal.name} onChange={e => setSupportModal(prev => ({ ...prev, name: e.target.value }))} />
+              <input
+                className="add-input"
+                placeholder="ex : CW8, Fonds Euro, Livret A…"
+                required
+                autoFocus
+                value={supportModal.name}
+                onChange={e => setSupportModal(prev => ({ ...prev, name: e.target.value }))}
+              />
             </div>
+
             <div className="modal-field">
               <label className="modal-label">Catégorie</label>
-              <select className="add-input" required value={supportModal.category} onChange={e => setSupportModal(prev => ({ ...prev, category: e.target.value }))}>
-                {CATEGORIES_LIST.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+              <select
+                className="add-input"
+                required
+                value={supportModal.category}
+                onChange={e => setSupportModal(prev => ({ ...prev, category: e.target.value }))}
+              >
+                {CATEGORIES_LIST.map(cat => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
               </select>
             </div>
+
             <div className="add-form-grid" style={{marginBottom: '12px'}}>
               <div>
                 <label className="modal-label">Solde initial</label>
                 <div style={{display: 'flex', gap: '6px'}}>
-                  <input className="add-input" type="number" step="any" placeholder="0" value={supportModal.amount} onChange={e => setSupportModal(prev => ({ ...prev, amount: e.target.value }))} />
-                  <select className="add-input" style={{width: '78px', padding: '8px'}} value={supportModal.currency} onChange={e => setSupportModal(prev => ({ ...prev, currency: e.target.value }))}>
+                  <input
+                    className="add-input"
+                    type="number"
+                    step="any"
+                    placeholder="0"
+                    value={supportModal.amount}
+                    onChange={e => setSupportModal(prev => ({ ...prev, amount: e.target.value }))}
+                  />
+                  <select
+                    className="add-input"
+                    style={{width: '78px', padding: '8px'}}
+                    value={supportModal.currency}
+                    onChange={e => setSupportModal(prev => ({ ...prev, currency: e.target.value }))}
+                  >
                     {SUPPORTED_CURRENCIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
               </div>
               <div>
                 <label className="modal-label">Ticker (optionnel)</label>
-                <input className="add-input" list="known-tickers-list" placeholder="ex : CW8.PA" value={supportModal.ticker} onChange={e => setSupportModal(prev => ({ ...prev, ticker: e.target.value.toUpperCase() }))} />
+                <input
+                  className="add-input"
+                  list="known-tickers-list"
+                  placeholder="ex : CW8.PA"
+                  value={supportModal.ticker}
+                  onChange={e => setSupportModal(prev => ({ ...prev, ticker: e.target.value.toUpperCase() }))}
+                />
               </div>
             </div>
+
             {supportModalPreviewEur !== null && (
               <div style={{fontSize: '0.75rem', color: 'var(--gold)', marginBottom: '10px', textAlign: 'right'}}>
                 Contre-valeur enregistrée : <strong>{formatMoney(supportModalPreviewEur, 2)}</strong>
               </div>
             )}
+
             <div className="add-form-grid" style={{marginBottom: '16px'}}>
               <div>
                 <label className="modal-label">Nombre de parts (optionnel)</label>
-                <input className="add-input" type="number" step="any" placeholder="0" value={supportModal.quantity} onChange={e => setSupportModal(prev => ({ ...prev, quantity: e.target.value }))} />
+                <input
+                  className="add-input"
+                  type="number"
+                  step="any"
+                  placeholder="0"
+                  value={supportModal.quantity}
+                  onChange={e => setSupportModal(prev => ({ ...prev, quantity: e.target.value }))}
+                />
               </div>
               <div style={{display: 'flex', alignItems: 'flex-end', gap: '12px', paddingBottom: '10px', fontSize: '0.8rem', color: 'var(--text-light)'}}>
                 <label style={{display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer'}}>
-                  <input type="checkbox" checked={supportModal.is_liability} onChange={e => setSupportModal(prev => ({ ...prev, is_liability: e.target.checked }))} style={{accentColor: 'var(--gold)'}} />
+                  <input
+                    type="checkbox"
+                    checked={supportModal.is_liability}
+                    onChange={e => setSupportModal(prev => ({ ...prev, is_liability: e.target.checked }))}
+                    style={{accentColor: 'var(--gold)'}}
+                  />
                   Dette
                 </label>
                 <label style={{display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer'}}>
-                  <input type="checkbox" checked={supportModal.is_professional} onChange={e => setSupportModal(prev => ({ ...prev, is_professional: e.target.checked }))} style={{accentColor: 'var(--gold)'}} />
+                  <input
+                    type="checkbox"
+                    checked={supportModal.is_professional}
+                    onChange={e => setSupportModal(prev => ({ ...prev, is_professional: e.target.checked }))}
+                    style={{accentColor: 'var(--gold)'}}
+                  />
                   Pro
                 </label>
               </div>
             </div>
+
             <div style={{display: 'flex', gap: '10px'}}>
-              <button type="button" className="btn-export" style={{flex: 1, marginBottom: 0}} onClick={() => setSupportModal(null)}>Annuler</button>
-              <button type="submit" className="btn-gold" style={{flex: 2, padding: '12px'}} disabled={loading || !isOnline}>{loading ? 'Ajout...' : 'Ajouter le support'}</button>
+              <button type="button" className="btn-export" style={{flex: 1, marginBottom: 0}} onClick={() => setSupportModal(null)}>
+                Annuler
+              </button>
+              <button type="submit" className="btn-gold" style={{flex: 2, padding: '12px'}} disabled={loading || !isOnline}>
+                {loading ? 'Ajout...' : 'Ajouter le support'}
+              </button>
             </div>
           </form>
         </div>
       )}
 
+      {/* Modale d'édition d'un support existant (Nom + Catégorie prédéfinie) */}
       {editSupportModal && (
         <div className="modal-overlay" onClick={() => setEditSupportModal(null)}>
           <form className="modal-card" onClick={e => e.stopPropagation()} onSubmit={handleSaveEditSupport}>
@@ -2086,14 +3042,29 @@ function App() {
               </div>
               <button type="button" className="modal-close" onClick={() => setEditSupportModal(null)}>✕</button>
             </div>
+
             <div className="modal-field">
               <label className="modal-label">Nom du support</label>
-              <input className="add-input" required autoFocus value={editSupportModal.name} onChange={e => setEditSupportModal(prev => ({ ...prev, name: e.target.value }))} />
+              <input
+                className="add-input"
+                required
+                autoFocus
+                value={editSupportModal.name}
+                onChange={e => setEditSupportModal(prev => ({ ...prev, name: e.target.value }))}
+              />
             </div>
+
             <div className="modal-field" style={{marginBottom: '18px'}}>
               <label className="modal-label">Catégorie</label>
-              <select className="add-input" required value={editSupportModal.category} onChange={e => setEditSupportModal(prev => ({ ...prev, category: e.target.value }))}>
-                {CATEGORIES_LIST.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+              <select
+                className="add-input"
+                required
+                value={editSupportModal.category}
+                onChange={e => setEditSupportModal(prev => ({ ...prev, category: e.target.value }))}
+              >
+                {CATEGORIES_LIST.map(cat => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
               </select>
               {editSupportModal.position.category && !CATEGORIES_LIST.includes(editSupportModal.position.category) && (
                 <div style={{fontSize: '0.72rem', color: 'var(--gold)', marginTop: '6px'}}>
@@ -2101,9 +3072,14 @@ function App() {
                 </div>
               )}
             </div>
+
             <div style={{display: 'flex', gap: '10px'}}>
-              <button type="button" className="btn-export" style={{flex: 1, marginBottom: 0}} onClick={() => setEditSupportModal(null)}>Annuler</button>
-              <button type="submit" className="btn-gold" style={{flex: 2, padding: '12px'}} disabled={loading || !isOnline}>{loading ? 'Enregistrement...' : 'Enregistrer'}</button>
+              <button type="button" className="btn-export" style={{flex: 1, marginBottom: 0}} onClick={() => setEditSupportModal(null)}>
+                Annuler
+              </button>
+              <button type="submit" className="btn-gold" style={{flex: 2, padding: '12px'}} disabled={loading || !isOnline}>
+                {loading ? 'Enregistrement...' : 'Enregistrer'}
+              </button>
             </div>
           </form>
         </div>
@@ -2115,13 +3091,20 @@ function App() {
           {!isOnline && <span className="offline-pill">Hors-ligne</span>}
         </div>
         <div className="header-actions">
-          <button onClick={toggleBiometrics} className={'btn-bio ' + (bioEnabled ? 'active' : '')} title="Activer/Désactiver la biométrie"><Icon name="fingerprint" size={20} /></button>
-          <button onClick={() => setHideBalances(!hideBalances)} className="btn-eye" title="Masquer les montants"><Icon name={hideBalances ? 'eyeOff' : 'eye'} size={20} /></button>
+          <button onClick={toggleLayoutMode} className={'btn-layout ' + (layoutMode === 'desktop' ? 'active' : '')} title={layoutMode === 'desktop' ? 'Passer en mode Téléphone' : 'Passer en mode Tablette / Ordinateur'}>
+            <Icon name={layoutMode === 'desktop' ? 'smartphone' : 'monitor'} size={16} />
+            <span className="btn-layout-label">{layoutMode === 'desktop' ? 'Téléphone' : 'Tablette / PC'}</span>
+          </button>
+          <button onClick={toggleBiometrics} className={'btn-bio ' + (bioEnabled ? 'active' : '')} title="Activer/Désactiver la biométrie">
+            <Icon name="fingerprint" size={20} />
+          </button>
+          <button onClick={() => setHideBalances(!hideBalances)} className="btn-eye" title="Masquer les montants">
+            <Icon name={hideBalances ? 'eyeOff' : 'eye'} size={20} />
+          </button>
           <button onClick={() => setIsDarkMode(!isDarkMode)} className="btn-theme" title="Changer de thème"><Icon name={isDarkMode ? 'sun' : 'moon'} size={20} /></button>
           <button onClick={handleLogout} className="btn-logout">Déconnexion</button>
         </div>
       </header>
-
       <main>
         <div key={view} className={'tab-stage slide-' + navDirection}>
         {view === 'dashboard' && (
@@ -2129,7 +3112,7 @@ function App() {
             <div>
               <div className="filters-container animate-in delay-1">
                 <div className="owner-filter">{['Tous', 'Aubin', 'Oliwia'].map(owner => (<button key={owner} className={'owner-btn ' + (ownerFilter === owner ? 'active' : '')} onClick={() => setOwnerFilter(owner)}>{owner}</button>))}</div>
-                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '8px'}}>
+                <div className="dash-filter-right" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '8px'}}>
                   <label className="pro-toggle"><input type="checkbox" checked={showPro} onChange={(e) => setShowPro(e.target.checked)} />Inclure le Pro</label>
                   <div className="segmented-toggle" style={{marginBottom: 0, flex: 1, maxWidth: '250px'}}>
                     <button type="button" className={'segmented-btn ' + (viewMode === 'nominal' ? 'active' : '')} onClick={() => setViewMode('nominal')}>Vue Nominale</button>
@@ -2137,8 +3120,9 @@ function App() {
                   </div>
                 </div>
               </div>
-
-              <div className="card animate-in delay-2">
+              
+              <div className="dash-bento-top">
+                <div className="card animate-in delay-2">
                 <div className="ap-label">Patrimoine net</div>
                 <div style={{display: 'flex', alignItems: 'baseline', flexWrap: 'wrap'}}>
                   <div className="total-amount">{formatMoney(totalNet)}</div>
@@ -2155,26 +3139,7 @@ function App() {
                   <div className="ap-item" style={{alignItems: 'flex-end'}}><span className="ap-label">Passifs</span><span className="ap-value negative">{formatMoney(totalPassifs)}</span></div>
                 </div>
               </div>
-
-              <div className="card animate-in delay-2">
-                <div className="ap-label" style={{marginBottom: '10px'}}>Top 5 des positions</div>
-                <div className="top-list">
-                  {topHoldings.map((p, index) => (
-                    <div key={getPosKey(p)} className="top-item">
-                      <div style={{display: 'flex', alignItems: 'center'}}>
-                        <div className="top-rank">{index + 1}</div>
-                        <div>
-                          <div style={{fontWeight: '500'}}>{p.account_name}</div>
-                          <div style={{fontSize: '0.7rem', color: 'var(--text-light)'}}>{p.envelope}</div>
-                        </div>
-                      </div>
-                      <div style={{fontWeight: 'bold', color: 'var(--gold)'}}>{formatMoney(p.value_eur)}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="card animate-in delay-2">
+                <div className="card animate-in delay-2">
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px'}}>
                   <div className="ap-label">Allocation par Catégorie ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
                   {viewMode === 'economic' && economicAnalysis.leverageRatio > 1.01 && (
@@ -2187,12 +3152,12 @@ function App() {
                   <DonutChart sortedData={sortedChartData} customColors={customColors} isOliwia={isOliwia} isAubin={isAubin} />
                   <div className="legend-custom">
                     {sortedChartData.map((entry, i) => {
-                      const name = entry[0], value = entry[1];
+                      const name = entry[0]; const value = entry[1];
                       const total = sortedChartData.reduce((a, b) => a + b[1], 0);
                       const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0';
-                      const defaultPalette = isOliwia
+                      const defaultPalette = isOliwia 
                         ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9']
-                        : isAubin
+                        : isAubin 
                           ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
                           : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
                       const dotColor = customColors[name] || defaultPalette[i % defaultPalette.length];
@@ -2201,15 +3166,38 @@ function App() {
                   </div>
                 </div>
               </div>
+              </div>
 
-              <div className="card animate-in delay-3 matrix-card">
+              <div className="dash-bento-bottom">
+                <div className="card animate-in delay-2">
+                <div className="ap-label" style={{marginBottom: '10px'}}>Top 5 des positions</div>
+                <div className="top-list">
+                  {topHoldings.map((p, index) => (
+                    <div key={getPosKey(p)} className="top-item">
+                      <div style={{display: 'flex', alignItems: 'center'}}>
+                        <div className="top-rank">{index + 1}</div>
+                        <div>
+                          <div style={{fontWeight: '500'}}>{p.account_name}</div>
+                          <div style={{fontSize: '0.7rem', color: 'var(--text-light)'}}>{p.envelope}</div>
+                        </div>
+                      </div>
+                      <div style={{fontWeight: 'bold', color: 'var(--gold)'}}>
+                        {formatMoney(p.value_eur)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+                <div className="card animate-in delay-3 matrix-card">
                 <div className="ap-label" style={{marginBottom: '10px'}}>Matrice d'Exposition ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
                 <div style={{overflowX: 'auto'}}>
                   <table className="matrix-table">
                     <thead>
                       <tr>
                         <th>Catégorie</th>
-                        {exposureMatrix.activeEnvelopes.map(env => (<th key={env} title={env}>{getShortEnvelopeName(env)}</th>))}
+                        {exposureMatrix.activeEnvelopes.map(env => (
+                          <th key={env} title={env}>{getShortEnvelopeName(env)}</th>
+                        ))}
                         <th>Total</th>
                       </tr>
                     </thead>
@@ -2222,36 +3210,49 @@ function App() {
                               {exposureMatrix.matrix[cat][env] ? formatCompactMoney(exposureMatrix.matrix[cat][env]) : '-'}
                             </td>
                           ))}
-                          <td style={{fontWeight: 'bold'}} title={formatMoney(exposureMatrix.rowTotals[cat])}>{formatCompactMoney(exposureMatrix.rowTotals[cat])}</td>
+                          <td style={{fontWeight: 'bold'}} title={formatMoney(exposureMatrix.rowTotals[cat])}>
+                            {formatCompactMoney(exposureMatrix.rowTotals[cat])}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
               </div>
+              </div>
             </div>
           ) : (
             <div className="card" style={{textAlign: 'center', padding: '40px 20px'}}>
-              <p style={{color: error ? 'var(--red)' : 'var(--gold)', marginBottom: '10px', fontWeight: 'bold'}}>{error ? 'Erreur de chargement' : 'Chargement des positions...'}</p>
-              <p style={{color: 'var(--text-light)', fontSize: '0.85rem'}}>{error || 'Récupération depuis Supabase en cours.'}</p>
+              <p style={{color: error ? 'var(--red)' : 'var(--gold)', marginBottom: '10px', fontWeight: 'bold'}}>
+                {error ? 'Erreur de chargement' : 'Chargement des positions...'}
+              </p>
+              <p style={{color: 'var(--text-light)', fontSize: '0.85rem'}}>
+                {error || 'Récupération depuis Supabase en cours.'}
+              </p>
             </div>
           )
         )}
-
+        
         {view === 'saisie' && (
           <div>
-            <div className="filters-container" style={{marginBottom: '12px'}}>
-              <div className="owner-filter">
-                {['Aubin', 'Oliwia'].map(owner => (
-                  <button key={owner} className={'owner-btn ' + (saisieOwner === owner ? 'active' : '')} onClick={() => { setSaisieOwner(owner); setOwnerFilter(owner); setNewAccount(prev => ({ ...prev, owner })); }}>{owner}</button>
-                ))}
+            <div className="saisie-top-bar">
+              <div className="filters-container" style={{marginBottom: '12px'}}>
+                <div className="owner-filter">
+                  {['Aubin', 'Oliwia'].map(owner => (
+                    <button key={owner} className={'owner-btn ' + (saisieOwner === owner ? 'active' : '')} onClick={() => { setSaisieOwner(owner); setOwnerFilter(owner); setNewAccount(prev => ({ ...prev, owner })); }}>{owner}</button>
+                  ))}
+                </div>
+                <label className="pro-toggle"><input type="checkbox" checked={showPro} onChange={(e) => setShowPro(e.target.checked)} />Inclure le Pro</label>
               </div>
-              <label className="pro-toggle"><input type="checkbox" checked={showPro} onChange={(e) => setShowPro(e.target.checked)} />Inclure le Pro</label>
-            </div>
 
-            <div className="segmented-toggle" style={{marginBottom: '15px'}}>
-              <button type="button" className={'segmented-btn ' + (saisieMode === 'envelopes' ? 'active' : '')} onClick={() => setSaisieMode('envelopes')}>Par enveloppe</button>
-              <button type="button" className={'segmented-btn ' + (saisieMode === 'table' ? 'active' : '')} onClick={() => setSaisieMode('table')}>Tableau unifié (Non cotés)</button>
+              <div className="segmented-toggle" style={{marginBottom: '15px'}}>
+                <button type="button" className={'segmented-btn ' + (saisieMode === 'envelopes' ? 'active' : '')} onClick={() => setSaisieMode('envelopes')}>
+                  Par enveloppe
+                </button>
+                <button type="button" className={'segmented-btn ' + (saisieMode === 'table' ? 'active' : '')} onClick={() => setSaisieMode('table')}>
+                  Tableau unifié (Non cotés)
+                </button>
+              </div>
             </div>
 
             {pendingModificationsCount > 0 && (
@@ -2261,24 +3262,23 @@ function App() {
               </div>
             )}
 
-            <div style={{display: 'flex', gap: '8px', marginBottom: '10px'}}>
-              <button type="button" onClick={syncYahooAll} disabled={syncLoading || !isOnline} className="btn-sync" style={{flex:1, marginBottom:0}}><Icon name="refresh" size={15} /> {syncLoading ? 'Sync...' : 'Sync Cours'}</button>
-              <button type="button" onClick={syncFxValues} disabled={fxSyncLoading || !isOnline} className="btn-sync" style={{flex:1, marginBottom:0}}><Icon name="refresh" size={15} /> {fxSyncLoading ? 'FX...' : 'Actualiser FX'}</button>
-            </div>
-
-            <div style={{display: 'flex', gap: '8px', marginBottom: '15px'}}>
-              <button type="button" onClick={exportToJSON} className="btn-export" style={{flex:1, marginBottom:0}}><Icon name="download" size={15} /> Sauvegarde</button>
-              <label className="btn-export" style={{flex:1, marginBottom:0, cursor: 'pointer'}}><Icon name="upload" size={15} /> Restaurer<input type="file" accept=".json" onChange={importFromJSON} style={{display: 'none'}} /></label>
-              <label className="btn-export" style={{flex:1, marginBottom:0, cursor: 'pointer', borderColor: 'var(--green)', color: 'var(--green)'}}><Icon name="upload" size={15} /> CSV<input type="file" accept=".csv" onChange={handleImportCSV} style={{display: 'none'}} /></label>
+            <div className="saisie-actions-stack">
+              <div className="saisie-actions-group">
+                <button type="button" onClick={syncYahooAll} disabled={syncLoading || !isOnline} className="btn-sync" style={{flex:1, marginBottom:0}}><Icon name="refresh" size={15} /> {syncLoading ? 'Sync...' : 'Sync Cours'}</button>
+                <button type="button" onClick={syncFxValues} disabled={fxSyncLoading || !isOnline} className="btn-sync" style={{flex:1, marginBottom:0}}><Icon name="refresh" size={15} /> {fxSyncLoading ? 'FX...' : 'Actualiser FX'}</button>
+              </div>
+              <div className="saisie-actions-group">
+                <button type="button" onClick={exportToJSON} className="btn-export" style={{flex:1, marginBottom:0}}><Icon name="download" size={15} /> Sauvegarde</button>
+                <label className="btn-export" style={{flex:1, marginBottom:0, cursor: 'pointer'}}><Icon name="upload" size={15} /> Restaurer<input type="file" accept=".json" onChange={importFromJSON} style={{display: 'none'}} /></label>
+                <label className="btn-export" style={{flex:1, marginBottom:0, cursor: 'pointer', borderColor: 'var(--green)', color: 'var(--green)'}}><Icon name="upload" size={15} /> CSV<input type="file" accept=".csv" onChange={handleImportCSV} style={{display: 'none'}} /></label>
+              </div>
             </div>
 
             <p style={{fontSize: '0.78rem', color: 'var(--text-light)', textAlign: 'center', marginBottom: '15px'}}>
               Taux actifs ({fxSourceLabel || 'OK'}) : 1 EUR = {fxRates.PLN.toFixed(4)} PLN • 1 EUR = {fxRates.USD.toFixed(4)} USD
             </p>
-
-            <button onClick={() => { setNewAccount(prev => ({ ...prev, owner: saisieOwner })); setShowAddForm(!showAddForm); }} className="btn-sync" style={{borderColor: 'var(--text-light)', color: 'var(--text-light)', marginBottom: '15px'}}>
-              {showAddForm ? 'Fermer le formulaire' : '+ Ajouter un nouveau compte pour ' + saisieOwner}
-            </button>
+            
+            <button onClick={() => { setNewAccount(prev => ({ ...prev, owner: saisieOwner })); setShowAddForm(!showAddForm); }} className="btn-sync" style={{borderColor: 'var(--text-light)', color: 'var(--text-light)', marginBottom: '15px'}}>{showAddForm ? 'Fermer le formulaire' : '+ Ajouter un nouveau compte pour ' + saisieOwner}</button>
             {showAddForm && (
               <form onSubmit={handleAddAccount} className="add-form open">
                 <div className="add-form-grid">
@@ -2322,7 +3322,13 @@ function App() {
                   ) : (
                     <div style={{overflowX: 'auto'}}>
                       <table className="update-table">
-                        <thead><tr><th>Compte</th><th style={{textAlign: 'right'}}>Solde natif</th><th style={{textAlign: 'right'}}>Écart (€)</th></tr></thead>
+                        <thead>
+                          <tr>
+                            <th>Compte</th>
+                            <th style={{textAlign: 'right'}}>Solde natif</th>
+                            <th style={{textAlign: 'right'}}>Écart (€)</th>
+                          </tr>
+                        </thead>
                         <tbody>
                           {unlistedSaisiePositions.map(p => {
                             const pKey = getPosKey(p);
@@ -2330,6 +3336,7 @@ function App() {
                             const effCcy = getEffectiveCurrency(p);
                             const effEur = getNumEurVal(p);
                             const deltaEur = effEur - Number(p.value_eur || 0);
+
                             return (
                               <tr key={pKey}>
                                 <td>
@@ -2338,12 +3345,23 @@ function App() {
                                 </td>
                                 <td style={{textAlign: 'right'}}>
                                   <div className="input-wrapper">
-                                    <input type="number" step="any" value={hideBalances ? '••••' : getRawNativeVal(p)} onChange={e => handleInputChange(p, e.target.value)} className={'table-input ' + (isDirty ? 'dirty' : '')} readOnly={hideBalances} />
+                                    <input
+                                      type="number"
+                                      step="any"
+                                      value={hideBalances ? '••••' : getRawNativeVal(p)}
+                                      onChange={e => handleInputChange(p, e.target.value)}
+                                      className={'table-input ' + (isDirty ? 'dirty' : '')}
+                                      readOnly={hideBalances}
+                                    />
                                     <select className="ccy-select" value={effCcy} onChange={e => handleCurrencyChange(p, e.target.value)} disabled={hideBalances}>
                                       {SUPPORTED_CURRENCIES.map(c => <option key={c} value={c}>{c}</option>)}
                                     </select>
                                   </div>
-                                  {effCcy !== 'EUR' && (<div style={{fontSize: '0.66rem', color: 'var(--text-light)', marginTop: '2px'}}>≈ {formatMoney(effEur)}</div>)}
+                                  {effCcy !== 'EUR' && (
+                                    <div style={{fontSize: '0.66rem', color: 'var(--text-light)', marginTop: '2px'}}>
+                                      ≈ {formatMoney(effEur)}
+                                    </div>
+                                  )}
                                 </td>
                                 <td style={{textAlign: 'right', fontSize: '0.78rem', fontWeight: '600', color: deltaEur > 0.01 ? 'var(--green)' : deltaEur < -0.01 ? 'var(--red)' : 'var(--text-light)'}}>
                                   {hideBalances ? '••••' : `${deltaEur >= 0 ? '+' : ''}${Math.round(deltaEur).toLocaleString('fr-FR')} €`}
@@ -2359,29 +3377,43 @@ function App() {
               ) : (
                 <>
                   <p style={{fontSize: '0.85rem', color: 'var(--text-light)', marginBottom: '20px'}}>Sélectionnez une enveloppe pour modifier vos soldes en devise d'origine.</p>
-                  {sortedSaisieEnvelopes.length === 0 && (<p style={{color: 'var(--text-light)', textAlign: 'center', padding: '20px'}}>Aucun compte enregistré pour {saisieOwner}.</p>)}
+                  
+                  {sortedSaisieEnvelopes.length === 0 && (
+                    <p style={{color: 'var(--text-light)', textAlign: 'center', padding: '20px'}}>Aucun compte enregistré pour {saisieOwner}.</p>
+                  )}
+
+                  <div className="saisie-envelopes-grid">
                   {sortedSaisieEnvelopes.map(pair => {
-                    const envName = pair[0], contractsObj = pair[1];
+                    const envName = pair[0]; 
+                    const contractsObj = pair[1];
                     const envTotalEur = Object.values(contractsObj).flat().reduce((sum, p) => sum + getNumEurVal(p), 0);
                     const isExpanded = expandedSaisieEnv === envName;
+
                     return (
-                      <div className="card" key={envName} style={{padding: '20px', marginBottom: '15px'}}>
-                        <div className="update-header" onClick={() => setExpandedSaisieEnv(isExpanded ? null : envName)} style={{cursor: 'pointer', marginBottom: isExpanded ? '15px' : '0', borderBottom: isExpanded ? '1px solid var(--border-color)' : 'none', paddingBottom: isExpanded ? '10px' : '0'}}>
+                      <div className={'card' + (isExpanded ? ' envelope-card-expanded' : '')} key={envName} style={{padding: '20px', marginBottom: '15px'}}>
+                        <div 
+                          className="update-header" 
+                          onClick={() => setExpandedSaisieEnv(isExpanded ? null : envName)} 
+                          style={{cursor: 'pointer', marginBottom: isExpanded ? '15px' : '0', borderBottom: isExpanded ? '1px solid var(--border-color)' : 'none', paddingBottom: isExpanded ? '10px' : '0'}}
+                        >
                           <h3 className="serif" style={{fontSize: '1.2rem', color: 'var(--text-white)', display: 'flex', alignItems: 'center', gap: '10px'}}>
-                            <span style={{fontSize: '0.8rem', transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.22s ease', color: 'var(--gold)'}}>▶</span>
+                            <span style={{fontSize: '0.8rem', transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.22s ease', color: 'var(--gold)'}}>▶</span> 
                             {envName}
                           </h3>
                           <div style={{fontSize: '0.9rem', fontWeight: 'bold', color: 'var(--gold)'}}>{formatMoney(envTotalEur)}</div>
                         </div>
+                        
                         {isExpanded && (
                           <div className="animate-in">
                             {Object.entries(contractsObj).map(contractPair => {
-                              const baseContractName = contractPair[0], positionsList = contractPair[1];
+                              const baseContractName = contractPair[0];
+                              const positionsList = contractPair[1];
                               const contractCurrencies = Array.from(new Set(positionsList.map(p => getEffectiveCurrency(p))));
                               const singleCcy = contractCurrencies.length === 1 ? contractCurrencies[0] : 'EUR';
                               const contractTotalDisplay = singleCcy === 'EUR'
                                 ? Math.round(positionsList.reduce((sum, p) => sum + getNumEurVal(p), 0))
                                 : Math.round(positionsList.reduce((sum, p) => sum + getNumNativeVal(p), 0));
+
                               return (
                                 <div key={baseContractName} style={{marginTop: '10px'}}>
                                   <div className="contract-header">
@@ -2389,7 +3421,13 @@ function App() {
                                     {positionsList.length > 1 && (
                                       <div className="total-input-container">
                                         <span>Total ({singleCcy}) :</span>
-                                        <input type="number" className="total-input" value={hideBalances ? '••••' : contractTotalDisplay} onChange={(e) => handleContractTotalChange(baseContractName, positionsList, e.target.value)} readOnly={hideBalances} />
+                                        <input
+                                          type="number"
+                                          className="total-input"
+                                          value={hideBalances ? '••••' : contractTotalDisplay}
+                                          onChange={(e) => handleContractTotalChange(baseContractName, positionsList, e.target.value)}
+                                          readOnly={hideBalances}
+                                        />
                                       </div>
                                     )}
                                   </div>
@@ -2398,10 +3436,13 @@ function App() {
                                     <tbody>
                                       {positionsList.map(p => {
                                         const pKey = getPosKey(p);
-                                        const rowName = p.account_name.includes(' - ') ? p.account_name.split(' - ')[1] : (p.category || 'Général');
+                                        const rowName = p.account_name.includes(' - ')
+                                          ? p.account_name.split(' - ')[1]
+                                          : (p.category || 'Général');
                                         const isDirty = dirtyValues[pKey] !== undefined || dirtyCurrency[pKey] !== undefined;
                                         const effCcy = getEffectiveCurrency(p);
                                         const effEur = getNumEurVal(p);
+
                                         return (
                                           <tr key={pKey}>
                                             <td style={{color: 'var(--gold)'}}>
@@ -2415,7 +3456,9 @@ function App() {
                                               <div className="etf-row">
                                                 <input className="small-input" placeholder="Ticker" value={p.ticker || ''} onChange={e => updatePositionEtf(p, 'ticker', e.target.value.toUpperCase())} title="Code Yahoo ou Symbole IBKR" />
                                                 <input className="small-input" type="number" step="any" placeholder="Parts" value={p.quantity || ''} onChange={e => updatePositionEtf(p, 'quantity', e.target.value)} title="Nombre de parts" />
-                                                <button type="button" className="btn-sync-single" onClick={() => syncSingleEtf(p)} disabled={syncingKey === pKey || !isOnline} title="Synchroniser et sauvegarder"><Icon name="refresh" size={14} /></button>
+                                                <button type="button" className="btn-sync-single" onClick={() => syncSingleEtf(p)} disabled={syncingKey === pKey || !isOnline} title="Synchroniser et sauvegarder">
+                                                  <Icon name="refresh" size={14} />
+                                                </button>
                                               </div>
                                             </td>
                                             <td style={{textAlign: 'right'}}>
@@ -2428,7 +3471,11 @@ function App() {
                                                 <button type="button" className="quick-btn" onClick={() => quickAdd(p, 1000)} disabled={hideBalances}>+</button>
                                                 <button type="button" onClick={() => handleDeleteAccount(p)} className="btn-delete" title="Supprimer" disabled={hideBalances || !isOnline}><Icon name="trash" size={15} /></button>
                                               </div>
-                                              {effCcy !== 'EUR' && (<div style={{fontSize: '0.68rem', color: 'var(--text-light)', marginTop: '3px', paddingRight: '26px'}}>≈ {formatMoney(effEur)}</div>)}
+                                              {effCcy !== 'EUR' && (
+                                                <div style={{fontSize: '0.68rem', color: 'var(--text-light)', marginTop: '3px', paddingRight: '26px'}}>
+                                                  ≈ {formatMoney(effEur)}
+                                                </div>
+                                              )}
                                             </td>
                                           </tr>
                                         );
@@ -2444,28 +3491,34 @@ function App() {
                       </div>
                     );
                   })}
+                  </div>
                 </>
               )}
-              {positions.length > 0 && (
-                <button type="submit" disabled={loading || hideBalances || !isOnline} className="btn-gold" style={{marginTop: '10px', marginBottom: '25px'}}>
-                  {!isOnline ? 'Hors-ligne (enregistrement indisponible)' : loading ? 'Enregistrement...' : `Enregistrer les modifications${pendingModificationsCount > 0 ? ` (${pendingModificationsCount})` : ''}`}
-                </button>
-              )}
+              {positions.length > 0 && (<button type="submit" disabled={loading || hideBalances || !isOnline} className="btn-gold" style={{marginTop: '10px', marginBottom: '25px'}}>{!isOnline ? 'Hors-ligne (enregistrement indisponible)' : loading ? 'Enregistrement...' : `Enregistrer les modifications${pendingModificationsCount > 0 ? ` (${pendingModificationsCount})` : ''}`}</button>)}
             </form>
 
+            <div className="saisie-secondary-grid">
             <div className="card" style={{padding: '20px', marginBottom: '15px'}}>
-              <div className="update-header" onClick={() => setIsLtExpanded(!isLtExpanded)} style={{cursor: 'pointer', marginBottom: isLtExpanded ? '15px' : '0', borderBottom: isLtExpanded ? '1px solid var(--border-color)' : 'none', paddingBottom: isLtExpanded ? '10px' : '0'}}>
+              <div
+                className="update-header"
+                onClick={() => setIsLtExpanded(!isLtExpanded)}
+                style={{cursor: 'pointer', marginBottom: isLtExpanded ? '15px' : '0', borderBottom: isLtExpanded ? '1px solid var(--border-color)' : 'none', paddingBottom: isLtExpanded ? '10px' : '0'}}
+              >
                 <h3 className="serif" style={{fontSize: '1.1rem', color: 'var(--text-white)', display: 'flex', alignItems: 'center', gap: '10px'}}>
                   <span style={{fontSize: '0.8rem', transform: isLtExpanded ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.22s ease', color: 'var(--gold)'}}>▶</span>
                   Transparence des actifs
                 </h3>
-                <div style={{fontSize: '0.8rem', fontWeight: '600', color: 'var(--gold)'}}>{configuredLtCount} configuré{configuredLtCount > 1 ? 's' : ''}</div>
+                <div style={{fontSize: '0.8rem', fontWeight: '600', color: 'var(--gold)'}}>
+                  {configuredLtCount} configuré{configuredLtCount > 1 ? 's' : ''}
+                </div>
               </div>
+
               {isLtExpanded && (
                 <div className="animate-in">
                   <p style={{fontSize: '0.78rem', color: 'var(--text-light)', marginBottom: '14px'}}>
                     Définissez la répartition économique réelle par classe d'actifs de vos ETF (notamment multi-actifs ou à levier) pour la <strong>Vue Économique</strong> du Dashboard.
                   </p>
+
                   {allKnownTickers.map(item => {
                     const lt = lookthroughMap[item.ticker];
                     const isConfigured = lt && Object.keys(lt.asset_allocation || {}).length > 0;
@@ -2474,38 +3527,76 @@ function App() {
                         <div>
                           <div style={{fontWeight: '700', color: 'var(--gold)', fontSize: '0.85rem'}}>{item.ticker}</div>
                           <div style={{fontSize: '0.7rem', color: 'var(--text-light)'}}>
-                            {isConfigured ? Object.entries(lt.asset_allocation).map(([k, v]) => `${k} ${v}%`).join(' • ') : item.label}
+                            {isConfigured
+                              ? Object.entries(lt.asset_allocation).map(([k, v]) => `${k} ${v}%`).join(' • ')
+                              : item.label}
                           </div>
                         </div>
                         <div style={{display: 'flex', gap: '6px'}}>
-                          <button type="button" className="btn-apply-alloc" onClick={() => openLookthroughEditor(item.ticker, item.label)}>{isConfigured ? 'Modifier' : 'Configurer'}</button>
-                          {isConfigured && (<button type="button" className="btn-delete" onClick={() => deleteLookthrough(item.ticker)} title="Supprimer"><Icon name="trash" size={14} /></button>)}
+                          <button type="button" className="btn-apply-alloc" onClick={() => openLookthroughEditor(item.ticker, item.label)}>
+                            {isConfigured ? 'Modifier' : 'Configurer'}
+                          </button>
+                          {isConfigured && (
+                            <button type="button" className="btn-delete" onClick={() => deleteLookthrough(item.ticker)} title="Supprimer">
+                              <Icon name="trash" size={14} />
+                            </button>
+                          )}
                         </div>
                       </div>
                     );
                   })}
+
                   <div style={{display: 'flex', gap: '8px', marginTop: '12px'}}>
-                    <input className="add-input" style={{padding: '8px 10px', fontSize: '0.8rem'}} placeholder="Ajouter un ticker (ex: NTSG.DE)" value={newLtTickerInput} onChange={e => setNewLtTickerInput(e.target.value.toUpperCase())} />
-                    <button type="button" className="btn-apply-alloc" onClick={() => { if (newLtTickerInput.trim()) { openLookthroughEditor(newLtTickerInput.trim()); setNewLtTickerInput(''); } }}>+ Éditer</button>
+                    <input
+                      className="add-input"
+                      style={{padding: '8px 10px', fontSize: '0.8rem'}}
+                      placeholder="Ajouter un ticker (ex: NTSG.DE)"
+                      value={newLtTickerInput}
+                      onChange={e => setNewLtTickerInput(e.target.value.toUpperCase())}
+                    />
+                    <button
+                      type="button"
+                      className="btn-apply-alloc"
+                      onClick={() => { if (newLtTickerInput.trim()) { openLookthroughEditor(newLtTickerInput.trim()); setNewLtTickerInput(''); } }}
+                    >
+                      + Éditer
+                    </button>
                   </div>
+
                   {editingLtTicker && (
                     <div className="lt-editor animate-in">
                       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px'}}>
                         <strong style={{color: 'var(--gold)', fontSize: '0.9rem'}}>Paramétrage : {editingLtTicker}</strong>
                         <button type="button" style={{background: 'none', border: 'none', color: 'var(--text-light)', cursor: 'pointer'}} onClick={() => setEditingLtTicker(null)}>✕</button>
                       </div>
+
                       <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginBottom: '4px'}}>Modèles rapides :</div>
-                      <div className="preset-pills">{LT_PRESETS.map(p => (<button key={p.name} type="button" className="preset-pill" onClick={() => applyLtPreset(p)}>{p.name}</button>))}</div>
+                      <div className="preset-pills">
+                        {LT_PRESETS.map(p => (
+                          <button key={p.name} type="button" className="preset-pill" onClick={() => applyLtPreset(p)}>{p.name}</button>
+                        ))}
+                      </div>
+
                       <div style={{fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-white)', marginTop: '12px'}}>Allocation par classe d'actifs (%)</div>
                       <div className="lt-kv-grid">
                         {TARGET_CATEGORIES.map(cat => (
                           <div key={cat} className="lt-kv-item">
                             <span style={{color: 'var(--text-light)'}}>{cat}</span>
-                            <input type="number" step="any" className="lt-pct-input" placeholder="0" value={ltDraft.asset[cat] !== undefined ? ltDraft.asset[cat] : ''} onChange={e => setLtDraft(prev => ({ ...prev, asset: { ...prev.asset, [cat]: e.target.value } }))} />
+                            <input
+                              type="number"
+                              step="any"
+                              className="lt-pct-input"
+                              placeholder="0"
+                              value={ltDraft.asset[cat] !== undefined ? ltDraft.asset[cat] : ''}
+                              onChange={e => setLtDraft(prev => ({ ...prev, asset: { ...prev.asset, [cat]: e.target.value } }))}
+                            />
                           </div>
                         ))}
                       </div>
-                      <button type="button" onClick={saveLookthrough} disabled={!isOnline} className="btn-gold" style={{marginTop: '14px', padding: '12px', fontSize: '0.88rem'}}>Enregistrer la transparence ({editingLtTicker})</button>
+
+                      <button type="button" onClick={saveLookthrough} disabled={!isOnline} className="btn-gold" style={{marginTop: '14px', padding: '12px', fontSize: '0.88rem'}}>
+                        Enregistrer la transparence ({editingLtTicker})
+                      </button>
                     </div>
                   )}
                 </div>
@@ -2514,22 +3605,29 @@ function App() {
 
             <div className="card">
               <div className="ap-label" style={{marginBottom: '15px'}}>Apparence des graphiques</div>
-              <p style={{fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: '15px'}}>Personnalisation des couleurs de l'ensemble des classes d'actifs pour le graphique en anneau (sauvegardée sur le compte).</p>
+              <p style={{fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: '15px'}}>
+                Personnalisation des couleurs de l'ensemble des classes d'actifs pour le graphique en anneau (sauvegardée sur le compte).
+              </p>
               {allPaletteCategories.map((catName, idx) => {
                 const defaultPalette = ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373', '#94A3B8'];
                 const currentColor = customColors[catName] || defaultPalette[idx % defaultPalette.length];
                 return (
                   <div key={catName} className="color-picker-row">
                     <span style={{fontSize: '0.9rem', color: 'var(--text-white)'}}>{catName}</span>
-                    <input type="color" className="color-input" value={currentColor} onChange={(e) => updateCustomColor(catName, e.target.value)} />
+                    <input 
+                      type="color" 
+                      className="color-input" 
+                      value={currentColor} 
+                      onChange={(e) => updateCustomColor(catName, e.target.value)} 
+                    />
                   </div>
                 );
               })}
               <button type="button" onClick={resetChartColors} className="btn-reset-colors">Réinitialiser les couleurs du thème</button>
             </div>
+            </div>
           </div>
         )}
-
         {view === 'projection' && (
           <div>
             <div className="card">
@@ -2538,51 +3636,122 @@ function App() {
                 <div style={{fontSize: '0.75rem', color: 'var(--gold)', fontWeight: '600'}}>Périmètre : {ownerFilter}{showPro ? ' + Pro' : ''}</div>
               </div>
 
+              <div className="fire-split">
+              <div className="fire-controls-col">
               <div className="segmented-toggle">
-                <button type="button" className={'segmented-btn ' + (fireMode === 'fire' ? 'active' : '')} onClick={() => updateFireSettings({ mode: 'fire' })}>FIRE (Arrêt travail)</button>
-                <button type="button" className={'segmented-btn ' + (fireMode === 'growth' ? 'active' : '')} onClick={() => updateFireSettings({ mode: 'growth' })}>Travail continu (X ans)</button>
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (fireMode === 'fire' ? 'active' : '')}
+                  onClick={() => updateFireSettings({ mode: 'fire' })}
+                >
+                  FIRE (Arrêt travail)
+                </button>
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (fireMode === 'growth' ? 'active' : '')}
+                  onClick={() => updateFireSettings({ mode: 'growth' })}
+                >
+                  Travail continu (X ans)
+                </button>
               </div>
 
               <div className="fire-alloc-banner">
                 <div>
-                  <div style={{fontSize: '0.72rem', color: 'var(--text-light)'}}>Profil de votre allocation ({viewMode === 'economic' ? `Économique ${(economicAnalysis.leverageRatio * 100).toFixed(0)}%` : 'Nominale'})</div>
-                  <div style={{fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-white)', marginTop: '2px'}}>Rendement : {portfolioAssumptions.expectedReturn} % • Volatilité : {portfolioAssumptions.volatility} %</div>
+                  <div style={{fontSize: '0.72rem', color: 'var(--text-light)'}}>
+                    Profil de votre allocation ({viewMode === 'economic' ? `Économique ${(economicAnalysis.leverageRatio * 100).toFixed(0)}%` : 'Nominale'})
+                  </div>
+                  <div style={{fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-white)', marginTop: '2px'}}>
+                    Rendement : {portfolioAssumptions.expectedReturn} % • Volatilité : {portfolioAssumptions.volatility} %
+                  </div>
                 </div>
-                <button type="button" className="btn-apply-alloc" onClick={() => updateFireSettings({ rendement: portfolioAssumptions.expectedReturn, volatilite: portfolioAssumptions.volatility })}>Appliquer</button>
+                <button
+                  type="button"
+                  className="btn-apply-alloc"
+                  onClick={() => updateFireSettings({
+                    rendement: portfolioAssumptions.expectedReturn,
+                    volatilite: portfolioAssumptions.volatility
+                  })}
+                >
+                  Appliquer
+                </button>
               </div>
 
               <div className="segmented-toggle">
-                <button type="button" className={'segmented-btn ' + (fireRealTerms ? 'active' : '')} onClick={() => updateFireSettings({ realTerms: true })}>Euros constants (pouvoir d'achat)</button>
-                <button type="button" className={'segmented-btn ' + (!fireRealTerms ? 'active' : '')} onClick={() => updateFireSettings({ realTerms: false })}>Euros courants (nominaux)</button>
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (fireRealTerms ? 'active' : '')}
+                  onClick={() => updateFireSettings({ realTerms: true })}
+                >
+                  Euros constants (pouvoir d'achat)
+                </button>
+                <button
+                  type="button"
+                  className={'segmented-btn ' + (!fireRealTerms ? 'active' : '')}
+                  onClick={() => updateFireSettings({ realTerms: false })}
+                >
+                  Euros courants (nominaux)
+                </button>
               </div>
 
               {fireMode === 'growth' && (
                 <div className="slider-container">
-                  <div className="slider-header"><span className="slider-label">Horizon de projection</span><span className="slider-value">{fireHorizon} ans ({currentYear + Number(fireHorizon)})</span></div>
+                  <div className="slider-header">
+                    <span className="slider-label">Horizon de projection</span>
+                    <span className="slider-value">{fireHorizon} ans ({currentYear + Number(fireHorizon)})</span>
+                  </div>
                   <input type="range" min="2" max="40" step="1" value={fireHorizon} onChange={e => updateFireSettings({ horizon: Number(e.target.value) })} />
                 </div>
               )}
 
               <div className="slider-container">
-                <div className="slider-header"><span className="slider-label">{fireMode === 'growth' ? 'Épargne mensuelle actuelle' : 'Épargne mensuelle (avant FIRE)'}</span><span className="slider-value">{hideBalances ? '••••' : Number(fireEpargne).toLocaleString('fr-FR') + ' €'}</span></div>
+                <div className="slider-header">
+                  <span className="slider-label">{fireMode === 'growth' ? 'Épargne mensuelle actuelle' : 'Épargne mensuelle (avant FIRE)'}</span>
+                  <span className="slider-value">{hideBalances ? '••••' : Number(fireEpargne).toLocaleString('fr-FR') + ' €'}</span>
+                </div>
                 <input type="range" min="0" max="20000" step="100" value={fireEpargne} onChange={e => updateFireSettings({ epargne: Number(e.target.value) })} disabled={hideBalances} />
               </div>
 
               {fireMode === 'growth' ? (
                 <div className="stepdown-box">
                   <label style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-white)', cursor: 'pointer'}}>
-                    <input type="checkbox" checked={fireStepDownEnabled} onChange={e => updateFireSettings({ stepDownEnabled: e.target.checked })} style={{accentColor: 'var(--gold)'}} />
+                    <input
+                      type="checkbox"
+                      checked={fireStepDownEnabled}
+                      onChange={e => updateFireSettings({ stepDownEnabled: e.target.checked })}
+                      style={{accentColor: 'var(--gold)'}}
+                    />
                     Réduire le rythme plus tard (ex. passage à 80 %)
                   </label>
                   {fireStepDownEnabled && (
                     <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginTop: '14px'}}>
                       <div className="slider-container" style={{marginBottom: 0}}>
-                        <div className="slider-header"><span className="slider-label">À partir de</span><span className="slider-value">+{effectiveStepDownYear}a ({currentYear + effectiveStepDownYear})</span></div>
-                        <input type="range" min="1" max={Math.max(1, Number(fireHorizon) - 1)} step="1" value={effectiveStepDownYear} onChange={e => updateFireSettings({ stepDownYear: Number(e.target.value) })} />
+                        <div className="slider-header">
+                          <span className="slider-label">À partir de</span>
+                          <span className="slider-value">+{effectiveStepDownYear}a ({currentYear + effectiveStepDownYear})</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="1"
+                          max={Math.max(1, Number(fireHorizon) - 1)}
+                          step="1"
+                          value={effectiveStepDownYear}
+                          onChange={e => updateFireSettings({ stepDownYear: Number(e.target.value) })}
+                        />
                       </div>
                       <div className="slider-container" style={{marginBottom: 0}}>
-                        <div className="slider-header"><span className="slider-label">Épargne ensuite</span><span className="slider-value">{hideBalances ? '••••' : Number(fireStepDownEpargne).toLocaleString('fr-FR') + ' €'}</span></div>
-                        <input type="range" min="0" max="20000" step="100" value={fireStepDownEpargne} onChange={e => updateFireSettings({ stepDownEpargne: Number(e.target.value) })} disabled={hideBalances} />
+                        <div className="slider-header">
+                          <span className="slider-label">Épargne ensuite</span>
+                          <span className="slider-value">{hideBalances ? '••••' : Number(fireStepDownEpargne).toLocaleString('fr-FR') + ' €'}</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="0"
+                          max="20000"
+                          step="100"
+                          value={fireStepDownEpargne}
+                          onChange={e => updateFireSettings({ stepDownEpargne: Number(e.target.value) })}
+                          disabled={hideBalances}
+                        />
                       </div>
                     </div>
                   )}
@@ -2623,6 +3792,8 @@ function App() {
                 </div>
               )}
 
+              </div>
+              <div className="fire-results-col">
               {fireMode === 'growth' ? (
                 <>
                   <div className="fire-result" style={{marginTop: '4px', marginBottom: '16px'}}>
@@ -2649,48 +3820,94 @@ function App() {
                       <div className="fire-box-sub">10 % des scénarios au-dessus</div>
                     </div>
                   </div>
-                  <FireMonteCarloChart mcData={fireSimulation.percentiles} referenceLine={fireSimulation.contribLine} referenceLabel="Capital cumulé" referenceColor="#94A3B8" color={currentThemeColor} hideBalances={hideBalances} />
+
+                  <div className="fire-chart-wrap"><FireMonteCarloChart
+                    mcData={fireSimulation.percentiles}
+                    referenceLine={fireSimulation.contribLine}
+                    referenceLabel="Capital cumulé"
+                    referenceColor="#94A3B8"
+                    color={currentThemeColor}
+                    hideBalances={hideBalances}
+                  /></div>
+
                   <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '10px', textAlign: 'center'}}>
                     * 500 trajectoires log-normales ({fireRealTerms ? 'euros constants' : 'euros courants'}) sans retrait{fireStepDownEnabled ? `, avec réduction d'épargne à partir de ${currentYear + effectiveStepDownYear}` : ''}.
                   </div>
+
                   <div className="fire-result" style={{marginTop: '16px'}}>
-                    <div className="fire-box"><div className="fire-box-label">À mi-parcours (+{fireSimulation.midYear} ans)</div><div className="fire-box-value">{formatMoney(fireSimulation.midP50)}</div><div className="fire-box-sub">Médian en {currentYear + fireSimulation.midYear}</div></div>
-                    <div className="fire-box"><div className="fire-box-label">Rente indicative à +{fireSimulation.years} ans</div><div className="fire-box-value">{formatMoney((fireSimulation.finalP50 * 0.035) / 12)} / mois</div><div className="fire-box-sub">À 3,5 % / an sur le médian</div></div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">À mi-parcours (+{fireSimulation.midYear} ans)</div>
+                      <div className="fire-box-value">{formatMoney(fireSimulation.midP50)}</div>
+                      <div className="fire-box-sub">Médian en {currentYear + fireSimulation.midYear}</div>
+                    </div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Rente indicative à +{fireSimulation.years} ans</div>
+                      <div className="fire-box-value">{formatMoney((fireSimulation.finalP50 * 0.035) / 12)} / mois</div>
+                      <div className="fire-box-sub">À 3,5 % / an sur le médian</div>
+                    </div>
                   </div>
                 </>
               ) : (
                 <>
                   <div className="fire-result" style={{marginTop: '4px', marginBottom: '16px'}}>
-                    <div className="fire-box"><div className="fire-box-label">Capital cible FIRE (aujourd'hui)</div><div className="fire-box-value">{formatMoney(fireSimulation.fireTargetConstant)}</div><div className="fire-box-sub">Rente de {formatMoney(fireDepense)} / mois à {fireSwr}%</div></div>
+                    <div className="fire-box">
+                      <div className="fire-box-label">Capital cible FIRE (aujourd'hui)</div>
+                      <div className="fire-box-value">{formatMoney(fireSimulation.fireTargetConstant)}</div>
+                      <div className="fire-box-sub">Rente de {formatMoney(fireDepense)} / mois à {fireSwr}%</div>
+                    </div>
                     <div className="fire-box">
                       <div className="fire-box-label">Atteinte FIRE (Médiane P50)</div>
                       <div className="fire-box-value" style={{color: fireSimulation.medianFireYear !== null ? 'var(--green)' : 'var(--gold)'}}>
-                        {fireSimulation.medianFireYear === 0 ? 'Déjà atteint' : fireSimulation.medianFireYear !== null ? `${currentYear + fireSimulation.medianFireYear} (+${fireSimulation.medianFireYear} ans)` : '> 40 ans'}
+                        {fireSimulation.medianFireYear === 0
+                          ? 'Déjà atteint'
+                          : fireSimulation.medianFireYear !== null
+                            ? `${currentYear + fireSimulation.medianFireYear} (+${fireSimulation.medianFireYear} ans)`
+                            : '> 40 ans'}
                       </div>
                       <div className="fire-box-sub">Arrêt épargne & début rente</div>
                     </div>
                     <div className="fire-box">
                       <div className="fire-box-label" style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px'}}>
                         <span>Coast FIRE</span>
-                        <select value={fireCoastHorizon} onChange={e => updateFireSettings({ coastHorizon: Number(e.target.value) })} style={{background: 'var(--input-bg)', color: 'var(--gold)', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.68rem', padding: '1px 4px'}}>
+                        <select
+                          value={fireCoastHorizon}
+                          onChange={e => updateFireSettings({ coastHorizon: Number(e.target.value) })}
+                          style={{background: 'var(--input-bg)', color: 'var(--gold)', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.68rem', padding: '1px 4px'}}
+                        >
                           {[15, 20, 25, 30, 35].map(h => <option key={h} value={h}>{h} ans</option>)}
                         </select>
                       </div>
                       <div className="fire-box-value">
-                        {fireSimulation.medianCoastYear === 0 ? 'Déjà atteint' : fireSimulation.medianCoastYear !== null ? `${currentYear + fireSimulation.medianCoastYear} (+${fireSimulation.medianCoastYear} ans)` : '> 40 ans'}
+                        {fireSimulation.medianCoastYear === 0
+                          ? 'Déjà atteint'
+                          : fireSimulation.medianCoastYear !== null
+                            ? `${currentYear + fireSimulation.medianCoastYear} (+${fireSimulation.medianCoastYear} ans)`
+                            : '> 40 ans'}
                       </div>
                       <div className="fire-box-sub">Capital autonome sans ajout</div>
                     </div>
                     <div className="fire-box">
                       <div className="fire-box-label">Survie du capital à 40 ans</div>
-                      <div className="fire-box-value" style={{color: fireSimulation.survivalRate >= 85 ? 'var(--green)' : fireSimulation.survivalRate >= 70 ? 'var(--gold)' : 'var(--red)'}}>{fireSimulation.survivalRate.toFixed(1)} %</div>
+                      <div className="fire-box-value" style={{color: fireSimulation.survivalRate >= 85 ? 'var(--green)' : fireSimulation.survivalRate >= 70 ? 'var(--gold)' : 'var(--red)'}}>
+                        {fireSimulation.survivalRate.toFixed(1)} %
+                      </div>
                       <div className="fire-box-sub">Sur 500 scénarios avec rente</div>
                     </div>
                   </div>
-                  <FireMonteCarloChart mcData={fireSimulation.percentiles} referenceLine={fireSimulation.targetLine} referenceLabel="Seuil FIRE" referenceColor="#10B981" color={currentThemeColor} hideBalances={hideBalances} />
+                  
+                  <div className="fire-chart-wrap"><FireMonteCarloChart
+                    mcData={fireSimulation.percentiles}
+                    referenceLine={fireSimulation.targetLine}
+                    referenceLabel="Seuil FIRE"
+                    referenceColor="#10B981"
+                    color={currentThemeColor}
+                    hideBalances={hideBalances}
+                  /></div>
+
                   <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '10px', textAlign: 'center'}}>
                     * 500 trajectoires log-normales ({fireRealTerms ? 'euros constants' : 'euros courants'}). L'épargne bascule automatiquement en rente dès l'atteinte du seuil FIRE.
                   </div>
+
                   <div className="fire-result" style={{marginTop: '16px'}}>
                     <div className="fire-box"><div className="fire-box-label">Dans 10 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[10]?.p50 || 0)}</div></div>
                     <div className="fire-box"><div className="fire-box-label">Dans 20 ans (Médian)</div><div className="fire-box-value">{formatMoney(fireSimulation.percentiles[20]?.p50 || 0)}</div></div>
@@ -2699,40 +3916,63 @@ function App() {
                   </div>
                 </>
               )}
+              </div>
+              </div>
             </div>
           </div>
         )}
-
         {view === 'cible' && (
           <div>
             {editTargetsMode ? (
               <div className="card">
                 <div className="ap-label" style={{marginBottom: '10px'}}>Définir les cibles & règles DCA</div>
                 <div className={'total-indicator ' + (Math.round(currentTargetTotal) === 100 ? 'ok' : 'not-ok')}>Total : {currentTargetTotal.toFixed(0)}% / 100%</div>
+                <div className="cible-edit-grid">
                 {TARGET_CATEGORIES.map(cat => {
                   const cfg = tempTargets[cat] || defaultTargetEntry(cat);
                   return (
                     <div className="slider-container" key={cat} style={{paddingBottom: '12px', borderBottom: '1px solid var(--border-color)'}}>
-                      <div className="slider-header"><span className="slider-label" style={{fontWeight: '600', color: 'var(--text-white)'}}>{cat}</span><span className="slider-value">{cfg.pct || 0} %</span></div>
+                      <div className="slider-header">
+                        <span className="slider-label" style={{fontWeight: '600', color: 'var(--text-white)'}}>{cat}</span>
+                        <span className="slider-value">{cfg.pct || 0} %</span>
+                      </div>
                       <input type="range" min="0" max="100" step="1" value={cfg.pct || 0} onChange={e => handleTargetSliderChange(cat, e.target.value)} />
                       <div className="target-meta-row">
                         <label style={{display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem', color: 'var(--text-light)', cursor: 'pointer'}}>
-                          <input type="checkbox" checked={Boolean(cfg.eligible)} onChange={e => handleTargetFieldChange(cat, 'eligible', e.target.checked)} style={{accentColor: 'var(--gold)'}} />
+                          <input
+                            type="checkbox"
+                            checked={Boolean(cfg.eligible)}
+                            onChange={e => handleTargetFieldChange(cat, 'eligible', e.target.checked)}
+                            style={{accentColor: 'var(--gold)'}}
+                          />
                           Éligible DCA
                         </label>
                         {cfg.eligible && (
                           <>
-                            <select className="target-meta-input" style={{flex: 1, minWidth: '100px'}} value={cfg.envelope || ''} onChange={e => handleTargetFieldChange(cat, 'envelope', e.target.value)}>
+                            <select
+                              className="target-meta-input"
+                              style={{flex: 1, minWidth: '100px'}}
+                              value={cfg.envelope || ''}
+                              onChange={e => handleTargetFieldChange(cat, 'envelope', e.target.value)}
+                            >
                               <option value="">Enveloppe (optionnel)</option>
                               {ENVELOPPES_LIST.map(env => <option key={env} value={env}>{env}</option>)}
                             </select>
-                            <input className="target-meta-input" style={{width: '105px'}} list="known-tickers-list" placeholder="Ticker (ex: CW8.PA)" value={cfg.ticker || ''} onChange={e => handleTargetFieldChange(cat, 'ticker', e.target.value.toUpperCase())} />
+                            <input
+                              className="target-meta-input"
+                              style={{width: '105px'}}
+                              list="known-tickers-list"
+                              placeholder="Ticker (ex: CW8.PA)"
+                              value={cfg.ticker || ''}
+                              onChange={e => handleTargetFieldChange(cat, 'ticker', e.target.value.toUpperCase())}
+                            />
                           </>
                         )}
                       </div>
                     </div>
                   );
                 })}
+                </div>
                 <div style={{display: 'flex', gap: '10px', marginTop: '20px'}}>
                   <button onClick={() => { setEditTargetsMode(false); setTempTargets(targets); }} className="btn-export" style={{flex:1, marginBottom:0}}>Annuler</button>
                   <button onClick={saveTargets} className="btn-gold" style={{flex:2}} disabled={Math.round(currentTargetTotal) !== 100 || !isOnline}>Enregistrer</button>
@@ -2744,22 +3984,30 @@ function App() {
                   <button onClick={() => setEditTargetsMode(true)} className="btn-sync" style={{flex:1, marginBottom:0}}>✏️ Modifier</button>
                   <button onClick={() => setShowRebalance(!showRebalance)} className="btn-gold" style={{flex:1}}>⚖️ Rééquilibrer</button>
                 </div>
+                <div className={'cible-grid' + (showRebalance ? ' has-rebalance' : '')}>
                 {showRebalance && (
                   <div className="card animate-in" style={{border: '1px solid var(--gold)'}}>
                     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '8px'}}>
                       <div className="ap-label">Plan d'investissement (Cash-Flow Only)</div>
-                      <button type="button" onClick={refreshRebalancePrices} disabled={rebalancePriceLoading || !isOnline} className="btn-apply-alloc">{rebalancePriceLoading ? 'Prix...' : '↻ Actualiser prix'}</button>
+                      <button type="button" onClick={refreshRebalancePrices} disabled={rebalancePriceLoading || !isOnline} className="btn-apply-alloc">
+                        {rebalancePriceLoading ? 'Prix...' : '↻ Actualiser prix'}
+                      </button>
                     </div>
                     <div className="slider-container">
                       <div className="slider-header"><span className="slider-label">Montant à investir</span><span className="slider-value">{formatMoney(rebalanceAmount)}</span></div>
                       <input type="range" min="0" max="50000" step="100" value={rebalanceAmount} onChange={e => setRebalanceAmount(e.target.value)} disabled={hideBalances} />
                     </div>
                     <div style={{background: 'var(--input-bg)', padding: '14px', borderRadius: '12px'}}>
-                      <p style={{fontSize: '0.78rem', color: 'var(--text-light)', marginBottom: '10px'}}>Ordres recommandés sans cession d'actifs existants :</p>
+                      <p style={{fontSize: '0.78rem', color: 'var(--text-light)', marginBottom: '10px'}}>
+                        Ordres recommandés sans cession d'actifs existants :
+                      </p>
                       {rebalancePlan.orders.map(item => (
                         <div key={item.cat} className="rebalance-order-row">
                           <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem'}}>
-                            <span style={{fontWeight: '600', color: 'var(--text-white)'}}>{item.cat}{item.envelope && <span className="rebalance-pill">{getShortEnvelopeName(item.envelope)}</span>}</span>
+                            <span style={{fontWeight: '600', color: 'var(--text-white)'}}>
+                              {item.cat}
+                              {item.envelope && <span className="rebalance-pill">{getShortEnvelopeName(item.envelope)}</span>}
+                            </span>
                             <span style={{color: 'var(--green)', fontWeight: 'bold'}}>+{formatMoney(item.amount)}</span>
                           </div>
                           {item.ticker && item.shares !== null && (
@@ -2768,18 +4016,26 @@ function App() {
                             </div>
                           )}
                           {item.ticker && item.shares === null && (
-                            <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '4px'}}>Ticker cible : {item.ticker} (cliquez sur « Actualiser prix » pour calculer le nombre de parts)</div>
+                            <div style={{fontSize: '0.72rem', color: 'var(--text-light)', marginTop: '4px'}}>
+                              Ticker cible : {item.ticker} (cliquez sur « Actualiser prix » pour calculer le nombre de parts)
+                            </div>
                           )}
                         </div>
                       ))}
-                      {rebalancePlan.orders.length === 0 && (<p style={{fontSize:'0.8rem', textAlign:'center', color: 'var(--text-light)'}}>Aucune catégorie éligible à rééquilibrer.</p>)}
+                      {rebalancePlan.orders.length === 0 && (
+                        <p style={{fontSize:'0.8rem', textAlign:'center', color: 'var(--text-light)'}}>Aucune catégorie éligible à rééquilibrer.</p>
+                      )}
                       {rebalancePlan.hasOrdersWithShares && (
                         <div style={{marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-color)', fontSize: '0.75rem', color: 'var(--text-light)', display: 'flex', justifyContent: 'space-between'}}>
                           <span>Reliquat espèces cumulé après ordres entiers :</span>
                           <strong style={{color: 'var(--text-white)'}}>{formatMoney(rebalancePlan.totalLeftover)}</strong>
                         </div>
                       )}
-                      {rebalancePlan.excluded.length > 0 && (<div style={{marginTop: '8px', fontSize: '0.7rem', color: 'var(--text-light)'}}>Hors flux DCA : {rebalancePlan.excluded.join(', ')}</div>)}
+                      {rebalancePlan.excluded.length > 0 && (
+                        <div style={{marginTop: '8px', fontSize: '0.7rem', color: 'var(--text-light)'}}>
+                          Hors flux DCA : {rebalancePlan.excluded.join(', ')}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
@@ -2807,21 +4063,26 @@ function App() {
                     );
                   })}
                 </div>
+                </div>
               </div>
             )}
           </div>
         )}
-
         {view === 'journal' && (
           <div className="card">
             <div className="ap-label" style={{marginBottom: '20px'}}>Journal & Historique</div>
-            <p style={{fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: '20px'}}>Détail des variations par compte et par date. Supprimez une date erronée pour recalculer le graphique.</p>
+            <p style={{fontSize: '0.8rem', color: 'var(--text-light)', marginBottom: '20px'}}>
+              Détail des variations par compte et par date. Supprimez une date erronée pour recalculer le graphique.
+            </p>
             {Object.keys(logs).length === 0 ? (
               <p style={{color: 'var(--text-light)', textAlign: 'center'}}>Aucune opération.</p>
             ) : (
-              Object.entries(logs).map(pair => {
-                const date = pair[0], items = pair[1];
-                const formattedDate = new Date(date).toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+              <div className="journal-grid">
+              {Object.entries(logs).map(pair => {
+                const date = pair[0]; const items = pair[1];
+                const dateObj = new Date(date);
+                const formattedDate = dateObj.toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+                
                 return (
                   <div key={date} style={{marginBottom: '20px', background: 'var(--input-bg)', padding: '15px', borderRadius: '12px'}}>
                     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px'}}>
@@ -2850,21 +4111,31 @@ function App() {
                     </div>
                   </div>
                 );
-              })
+              })}
+              </div>
             )}
           </div>
         )}
         </div>
       </main>
-
       <nav className="bottom-nav">
-        <div className="bottom-nav-inner">
+        <div className="sidebar-brand">
+          <span className="sidebar-brand-title">✦ Patrimoine</span>
+          <span className="sidebar-brand-sub">Private Wealth</span>
+        </div>
+        <div className="bottom-nav-inner" style={{ '--active-idx': activeTabIndex }}>
           <div className="nav-indicator" style={{ transform: `translate3d(${activeTabIndex * 100}%, 0, 0)` }} />
           <button onClick={() => switchView('dashboard')} className={'nav-item ' + (view === 'dashboard' ? 'active' : '')}><Icon name="dashboard" size={20} /><span className="nav-text">Dashboard</span></button>
           <button onClick={() => switchView('saisie')} className={'nav-item ' + (view === 'saisie' ? 'active' : '')}><Icon name="edit" size={20} /><span className="nav-text">Saisie</span></button>
           <button onClick={() => switchView('cible')} className={'nav-item ' + (view === 'cible' ? 'active' : '')}><Icon name="target" size={20} /><span className="nav-text">Cible</span></button>
           <button onClick={() => switchView('projection')} className={'nav-item ' + (view === 'projection' ? 'active' : '')}><Icon name="crystal" size={20} /><span className="nav-text">FIRE</span></button>
           <button onClick={() => switchView('journal')} className={'nav-item ' + (view === 'journal' ? 'active' : '')}><Icon name="book" size={20} /><span className="nav-text">Journal</span></button>
+        </div>
+        <div className="sidebar-footer">
+          <button type="button" onClick={toggleLayoutMode} className="sidebar-mode-btn">
+            <Icon name="smartphone" size={16} />
+            <span>Mode Téléphone</span>
+          </button>
         </div>
       </nav>
     </div>
