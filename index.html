@@ -117,10 +117,7 @@ if (window.location.search.includes('debug=1')) {
   .perf-badge.pos { color: var(--green); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1); }
   .perf-badge.neg { color: var(--red); border-color: rgba(225,29,72,0.3); background: rgba(225,29,72,0.1); }
   
-  .top-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-  .top-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
-  .top-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .top-rank { width: 20px; height: 20px; border-radius: 50%; background: var(--gold-trans); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; margin-right: 10px; flex-shrink: 0; }
+
 
   .allocation-container { display: flex; align-items: center; gap: 20px; margin-top: 15px; }
   .chart-donut { width: 130px; height: 130px; flex-shrink: 0; }
@@ -425,10 +422,7 @@ if (window.location.search.includes('debug=1')) {
       margin-bottom: 20px;
     }
     body.desktop-mode .dash-bento-bottom {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: 20px;
-      align-items: stretch;
+      display: block;
     }
     body.desktop-mode .dash-bento-top > .card,
     body.desktop-mode .dash-bento-bottom > .card {
@@ -672,6 +666,419 @@ if (window.location.search.includes('debug=1')) {
     body.desktop-mode .sidebar-mode-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
+    }
+  }
+
+
+  /* =========================================================
+     DESIGN POLISH — TYPOGRAPHIE, CARTES & TABLEAUX
+     ========================================================= */
+  :root {
+    --text-light: #9EAEC4;
+    --surface-subtle: rgba(255, 255, 255, 0.025);
+    --surface-hover: rgba(255, 255, 255, 0.045);
+    --table-head-bg: rgba(255, 255, 255, 0.035);
+    --sticky-bg: #111824;
+  }
+  body.light-theme {
+    --text-light: #5A6A80;
+    --surface-subtle: rgba(15, 23, 42, 0.025);
+    --surface-hover: rgba(15, 23, 42, 0.045);
+    --table-head-bg: rgba(15, 23, 42, 0.04);
+    --sticky-bg: #FFFFFF;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.48;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Chiffres tabulaires alignés partout */
+  .total-amount,
+  .ap-value,
+  .perf-badge,
+  .legend-amount,
+  .legend-percent,
+  .matrix-table,
+  .matrix-total-pill,
+  .update-table,
+  .table-input,
+  .total-input,
+  .small-input,
+  .slider-value,
+  .fire-box-value,
+  .target-bar-label,
+  .rebalance-order-row,
+  .log-row {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hiérarchie typographique & cartes */
+  .header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .card {
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  body.light-theme .card {
+    box-shadow: var(--shadow-3d), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .ap-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .total-amount {
+    font-size: 2.75rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-top: 6px;
+  }
+  .ap-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .perf-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Légende d'allocation enrichie */
+  .legend-custom {
+    gap: 8px;
+  }
+  .legend-item {
+    font-size: 0.82rem;
+    padding: 4px 6px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+  }
+  .legend-item:hover {
+    background: var(--surface-hover);
+  }
+  .legend-color {
+    width: 9px;
+    height: 9px;
+    margin-right: 9px;
+    flex-shrink: 0;
+  }
+  .legend-name {
+    color: var(--text-white);
+    font-weight: 500;
+    min-width: 0;
+  }
+  .legend-label-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .legend-metrics {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .legend-amount {
+    font-size: 0.74rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  .legend-percent {
+    min-width: 44px;
+    text-align: right;
+    font-weight: 700;
+    color: var(--text-white);
+  }
+
+  /* Conteneur unifié pour tous les tableaux */
+  .table-frame {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-subtle);
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-frame-saisie {
+    margin-top: 8px;
+  }
+
+  /* Matrice d'Exposition — design éditorial pleine largeur */
+  .matrix-card {
+    padding: 22px 18px !important;
+  }
+  .matrix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .matrix-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .matrix-total-pill {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    background: var(--gold-trans);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .matrix-total-pill strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0;
+    font-size: 0.76rem;
+    table-layout: auto;
+  }
+  .matrix-table thead th {
+    background: var(--table-head-bg);
+    text-align: right;
+    padding: 11px 10px;
+    color: var(--text-light);
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+  .matrix-table thead th:first-child {
+    text-align: left;
+    min-width: 112px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-table tbody td {
+    padding: 11px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-white);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.18s ease;
+  }
+  .matrix-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .matrix-table tbody tr:nth-child(even) td {
+    background: var(--surface-subtle);
+  }
+  .matrix-table tbody tr:hover td {
+    background: var(--surface-hover);
+  }
+  .matrix-table tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-white);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-table tbody td.empty-val {
+    color: var(--text-light);
+    opacity: 0.32;
+    font-weight: 400;
+  }
+  .matrix-table th.col-total,
+  .matrix-table td.col-total {
+    background: rgba(212, 175, 55, 0.06);
+    border-left: 1px solid var(--border-color);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .matrix-table th.col-share,
+  .matrix-table td.col-share {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.74rem;
+    padding-left: 8px;
+    padding-right: 12px;
+  }
+  .matrix-table tfoot td {
+    padding: 12px 10px;
+    text-align: right;
+    font-weight: 700;
+    color: var(--text-white);
+    background: var(--table-head-bg);
+    border-top: 1.5px solid var(--gold);
+    white-space: nowrap;
+  }
+  .matrix-table tfoot td:first-child {
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sticky-bg);
+    border-right: 1px solid var(--border-color);
+  }
+  .matrix-cat-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .matrix-cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Tableaux de saisie (Par enveloppe & Tableau unifié) */
+  .update-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0;
+  }
+  .update-table thead th {
+    background: var(--table-head-bg);
+    padding: 10px 10px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+  .update-table tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-white);
+    vertical-align: middle;
+    transition: background-color 0.16s ease;
+  }
+  .update-table tbody tr:nth-child(even) td {
+    background: var(--surface-subtle);
+  }
+  .update-table tbody tr:hover td {
+    background: var(--surface-hover);
+  }
+  .update-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .table-input {
+    height: 34px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+  }
+  .table-input:focus {
+    box-shadow: 0 0 0 2px var(--gold-trans);
+  }
+  .ccy-select, .small-input {
+    height: 34px;
+    border-radius: 8px;
+  }
+  .quick-btn, .btn-sync-single {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .contract-header {
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .contract-title {
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: -0.005em;
+  }
+
+  /* Journal & FIRE lisibilité */
+  .log-row {
+    padding: 10px 6px;
+    border-radius: 8px;
+    transition: background-color 0.16s ease;
+  }
+  .log-row:hover {
+    background: var(--surface-hover);
+  }
+  .fire-box {
+    padding: 15px 12px;
+  }
+  .fire-box-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .fire-box-value {
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .target-bar-label {
+    font-weight: 500;
+    font-size: 0.83rem;
+  }
+
+  /* Confort accru sur Tablette / PC en mode desktop-mode */
+  @media (min-width: 680px) {
+    body.desktop-mode .matrix-card {
+      padding: 26px 26px !important;
+    }
+    body.desktop-mode .matrix-table {
+      font-size: 0.85rem;
+    }
+    body.desktop-mode .matrix-table thead th {
+      font-size: 0.72rem;
+      padding: 13px 14px;
+    }
+    body.desktop-mode .matrix-table tbody td,
+    body.desktop-mode .matrix-table tfoot td {
+      padding: 13px 14px;
+    }
+    body.desktop-mode .matrix-table thead th:first-child {
+      min-width: 165px;
+    }
+    body.desktop-mode .update-table thead th {
+      padding: 11px 14px;
+      font-size: 0.7rem;
+    }
+    body.desktop-mode .update-table tbody td {
+      padding: 13px 14px;
+      font-size: 0.88rem;
+    }
+    body.desktop-mode .total-amount {
+      font-size: 3.1rem;
+    }
+    body.desktop-mode .legend-item {
+      font-size: 0.88rem;
+      padding: 5px 8px;
+    }
+    body.desktop-mode .legend-amount {
+      font-size: 0.8rem;
     }
   }
 
@@ -1179,12 +1586,17 @@ function App() {
   };
 
   const getShortEnvelopeName = (env) => {
-    if (env.includes('Compte Courant')) return 'CC';
+    if (env.includes('Compte Courant')) return 'CC / Liv.';
     if (env.includes('Compte Bancaire')) return 'CB';
     if (env.includes('Assurance-Vie')) return 'AV';
     if (env.includes('Immobilier')) return 'Immo';
     if (env.includes('Entreprise')) return 'Ent.';
     if (env.includes('Crédit')) return 'Crédit';
+    return env;
+  };
+
+  const getDesktopEnvelopeName = (env) => {
+    if (env.includes('Compte Courant')) return 'Comptes / Livrets';
     return env;
   };
 
@@ -2480,12 +2892,23 @@ function App() {
     const totalEconomicAssets = sortedCategories.reduce((sum, [, v]) => sum + v, 0);
     const leverageRatio = nominalEquityTotal > 0 ? totalEconomicAssets / nominalEquityTotal : 1;
 
-    const activeEnvelopes = Array.from(envelopes).sort();
-    const activeCategories = TARGET_CATEGORIES.filter(cat => matrix[cat] && Object.values(matrix[cat]).some(v => v > 0));
+    const activeCategories = TARGET_CATEGORIES
+      .filter(cat => matrix[cat] && Object.values(matrix[cat]).some(v => v > 0));
     const rowTotals = {};
     activeCategories.forEach(cat => {
       rowTotals[cat] = Object.values(matrix[cat]).reduce((sum, v) => sum + v, 0);
     });
+    activeCategories.sort((a, b) => (rowTotals[b] || 0) - (rowTotals[a] || 0));
+
+    const colTotals = {};
+    const activeEnvelopes = Array.from(envelopes)
+      .filter(env => activeCategories.some(cat => (matrix[cat]?.[env] || 0) !== 0));
+    activeEnvelopes.forEach(env => {
+      colTotals[env] = activeCategories.reduce((sum, cat) => sum + (matrix[cat]?.[env] || 0), 0);
+    });
+    activeEnvelopes.sort((a, b) => (colTotals[b] || 0) - (colTotals[a] || 0));
+
+    const grandTotal = activeCategories.reduce((sum, cat) => sum + (rowTotals[cat] || 0), 0);
 
     return {
       sortedCategories,
@@ -2495,7 +2918,9 @@ function App() {
       matrix,
       activeEnvelopes,
       activeCategories,
-      rowTotals
+      rowTotals,
+      colTotals,
+      grandTotal
     };
   }, [filteredPositions, viewMode, lookthroughMap]);
 
@@ -2729,9 +3154,7 @@ function App() {
     return { diff, pct };
   }, [filteredHistory]);
 
-  const topHoldings = useMemo(() => {
-    return [...filteredPositions].sort((a,b) => b.value_eur - a.value_eur).slice(0, 5);
-  }, [filteredPositions]);
+
 
   const impliedTickerPrices = useMemo(() => {
     const map = {};
@@ -3161,7 +3584,18 @@ function App() {
                           ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
                           : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
                       const dotColor = customColors[name] || defaultPalette[i % defaultPalette.length];
-                      return (<div key={name} className="legend-item"><span className="legend-name"><span className="legend-color" style={{background: dotColor}}></span>{name}</span><span className="legend-percent">{pct}%</span></div>);
+                      return (
+                        <div key={name} className="legend-item">
+                          <span className="legend-name">
+                            <span className="legend-color" style={{background: dotColor}}></span>
+                            <span className="legend-label-text">{name}</span>
+                          </span>
+                          <span className="legend-metrics">
+                            <span className="legend-amount">{formatCompactMoney(value)} €</span>
+                            <span className="legend-percent">{pct}%</span>
+                          </span>
+                        </div>
+                      );
                     })}
                   </div>
                 </div>
@@ -3169,56 +3603,89 @@ function App() {
               </div>
 
               <div className="dash-bento-bottom">
-                <div className="card animate-in delay-2">
-                <div className="ap-label" style={{marginBottom: '10px'}}>Top 5 des positions</div>
-                <div className="top-list">
-                  {topHoldings.map((p, index) => (
-                    <div key={getPosKey(p)} className="top-item">
-                      <div style={{display: 'flex', alignItems: 'center'}}>
-                        <div className="top-rank">{index + 1}</div>
-                        <div>
-                          <div style={{fontWeight: '500'}}>{p.account_name}</div>
-                          <div style={{fontSize: '0.7rem', color: 'var(--text-light)'}}>{p.envelope}</div>
-                        </div>
-                      </div>
-                      <div style={{fontWeight: 'bold', color: 'var(--gold)'}}>
-                        {formatMoney(p.value_eur)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
                 <div className="card animate-in delay-3 matrix-card">
-                <div className="ap-label" style={{marginBottom: '10px'}}>Matrice d'Exposition ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
-                <div style={{overflowX: 'auto'}}>
-                  <table className="matrix-table">
-                    <thead>
-                      <tr>
-                        <th>Catégorie</th>
-                        {exposureMatrix.activeEnvelopes.map(env => (
-                          <th key={env} title={env}>{getShortEnvelopeName(env)}</th>
-                        ))}
-                        <th>Total</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {exposureMatrix.activeCategories.map(cat => (
-                        <tr key={cat}>
-                          <td>{cat}</td>
+                  <div className="matrix-header">
+                    <div>
+                      <div className="ap-label">Matrice d'Exposition ({viewMode === 'economic' ? 'Économique' : 'Nominale'})</div>
+                      <div className="matrix-subtitle">Répartition croisée par classe d'actifs et par enveloppe</div>
+                    </div>
+                    <div className="matrix-total-pill">
+                      Total : <strong>{formatMoney(exposureMatrix.grandTotal)}</strong>
+                    </div>
+                  </div>
+                  <div className="table-frame">
+                    <table className="matrix-table">
+                      <thead>
+                        <tr>
+                          <th>Catégorie</th>
                           {exposureMatrix.activeEnvelopes.map(env => (
-                            <td key={env} title={formatMoney(exposureMatrix.matrix[cat][env] || 0)}>
-                              {exposureMatrix.matrix[cat][env] ? formatCompactMoney(exposureMatrix.matrix[cat][env]) : '-'}
-                            </td>
+                            <th key={env} title={env}>
+                              {layoutMode === 'desktop' ? getDesktopEnvelopeName(env) : getShortEnvelopeName(env)}
+                            </th>
                           ))}
-                          <td style={{fontWeight: 'bold'}} title={formatMoney(exposureMatrix.rowTotals[cat])}>
-                            {formatCompactMoney(exposureMatrix.rowTotals[cat])}
-                          </td>
+                          <th className="col-total">Total</th>
+                          <th className="col-share">Part</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {exposureMatrix.activeCategories.map((cat) => {
+                          const chartIdx = sortedChartData.findIndex(d => d[0] === cat);
+                          const defaultPalette = isOliwia 
+                            ? ['#D08C7A', '#E5B299', '#B5838D', '#D4A373', '#CC978E', '#E6CCB2', '#9C6644', '#DDBEA9']
+                            : isAubin 
+                              ? ['#84A98C', '#52796F', '#A3B18A', '#CAD2C5', '#588157', '#C2A884', '#3A5A40', '#8E9A76']
+                              : ['#E9C46A', '#2A9D8F', '#E76F51', '#264653', '#F4A261', '#8AB17D', '#457B9D', '#D4A373'];
+                          const dotColor = customColors[cat] || defaultPalette[(chartIdx >= 0 ? chartIdx : 0) % defaultPalette.length];
+                          const rowVal = exposureMatrix.rowTotals[cat] || 0;
+                          const sharePct = exposureMatrix.grandTotal > 0 ? (rowVal / exposureMatrix.grandTotal) * 100 : 0;
+                          return (
+                            <tr key={cat}>
+                              <td>
+                                <span className="matrix-cat-cell">
+                                  <span className="matrix-cat-dot" style={{background: dotColor}}></span>
+                                  <span>{cat}</span>
+                                </span>
+                              </td>
+                              {exposureMatrix.activeEnvelopes.map(env => {
+                                const val = exposureMatrix.matrix[cat][env] || 0;
+                                return (
+                                  <td key={env} className={val ? 'has-val' : 'empty-val'} title={val ? formatMoney(val) : '0 €'}>
+                                    {val ? (layoutMode === 'desktop' ? formatMoney(val) : formatCompactMoney(val)) : '—'}
+                                  </td>
+                                );
+                              })}
+                              <td className="col-total" title={formatMoney(rowVal)}>
+                                {layoutMode === 'desktop' ? formatMoney(rowVal) : formatCompactMoney(rowVal)}
+                              </td>
+                              <td className="col-share">
+                                {sharePct.toFixed(1)}%
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                      {exposureMatrix.activeCategories.length > 0 && (
+                        <tfoot>
+                          <tr>
+                            <td>Total</td>
+                            {exposureMatrix.activeEnvelopes.map(env => {
+                              const colVal = exposureMatrix.colTotals[env] || 0;
+                              return (
+                                <td key={env} title={formatMoney(colVal)}>
+                                  {colVal ? (layoutMode === 'desktop' ? formatMoney(colVal) : formatCompactMoney(colVal)) : '—'}
+                                </td>
+                              );
+                            })}
+                            <td className="col-total" title={formatMoney(exposureMatrix.grandTotal)}>
+                              {layoutMode === 'desktop' ? formatMoney(exposureMatrix.grandTotal) : formatCompactMoney(exposureMatrix.grandTotal)}
+                            </td>
+                            <td className="col-share">100%</td>
+                          </tr>
+                        </tfoot>
+                      )}
+                    </table>
+                  </div>
                 </div>
-              </div>
               </div>
             </div>
           ) : (
@@ -3320,7 +3787,7 @@ function App() {
                   {unlistedSaisiePositions.length === 0 ? (
                     <p style={{color: 'var(--text-light)', textAlign: 'center', padding: '15px', fontSize: '0.85rem'}}>Aucun support non coté pour {saisieOwner}.</p>
                   ) : (
-                    <div style={{overflowX: 'auto'}}>
+                    <div className="table-frame table-frame-saisie">
                       <table className="update-table">
                         <thead>
                           <tr>
@@ -3431,8 +3898,9 @@ function App() {
                                       </div>
                                     )}
                                   </div>
+                                  <div className="table-frame table-frame-saisie">
                                   <table className="update-table">
-                                    <thead><tr><th>Support</th><th>Ticker</th><th style={{textAlign: 'right'}}>Solde natif</th></tr></thead>
+                                    <thead><tr><th>Support</th><th style={{textAlign: 'right'}}>Ticker & Parts</th><th style={{textAlign: 'right'}}>Solde natif</th></tr></thead>
                                     <tbody>
                                       {positionsList.map(p => {
                                         const pKey = getPosKey(p);
@@ -3482,6 +3950,7 @@ function App() {
                                       })}
                                     </tbody>
                                   </table>
+                                  </div>
                                   <button type="button" onClick={() => openAddSupportModal(envName, baseContractName, positionsList)} disabled={!isOnline} style={{marginTop: '10px', background: 'none', border: '1px dashed var(--gold)', color: 'var(--gold)', padding: '8px', borderRadius: '8px', width: '100%', fontSize: '0.8rem', cursor: 'pointer'}}>+ Ajouter un support</button>
                                 </div>
                               );
